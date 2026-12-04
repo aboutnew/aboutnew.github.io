@@ -3,30 +3,845 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MediWeb — ABOUT NEW</title>
-<meta name="description" content="병·의원 개원의 시작부터 완성까지, 통합 브랜딩 컨시어지 솔루션. 병·의원 디자인 브랜딩 및 정보시스템 컨시어지로 원장님의 비즈니스 Valuation을 끌어올리세요.">
-<link rel="canonical" href="https://www.aboutnew.studio/#mediweb">
-<!-- 링크 미리보기용 태그 (카카오톡·페이스북·슬랙 등) · link preview tags -->
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="ABOUT NEW">
-<meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="MediWeb — ABOUT NEW">
-<meta property="og:description" content="병·의원 개원의 시작부터 완성까지, 통합 브랜딩 컨시어지 솔루션. 병·의원 디자인 브랜딩 및 정보시스템 컨시어지로 원장님의 비즈니스 Valuation을 끌어올리세요.">
-<meta property="og:url" content="https://aboutnew.github.io/mediweb/">
-<meta property="og:image" content="https://static.wixstatic.com/media/41232c_fb7348bf5679428f8ccd5dc45e2d6f6a~mv2.png/v1/fill/w_1200,h_630,q_90/41232c_fb7348bf5679428f8ccd5dc45e2d6f6a~mv2.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="MediWeb — ABOUT NEW">
-<meta name="twitter:description" content="병·의원 개원의 시작부터 완성까지, 통합 브랜딩 컨시어지 솔루션. 병·의원 디자인 브랜딩 및 정보시스템 컨시어지로 원장님의 비즈니스 Valuation을 끌어올리세요.">
-<meta name="twitter:image" content="https://static.wixstatic.com/media/41232c_fb7348bf5679428f8ccd5dc45e2d6f6a~mv2.png/v1/fill/w_1200,h_630,q_90/41232c_fb7348bf5679428f8ccd5dc45e2d6f6a~mv2.png">
-<meta name="robots" content="noindex">
-<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0A0A0A;color:#F2F2F2;font:16px/1.6 -apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif}a{color:inherit}</style>
-<!-- 사람이 열면 바로 본 사이트로 이동 (미리보기 수집기는 자바스크립트를 실행하지 않아 위 태그만 읽음)
-     people are sent straight to the real site; preview crawlers don't run JS, so they read the tags above -->
-<script>location.replace("https://www.aboutnew.studio/#mediweb");</script>
+<title>젠젠클리닉 XENXEN CLINIC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --ivory:#FFFDF7; --ivory2:#F5F1E9; --sand:#ECE6DA; --ink:#050505; --ink80:rgba(5,5,5,.8); --ink50:rgba(5,5,5,.5);
+  --line:rgba(5,5,5,.14); --cyan:#05CFE7; --cyanD:#04A9BD;
+  --ease:cubic-bezier(.22,.8,.24,1);
+  --max:1440px; --mar:40px; --gut:24px;
+  --cw:min(calc(100vw - var(--mar)*2), calc(var(--max) - var(--mar)*2));
+  --col:calc((var(--cw) - var(--gut)*11)/12);
+  --ml:calc((100vw - var(--cw))/2);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ivory);color:var(--ink);font-family:'Pretendard','Inter',sans-serif;font-weight:400;-webkit-font-smoothing:antialiased;overflow-x:hidden;letter-spacing:-.01em}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+ul,ol{list-style:none}
+button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--mar)}
+.g12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut)}
+.dsp{font-family:'Italiana',serif;font-weight:400;text-transform:uppercase;line-height:.92;letter-spacing:-.01em}
+.lbl{font-family:'Inter',sans-serif;font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
+.kh{font-weight:600;font-size:clamp(22px,1.95vw,30px);line-height:1.5;letter-spacing:-.02em}
+.p{font-size:17px;line-height:1.85;color:var(--ink80)}
+.glyph{font-family:'Italiana',serif;font-size:28px;line-height:1}
+.sec{padding:180px 0}
+
+/* buttons */
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 26px;border-radius:999px;background:var(--cyan);color:#fff;font-family:'Inter',sans-serif;font-size:14px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;position:relative;overflow:hidden;isolation:isolate;transition:color .45s var(--ease)}
+.pill::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--ink);transform:translateY(101%);transition:transform .5s var(--ease)}
+.pill:hover::before{transform:none}
+.pill .arw{transition:transform .45s var(--ease)}
+.pill:hover .arw{transform:translateX(4px)}
+.pill.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.pill.line:hover{color:#fff}
+.pill.white{background:#fff;color:var(--ink)}
+.pill.white:hover{color:#fff}
+.ulink{position:relative;font-family:'Inter',sans-serif;font-size:14px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding-bottom:4px}
+.ulink::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform-origin:right;transition:transform .5s var(--ease)}
+.ulink:hover::after{transform:scaleX(0)}
+
+/* loader */
+.loader{position:fixed;inset:0;z-index:100;background:var(--ivory);display:flex;align-items:center;justify-content:center;transition:transform 1.1s var(--ease) .15s}
+.loader.done{transform:translateY(-100%)}
+.loader .logo{font-family:'Italiana',serif;font-size:clamp(34px,5vw,64px);letter-spacing:.06em;opacity:0;animation:ldIn 1.1s var(--ease) .1s forwards}
+.loader .bar{position:absolute;bottom:0;left:0;height:2px;background:var(--cyan);width:0;animation:ldBar 1.2s var(--ease) forwards}
+@keyframes ldIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes ldBar{to{width:100%}}
+
+/* top event bar */
+.topbar{position:relative;z-index:60;background:var(--ink);color:#fff;font-size:15px}
+.topbar.off{display:none}
+.topbar .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:10px var(--mar);max-width:var(--max);margin:0 auto}
+.topbar b{color:var(--cyan);font-weight:600}
+.topbar button{font-family:'Inter',sans-serif;font-size:13px;letter-spacing:.08em;opacity:.75;transition:opacity .3s}
+.topbar button:hover{opacity:1}
+
+/* header */
+.hd{position:fixed;left:0;right:0;top:0;z-index:50;transition:background .5s,transform .5s var(--ease),box-shadow .5s}
+.hd.solid{background:rgba(255,253,247,.92);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+.hd.hide{transform:translateY(-100%)}
+.hd .in{display:flex;align-items:center;justify-content:space-between;height:76px}
+.hd .logo{font-family:'Italiana',serif;font-size:26px;letter-spacing:.04em}
+.hd .r{display:flex;align-items:center;gap:22px}
+.hd .lang{display:flex;gap:12px;font-family:'Inter',sans-serif;font-size:13px;font-weight:500;letter-spacing:.1em}
+.hd .lang a{opacity:.4;transition:opacity .3s}.hd .lang a.on,.hd .lang a:hover{opacity:1}
+.burger{width:44px;height:44px;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;gap:5px}
+.burger i{display:block;height:1px;background:var(--ink);width:22px;transition:width .4s var(--ease)}
+.burger i:nth-child(2){width:16px}
+.burger:hover i:nth-child(2){width:22px}
+
+/* full menu */
+.menu{position:fixed;inset:0;z-index:90;background:var(--ivory);clip-path:inset(0 0 100% 0);transition:clip-path .9s var(--ease);display:flex;flex-direction:column}
+.menu.on{clip-path:inset(0 0 0 0)}
+.menu .top{display:flex;justify-content:space-between;align-items:center;height:76px}
+.menu .close{font-family:'Inter',sans-serif;font-size:13px;letter-spacing:.14em;font-weight:500;min-height:44px}
+.menu nav{flex:1;display:flex;flex-direction:column;justify-content:center}
+.menu nav a{display:flex;align-items:baseline;gap:24px;padding:10px 0;border-bottom:1px solid var(--line);transform:translateY(40px);opacity:0;transition:transform .9s var(--ease),opacity .9s,color .3s}
+.menu.on nav a{transform:none;opacity:1}
+.menu nav a span.dsp{font-size:clamp(40px,6vw,88px)}
+.menu nav a small{font-size:16px;color:var(--ink50)}
+.menu nav a:hover{color:var(--cyanD)}
+
+/* hero */
+.hero{padding:0;position:relative}
+.hero>.g12{position:relative;min-height:calc(100vh - var(--tbh,0px));padding-top:130px;padding-bottom:110px;align-items:end;align-content:center}
+.hero .cue{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font-family:'Inter',sans-serif;font-size:12px;font-weight:500;letter-spacing:.2em;color:var(--ink50)}
+.hero .cue i{display:block;width:1px;height:44px;background:var(--line);position:relative;overflow:hidden}
+.hero .cue i::after{content:"";position:absolute;left:0;top:-50%;width:1px;height:50%;background:var(--ink);animation:cue 2s var(--ease) infinite}
+@keyframes cue{to{top:100%}}
+.hero h1{grid-column:1/9;font-size:clamp(64px,9.6vw,150px)}
+.hero h1 .ln{display:block;overflow:hidden}
+.hero h1 .ln>span{display:block;transform:translateY(105%);transition:transform 1.3s var(--ease)}
+.hero.on h1 .ln>span{transform:none}
+.hero.on h1 .ln:nth-child(2)>span{transition-delay:.12s}
+.hero .ko{grid-column:1/9;margin-top:26px;font-size:clamp(24px,2.5vw,38px);font-weight:500;letter-spacing:-.03em}
+.hero .card{grid-column:9/13;grid-row:1/4;align-self:center;display:flex;flex-direction:column;gap:24px}
+.hero .card,.hero .card:hover{background:none;padding:0;box-shadow:none;border-radius:0;align-items:stretch;text-align:left;transform:none}
+.hero .card .im{aspect-ratio:4/3;border-radius:6px;overflow:hidden;background:var(--sand)}
+.hero .card .im img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.hero .card .row{display:grid;grid-template-columns:1fr 1.5fr;gap:var(--gut)}
+.hero .card .row .lbl{line-height:1.7;color:var(--ink80)}
+.fade{opacity:0;transform:translateY(24px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.hero.on .fade{opacity:1;transform:none}
+.hero.on .fade.d1{transition-delay:.4s}.hero.on .fade.d2{transition-delay:.55s}.hero.on .fade.d3{transition-delay:.7s}
+.hero .btns{grid-column:1/9;display:flex;gap:10px;margin-top:40px}
+.hero-band{position:relative;margin-top:0;height:110vh;overflow:hidden;background:var(--sand)}
+.hero-band .bg{position:absolute;left:0;right:0;top:-10%;height:120%}
+.hero-band .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.hero-band .tag{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;color:#fff;z-index:2;font-family:'Italiana',serif;text-transform:uppercase;font-size:clamp(56px,9vw,150px);line-height:.95;letter-spacing:-.01em;pointer-events:none}
+.hero-band .tag .tl{display:block;overflow:visible;padding:.04em 0}
+.hero-band .tag:not(.in) .tl{overflow:hidden}
+.hero-band .tag .tl i{display:inline-block;font-style:normal;white-space:nowrap;transform:translateY(110%);opacity:0;transition:transform 1.4s var(--ease),opacity 1.4s var(--ease)}
+.hero-band .tag.in .tl i{transform:translateY(0);opacity:1}
+.hero-band .tag.in .tl:nth-child(2) i{transition-delay:.15s}
+.hero-band .tag.in .tl:nth-child(3) i{transition-delay:.3s}
+.hero-band .tag em{font-style:normal;color:var(--cyan)}
+.hero-band .tag .tl i.go{transition:transform .2s linear,opacity .2s linear,filter .2s linear}
+.hero-band::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.22);z-index:1}
+.circle{position:absolute;right:var(--ml);bottom:8%;z-index:3;width:140px;height:140px}
+.circle svg{width:100%;height:100%;animation:spin 20s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* marquee */
+.marquee{overflow:hidden;padding:34px 0;border-bottom:1px solid var(--line)}
+.marquee .track{display:flex;width:max-content;animation:mq 40s linear infinite}
+.marquee span{font-family:'Italiana',serif;font-size:clamp(40px,5vw,76px);text-transform:uppercase;white-space:nowrap;padding:0 36px;display:flex;align-items:center;gap:72px}
+.marquee span::after{content:"✳";font-size:.4em;color:var(--cyan)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* reveal */
+[data-r]{opacity:0;transform:translateY(50px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease)}
+[data-r].in{opacity:1;transform:none}
+[data-r="2"]{transition-delay:.12s}[data-r="3"]{transition-delay:.24s}[data-r="4"]{transition-delay:.36s}
+.ri{position:relative;overflow:hidden;background:var(--sand);border-radius:6px}
+.ri img{width:100%;height:115%;object-fit:cover;transform:scale(1.2);transition:transform 1.8s var(--ease)}
+.ri::after{content:"";position:absolute;inset:0;background:var(--ivory);transform-origin:top;transition:transform 1.3s var(--ease)}
+.ri.in img{transform:scale(1)}
+.ri.in::after{transform:scaleY(0)}
+
+/* section title row: big display left + korean right */
+.st{align-items:end;margin-bottom:90px}
+.st .dsp{grid-column:1/8;font-size:clamp(56px,8vw,128px)}
+.st .kh{grid-column:8/13;padding-bottom:10px}
+.stc{text-align:center;margin-bottom:90px}
+.stc .dsp{font-size:clamp(56px,8vw,128px)}
+.stc .p{margin-top:24px}
+
+/* about (mission) */
+.about .body{align-items:start}
+.about .left{grid-column:1/5;display:flex;flex-direction:column;gap:28px}
+.about .left .ri{height:300px;width:70%}
+.about .big{grid-column:6/13;height:760px}
+.pillars{margin-top:140px;row-gap:var(--gut)}
+.pillar{grid-column:span 4;background:#fff;border-radius:6px;padding:34px 30px 38px;display:flex;flex-direction:column;gap:14px;box-shadow:0 1px 0 var(--line);transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+.pillar:hover{transform:translateY(-8px);box-shadow:0 30px 60px -36px rgba(5,5,5,.35)}
+.pillar .no{font-family:'Inter',sans-serif;font-size:13px;color:var(--ink50);letter-spacing:.1em}
+.pillar .dsp{font-size:36px}
+.pillar h3{font-size:19px;font-weight:600}
+.pillar .bar{height:2px;width:30px;background:var(--cyan);transition:width .6s var(--ease)}
+.pillar:hover .bar{width:100%}
+
+/* signature (product grid) */
+.signature{background:var(--ivory2)}
+.cards{row-gap:70px}
+.card{grid-column:span 4;display:flex;flex-direction:column;align-items:center;text-align:center;background:#fff;border-radius:8px;padding:14px 14px 40px;box-shadow:0 1px 0 var(--line);transition:transform .6s var(--ease),box-shadow .6s var(--ease),opacity 1.2s var(--ease)}
+.card.in:hover{transform:translateY(-10px);box-shadow:0 40px 70px -40px rgba(5,5,5,.35)}
+.card .thumb{position:relative;width:100%;aspect-ratio:3/4;overflow:hidden;border-radius:4px;background:var(--sand)}
+.card .thumb img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.card .thumb img.z120{scale:1.2;transform-origin:50% 38%}
+.card .thumb img.up50{height:calc(100% + 50px);translate:0 -50px}
+.card:hover .thumb img{transform:scale(1.06)}
+.card .thumb .badge{position:absolute;left:16px;top:16px;background:rgba(255,253,247,.9);border-radius:999px;padding:6px 12px}
+.card .en{margin-top:32px}
+.card h3{font-size:24px;font-weight:600;margin:10px 0 14px;letter-spacing:-.02em;transition:color .3s}
+.card:hover h3{color:var(--cyanD)}
+.card .p{max-width:340px;padding:0 12px}
+.card .tags{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:18px 0 26px}
+.card .tags span{font-size:14px;padding:5px 12px;border-radius:999px;background:var(--ivory2);color:var(--ink80)}
+
+/* feature (full screen stacking) */
+.feature{position:relative;background:var(--ink)}
+.fpanel{position:sticky;top:0;height:100vh;min-height:640px;overflow:hidden;color:#fff}
+.fpanel .bgw{position:absolute;inset:0;overflow:hidden}
+.fpanel .bgw img{width:100%;height:100%;object-fit:cover;transform:scale(1.2);transition:transform 2s var(--ease)}
+.fpanel.in .bgw img{transform:scale(1)}
+.fpanel .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,5,5,.6) 0%,rgba(5,5,5,.25) 50%,rgba(5,5,5,0) 80%)}
+.fpanel .dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:3}
+.fpanel .cnt{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center}
+.fpanel .cnt>*{max-width:calc(var(--col)*7 + var(--gut)*6)}
+.fpanel .dsp{font-size:clamp(60px,8.4vw,136px)}
+.fpanel .dsp em{font-style:normal;color:var(--cyan)}
+.fpanel .kh{margin:30px 0 16px}
+.fpanel .p{color:rgba(255,255,255,.85);max-width:calc(var(--col)*5 + var(--gut)*4)}
+.fpanel .pill{margin-top:34px}
+.fpanel .m{display:block;overflow:hidden}
+.fpanel .m>*{display:block;transform:translateY(105%);opacity:0;transition:transform 1.1s var(--ease),opacity .9s}
+.fpanel .m>.pill{display:inline-flex}
+.fpanel.in .m>*{transform:none;opacity:1}
+.fpanel.in .m:nth-child(1)>*{transition-delay:.25s}.fpanel.in .m:nth-child(2)>*{transition-delay:.35s}.fpanel.in .m:nth-child(3)>*{transition-delay:.45s}.fpanel.in .m:nth-child(4)>*{transition-delay:.55s}
+.fpanel .count{position:absolute;right:var(--ml);bottom:48px;z-index:2;font-family:'Inter',sans-serif;font-size:14px;letter-spacing:.14em;display:flex;align-items:center;gap:14px}
+.fpanel .count b{color:var(--cyan);font-weight:600}
+.fpanel .count i{display:block;width:60px;height:1px;background:rgba(255,255,255,.4)}
+
+
+/* A NEW STANDARD: pinned background + rising cards */
+.ns{position:relative;background:var(--sand)}
+.ns .bgwrap{position:absolute;inset:0;z-index:0}
+.ns .pinbg{position:sticky;top:0;height:100vh;overflow:hidden}
+.ns .pinbg img{width:100%;height:100%;object-fit:cover;transform:scale(1.25);transform-origin:50% 60%;will-change:transform}
+.ns .pinbg::after{content:"";position:absolute;inset:0;background:rgba(5,5,5,.22)}
+.ns .ttl{position:relative;z-index:1;height:120vh;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff}
+.ns .ttl .dsp{font-size:clamp(80px,13vw,220px);line-height:.88}
+.ns .ttl .dsp span{display:block;overflow:hidden}
+.ns .ttl .dsp span i{display:block;font-style:normal;transform:translateY(105%);transition:transform 1.3s var(--ease)}
+.ns .ttl.in .dsp span i{transform:none}
+.ns .ttl.in .dsp span:nth-child(2) i{transition-delay:.12s}
+.ns .cards3{position:relative;z-index:1;padding-bottom:22vh;row-gap:var(--gut);align-items:stretch}
+.nscard{grid-column:span 4;min-height:640px;border-radius:6px;overflow:hidden;position:relative;display:flex;flex-direction:column;padding:40px 34px;background:var(--ivory)}
+.nscard.img{color:#fff;background:#222}
+.nscard.img .bgi{position:absolute;inset:0}
+.nscard.img .bgi img{width:100%;height:100%;object-fit:cover;transform:scale(1.15);transition:transform 1.6s var(--ease)}
+.nscard.img.in .bgi img{transform:scale(1)}
+.nscard.img .bgi::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,5,.05),rgba(5,5,5,.55))}
+.nscard>*{position:relative;z-index:1}
+.nscard .dsp{font-size:clamp(54px,5.4vw,88px)}
+.nscard .p{margin-top:auto}
+.nscard.img .p{color:rgba(255,255,255,.9)}
+.nscard .pill{align-self:flex-start;margin-top:24px}
+.nscard.mid{align-items:center;justify-content:center;text-align:center;gap:22px}
+.nscard.mid .dsp{font-size:clamp(34px,3vw,50px);line-height:1.05}
+.nscard.mid .chips{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:20px}
+.nscard.mid .chips span{border:1px solid var(--line);border-radius:999px;padding:7px 14px}
+.nscard .thumb2{margin-top:30px;height:220px;border-radius:4px;overflow:hidden}
+.nscard .thumb2 img{width:100%;height:100%;object-fit:cover}
+.nscard .head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.nscard:nth-child(2){transition-delay:.12s}.nscard:nth-child(3){transition-delay:.24s}
+
+/* CARE THAT LASTS (brand-story style) */
+.lasts{position:relative;background:var(--ivory2)}
+.lasts .wrapL{display:grid;grid-template-columns:calc(var(--ml) + var(--col)*7 + var(--gut)*6) 1fr;align-items:start}
+.lasts .vid{position:sticky;top:0;height:100vh;overflow:hidden;background:#cfc6b8}
+.lasts .vid video{width:100%;height:100%;object-fit:cover}
+.lasts .txt{padding:120px var(--ml) 160px var(--gut);display:flex;flex-direction:column}
+.lasts .meta{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:60px}
+.lasts .dsp{font-size:clamp(60px,6.6vw,110px)}
+.lasts .lead{margin-top:44px;font-size:23px;line-height:1.85;color:var(--ink)}
+.lasts .lead b{font-weight:600}
+.lasts .para{margin-top:46vh;font-size:22px;line-height:1.95;color:var(--ink80)}
+.lasts .para:first-of-type{margin-top:40vh}
+.lasts .para.last{margin-bottom:10vh}
+
+/* reservation water video */
+.resv .bg video{width:100%;height:100%;object-fit:cover;filter:brightness(.45) saturate(.8)}
+
+/* footer letters */
+.ft .big .ch{display:inline-block;transform:translateY(110%);opacity:0;transition:transform 1.2s var(--ease),opacity 1.2s var(--ease),color .4s}
+.ft .big.in .ch{transform:none;opacity:1}
+.ft .big{overflow:hidden;padding-bottom:.04em}
+.ft .big .ch:hover{color:var(--cyan);transform:translateY(-6%)}
+.ft .big .sp{display:inline-block;width:.28em}
+
+/* program */
+.plist{border-top:1px solid var(--ink)}
+.pitem{position:relative;display:grid;grid-template-columns:var(--col) calc(var(--col)*5 + var(--gut)*4) 1fr var(--col);column-gap:var(--gut);align-items:center;padding:30px 0;border-bottom:1px solid var(--line);isolation:isolate;overflow:hidden;transition:padding .6s var(--ease),opacity 1.2s var(--ease),transform 1.2s var(--ease)}
+.pitem::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--cyan);transform:scaleY(0);transform-origin:bottom;transition:transform .55s var(--ease)}
+.pitem:hover{padding-left:24px;padding-right:24px}
+.pitem:hover::before{transform:scaleY(1)}
+.pitem .no{font-family:'Inter',sans-serif;font-size:14px;letter-spacing:.1em;color:var(--ink50)}
+.pitem:hover .no{color:var(--ink)}
+.pitem h3{font-size:clamp(24px,2.4vw,34px);font-weight:600;letter-spacing:-.03em}
+.pitem .d{font-size:16px;color:var(--ink80)}
+.pitem .ar{justify-self:end;font-size:24px;transition:transform .5s var(--ease)}
+.pitem:hover .ar{transform:rotate(-45deg)}
+.preview{position:fixed;left:0;top:0;width:280px;height:360px;pointer-events:none;z-index:40;overflow:hidden;border-radius:6px;opacity:0;transform:translate(-50%,-50%) scale(.8);transition:opacity .4s,transform .5s var(--ease)}
+.preview.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.preview img{width:100%;height:100%;object-fit:cover}
+
+/* doctor */
+.doctor{background:var(--ivory2)}
+.doctor .body{align-items:end}
+.doctor .ph{grid-column:1/6;height:780px}
+.doctor .info{grid-column:7/13;display:flex;flex-direction:column;gap:28px;padding-bottom:20px}
+.doctor .q{font-size:clamp(28px,2.8vw,44px);font-weight:500;line-height:1.45;letter-spacing:-.03em}
+.doctor .name{display:flex;align-items:baseline;gap:16px}
+.doctor .name b{font-size:26px;font-weight:600}
+.doctor .name span{font-size:16px;color:var(--ink50)}
+.career li{display:flex;gap:16px;padding:14px 0;border-top:1px solid var(--line);font-size:17px;color:var(--ink80);transition:padding .4s var(--ease)}
+.career li:last-child{border-bottom:1px solid var(--line)}
+.career li::before{content:"+";color:var(--cyanD)}
+.career li:hover{padding-left:8px}
+.doctor .sign{font-family:'Italiana',serif;font-size:44px}
+
+/* journey: big centered title + floating cards */
+.journey{position:relative;min-height:1420px;padding:200px 0}
+.journey .center{position:relative;z-index:2;text-align:center;display:flex;flex-direction:column;align-items:center;gap:26px;padding-top:180px}
+.journey .center .dsp{font-size:clamp(64px,10vw,160px)}
+.journey .center .kh{max-width:520px}
+.fcard{position:absolute;z-index:3;display:flex;align-items:flex-end;gap:0;width:calc(var(--col)*4 + var(--gut)*3);transition:transform .6s var(--ease)}
+.fcard .im{width:150px;height:190px;border-radius:4px;overflow:hidden;background:var(--sand)}
+.fcard .im img{width:100%;height:100%;object-fit:cover}
+.fcard .im{flex:0 0 auto}
+.fcard .box{flex:1;min-width:0;background:#fff;padding:16px 22px 18px;box-shadow:0 20px 50px -30px rgba(5,5,5,.35);margin-left:-20px;margin-bottom:24px}
+.fcard .box .lbl{color:var(--ink50)}
+.fcard .box .dsp{font-size:30px;margin:6px 0 6px}
+.fcard .box p{font-size:15px;color:var(--ink80);line-height:1.6}
+.fcard:hover{transform:translateY(-8px)}
+.fcard.c1{left:calc(var(--ml) + var(--col)*7 + var(--gut)*7);top:120px}
+.fcard.c2{left:var(--ml);top:780px}
+.fcard.c3{left:calc(var(--ml) + var(--col)*8 + var(--gut)*8);top:960px}
+.fcard.c4{left:calc(var(--ml) + var(--col)*1 + var(--gut)*1);top:1160px}
+
+/* space */
+.space{overflow:hidden;background:var(--ivory2)}
+.slider{display:flex;gap:var(--gut);cursor:grab;user-select:none;padding-left:var(--ml);overflow-x:auto;scrollbar-width:none;align-items:flex-start}
+.slider::-webkit-scrollbar{display:none}
+.slider.drag{cursor:grabbing}
+.slide{flex:0 0 auto;width:max(calc(var(--col)*4 + var(--gut)*3),280px)}
+.slide:nth-child(even){margin-top:80px}
+.slide .ri{height:560px}
+.slide:nth-child(even) .ri{height:440px}
+.slide img{pointer-events:none}
+.slide .ri.in img{transition:transform 1.4s var(--ease)}
+.slide:hover .ri.in img{transform:scale(1.05)}
+.slide p{margin-top:16px;display:flex;justify-content:space-between;align-items:baseline}
+.slide p .dsp{font-size:26px}
+.slide p span:last-child{font-size:15px;color:var(--ink50)}
+.prog{height:1px;background:var(--line);margin-top:60px;position:relative}
+.prog i{position:absolute;left:0;top:0;height:2px;margin-top:-.5px;background:var(--cyan);width:20%;transition:width .3s}
+
+/* board */
+.board .cols{row-gap:60px}
+.board .cols>:first-child{grid-column:1/7}
+.board .cols>:last-child{grid-column:8/13}
+.board h3{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:24px}
+.board h3 .dsp{font-size:44px}
+.post{display:flex;justify-content:space-between;gap:20px;padding:20px 0;border-top:1px solid var(--line);font-size:17px;transition:padding .45s var(--ease),color .3s}
+.post:last-child{border-bottom:1px solid var(--line)}
+.post time{font-family:'Inter',sans-serif;font-size:14px;color:var(--ink50);white-space:nowrap}
+.post:hover{padding-left:12px;color:var(--cyanD)}
+
+/* reservation (dark CTA band) */
+.resv{position:relative;color:#fff;overflow:hidden;background:var(--ink)}
+.resv .bg{position:absolute;left:0;right:0;top:-10%;height:120%}
+.resv .bg img{width:100%;height:100%;object-fit:cover;filter:brightness(.38) saturate(.7)}
+.resv .wrap{position:relative;z-index:2}
+.resv .st .kh{color:rgba(255,255,255,.85)}
+.rgrid{row-gap:var(--gut);align-items:stretch}
+.rcard{background:rgba(255,253,247,.06);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.16);border-radius:6px;padding:36px 28px;display:flex;flex-direction:column;gap:24px;transition:border-color .5s,transform .6s var(--ease)}
+.rcard:hover{border-color:var(--cyan);transform:translateY(-6px)}
+.rgrid .rcard:nth-child(1){grid-column:span 4}.rgrid .rcard:nth-child(2){grid-column:span 5}.rgrid .rcard:nth-child(3){grid-column:span 3}
+.rcard .t{display:flex;justify-content:space-between;align-items:baseline}
+.rcard .t .dsp{font-size:34px}
+.rcard .t small{font-size:15px;color:rgba(255,255,255,.65)}
+.hours{display:grid;grid-template-columns:84px 1fr;gap:12px 16px;font-size:17px;line-height:1.6}
+.hours dt{color:rgba(255,255,255,.55)}
+.hours .note{grid-column:1/-1;margin-top:6px;padding-top:14px;border-top:1px solid rgba(255,255,255,.16);font-size:15px;color:var(--cyan)}
+.map{flex:1;min-height:240px;position:relative;overflow:hidden;border-radius:4px;background:#222}
+.map img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.5)}
+.map .pin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-family:'Inter',sans-serif;font-size:14px;letter-spacing:.12em}
+.map .pin i{width:14px;height:14px;border-radius:50%;background:var(--cyan);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(5,207,231,.7)}70%{box-shadow:0 0 0 22px rgba(5,207,231,0)}100%{box-shadow:0 0 0 0 rgba(5,207,231,0)}}
+.addr{font-size:17px;line-height:1.8}
+.addr span{display:block;font-size:15px;color:rgba(255,255,255,.65)}
+.tel{font-family:'Italiana',serif;font-size:46px;line-height:1;transition:color .3s}
+.tel:hover{color:var(--cyan)}
+.ch{display:flex;flex-direction:column;gap:8px;margin-top:auto}
+.ch .pill{width:100%;justify-content:space-between}
+
+/* footer */
+.ft{background:var(--ivory);padding:120px 0 40px;font-size:15px;line-height:1.9;color:var(--ink80)}
+.ft .big{font-family:'Italiana',serif;text-transform:uppercase;color:var(--ink);line-height:.85;white-space:nowrap;margin-bottom:70px}
+.ft .row{align-items:start;padding-top:40px;border-top:1px solid var(--ink)}
+.ft .row>:nth-child(1){grid-column:1/5}
+.ft .row>:nth-child(2){grid-column:5/8}
+.ft .row>:nth-child(3){grid-column:8/11}
+.ft .row>:nth-child(4){grid-column:11/13;text-align:right}
+.ft h4{font-family:'Inter',sans-serif;font-size:13px;letter-spacing:.14em;font-weight:600;color:var(--ink);margin-bottom:14px}
+.ft a{transition:color .3s}.ft a:hover{color:var(--cyanD)}
+.ft .copy{display:flex;justify-content:space-between;margin-top:70px;font-family:'Inter',sans-serif;font-size:13px;letter-spacing:.06em;color:var(--ink50)}
+
+/* quick + cursor + grid guide */
+.quick{position:fixed;right:24px;bottom:28px;z-index:45;display:flex;flex-direction:column;gap:8px;opacity:0;transform:translateX(30px);pointer-events:none;transition:opacity .6s,transform .6s var(--ease)}
+.quick.on{opacity:1;transform:none;pointer-events:auto}
+.quick a{width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;background:#fff;color:var(--ink);box-shadow:0 10px 30px -12px rgba(5,5,5,.35);transition:transform .45s var(--ease),background .3s,color .3s}
+.quick a:first-child{background:var(--cyan);color:#fff}
+.quick a:hover{transform:translateY(-4px) scale(1.06);background:var(--ink);color:#fff}
+.cursor{position:fixed;left:0;top:0;width:10px;height:10px;border-radius:50%;background:var(--cyan);pointer-events:none;z-index:200;transform:translate(-50%,-50%);transition:width .35s var(--ease),height .35s var(--ease),background .35s,opacity .3s;opacity:0;mix-blend-mode:multiply}
+.cursor.big{width:70px;height:70px;background:rgba(5,207,231,.25)}
+@media (hover:none){.cursor,.preview{display:none}}
+.gridview{position:fixed;inset:0;z-index:300;pointer-events:none;display:none}
+.gridview.on{display:block}
+.gridview .wrap,.gridview .g12{height:100%}
+.gridview i{background:rgba(255,0,0,.08);border-left:1px solid rgba(255,0,0,.25);border-right:1px solid rgba(255,0,0,.25)}
+
+/* responsive */
+@media (max-width:1024px){
+  .nscard{grid-column:1/-1}
+  .nscard{min-height:480px}
+  .lasts .wrapL{grid-template-columns:1fr}
+  .lasts .vid{position:relative;height:70vh}
+  .lasts .txt{padding:80px var(--mar)}
+  .lasts .para,.lasts .para:first-of-type{margin-top:60px}
+  .hero h1,.hero .ko,.hero .btns,.hero .card{grid-column:1/-1}
+  .hero .card{grid-row:auto;margin-top:50px}
+  .st .dsp,.st .kh,.about .left,.about .big,.doctor .ph,.doctor .info,.board .cols>:nth-child(n){grid-column:1/-1}
+  .about .big{height:560px;margin-top:40px}
+  .doctor .ph{height:600px;margin-bottom:40px}
+  .card,.pillar{grid-column:span 6}
+  .rgrid .rcard:nth-child(1),.rgrid .rcard:nth-child(3){grid-column:span 6}.rgrid .rcard:nth-child(2){grid-column:1/-1}
+  .journey{min-height:0}
+  .journey .center{padding-top:0;margin-bottom:60px}
+  .fcard{position:relative;left:auto!important;top:auto!important;margin:0 auto 30px;width:min(100%,460px)}
+  .ft .row>:nth-child(n){grid-column:span 6;text-align:left;margin-bottom:30px}
+}
+@media (max-width:680px){
+  :root{--mar:22px;--gut:16px}
+  .sec{padding:110px 0}
+  .card,.pillar,.rgrid .rcard:nth-child(n){grid-column:1/-1}
+  .pitem{grid-template-columns:36px 1fr 24px}
+  .pitem .d{display:none}
+  .hd .lang{display:none}
+  .fcard .im{width:110px;height:140px}
+  .fcard .box{min-width:190px}
+  .slide .ri{height:400px}.slide:nth-child(even) .ri{height:320px}
+  .circle{width:100px;height:100px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}[data-r]{opacity:1;transform:none}.ri::after{display:none}.ri img{transform:none}}
+</style>
 </head>
 <body>
-<p><a href="https://www.aboutnew.studio/#mediweb">MediWeb — ABOUT NEW 바로가기 →</a></p>
+<div class="topbar" id="topbar">
+  <div class="in">
+    <span><b>12월 이벤트</b> · 첫 방문 피부 정밀 진단 무료 · 스킨부스터 패키지 20% 할인</span>
+    <button type="button" id="closeBar">오늘 하루 보지 않기 ✕</button>
+  </div>
+</div>
+
+<div class="loader" id="loader"><div class="logo">XENXEN CLINIC</div><div class="bar"></div></div>
+<div class="gridview" id="gridview"><div class="wrap"><div class="g12"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+<div class="cursor" id="cursor"></div>
+<div class="preview" id="preview"><img id="previewImg" src="" alt=""></div>
+
+<header class="hd" id="hd">
+  <div class="wrap in">
+    <a href="#top" class="logo">XENXEN CLINIC</a>
+    <div class="r">
+      <div class="lang"><a href="#top" class="on">KO</a><a href="#top">EN</a><a href="#top">CN</a></div>
+      <a href="#reservation" class="pill">Reservation</a>
+      <button type="button" class="burger" id="burger" aria-label="메뉴 열기"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu">
+  <div class="wrap top"><span class="hd logo" style="position:static;font-family:'Italiana',serif;font-size:24px">XENXEN CLINIC</span><button type="button" class="close" id="menuClose">CLOSE ✕</button></div>
+  <nav class="wrap">
+    <a href="#about"><span class="dsp">About</span><small>클리닉 소개</small></a>
+    <a href="#signature"><span class="dsp">Signature</span><small>시그니처 시술</small></a>
+    <a href="#program"><span class="dsp">Program</span><small>진료 프로그램</small></a>
+    <a href="#doctor"><span class="dsp">Doctor</span><small>의료진</small></a>
+    <a href="#space"><span class="dsp">Space</span><small>공간</small></a>
+    <a href="#reservation"><span class="dsp">Reservation</span><small>예약 · 오시는 길</small></a>
+  </nav>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap g12">
+    <h1 class="dsp"><span class="ln"><span>Skin,</span></span><span class="ln"><span>Balanced</span></span></h1>
+    <div class="card fade d2">
+      <div class="im"><img src="https://images.unsplash.com/photo-1706795033855-eee02f726868?auto=format&fit=crop&w=1400&q=80" alt="맑은 피부의 여성"></div>
+      <div class="row">
+        <span class="lbl">For skin that<br>feels like you,<br>every day</span>
+        <p class="p">유행하는 시술보다 지금 당신의 피부에 꼭 필요한 한 가지. 진단부터 사후 관리까지, 대표원장이 직접 함께합니다.</p>
+      </div>
+    </div>
+    <p class="ko fade d1">피부의 결을 읽고, 가장 나다운 균형을 설계합니다.</p>
+    <div class="btns fade d3"><a href="#reservation" class="pill">상담 예약하기 <span class="arw">→</span></a><a href="#signature" class="pill line">시그니처 시술 <span class="arw">→</span></a></div>
+    <span class="cue" aria-hidden="true">SCROLL<i></i></span>
+  </div>
+  <div class="hero-band">
+    <div class="bg par" data-speed="0.15"><img src="https://images.unsplash.com/photo-1655028363534-24b96530f8ae?auto=format&fit=crop&w=2400&q=80" alt="턱에 손을 얹은 여성"></div>
+    <div class="tag" id="bandTag" data-ri><span class="tl"><i data-dx="1">Read the skin,</i></span><span class="tl"><i data-dx="1">Design the <em>balance</em>,</i></span><span class="tl"><i data-dx="1">Keep the result</i></span></div>
+    <div class="circle" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><path id="cp" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text fill="#fff" font-family="Inter, sans-serif" font-size="13" font-weight="500" letter-spacing="5"><textPath href="#cp">XENXEN CLINIC · DERMATOLOGY · SKIN BALANCE ·</textPath></text></svg></div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track">
+  <span>Read the skin</span><span>Design the balance</span><span>Keep the result</span><span>XENXEN Clinic</span>
+  <span>Read the skin</span><span>Design the balance</span><span>Keep the result</span><span>XENXEN Clinic</span>
+</div></div>
+
+<!-- ABOUT -->
+<section class="sec about" id="about">
+  <div class="wrap">
+    <div class="g12 st"><h2 class="dsp" data-r>About</h2><p class="kh" data-r="2">더하는 시술보다,<br>정확한 시술.</p></div>
+    <div class="g12 body">
+      <div class="left">
+        <span class="glyph" data-r>+</span>
+        <p class="p" data-r="2">젠젠클리닉은 많은 시술을 묶은 패키지 대신, 한 사람의 피부 상태와 생활 패턴을 먼저 읽습니다. 꼭 필요한 시술만 정확한 순서와 강도로 설계하기에, 결과는 자연스럽고 오래 머뭅니다.</p>
+        <div data-r="3"><a href="#doctor" class="ulink">원장 소개 보기 →</a></div>
+        <div class="ri" data-ri style="margin-top:60px"><img src="https://images.unsplash.com/photo-1748543668646-e81cda0890f3?auto=format&fit=crop&w=900&q=80" alt="스킨케어 제품"></div>
+      </div>
+      <div class="ri big" data-ri><img class="par" data-speed="0.06" src="https://images.unsplash.com/photo-1706795034830-de41aee06afa?auto=format&fit=crop&w=1400&q=80" alt="클리닉 라운지"></div>
+    </div>
+    <div class="g12 pillars">
+      <div class="pillar" data-r><span class="no">01</span><span class="dsp">Read : Skin</span><h3>정확한 진단</h3><p class="p">피부 분석 장비와 1:1 문진으로 두께·색소·탄력·장벽 상태를 꼼꼼히 읽습니다.</p><span class="bar"></span></div>
+      <div class="pillar" data-r="2"><span class="no">02</span><span class="dsp">Design : Balance</span><h3>균형의 설계</h3><p class="p">얼굴 전체의 비율을 보고, 필요한 시술만 순서와 강도까지 설계합니다.</p><span class="bar"></span></div>
+      <div class="pillar" data-r="3"><span class="no">03</span><span class="dsp">Keep : Result</span><h3>오래가는 관리</h3><p class="p">시술 기록을 쌓아 좋아진 피부가 오래 유지되도록 함께 관리합니다.</p><span class="bar"></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- A NEW STANDARD -->
+<section class="ns" id="standard">
+  <div class="bgwrap"><div class="pinbg"><img id="nsImg" src="https://images.unsplash.com/photo-1595248712807-2bb09673bfe0?auto=format&fit=crop&w=2400&q=80" alt="A NEW STANDARD 배경"></div></div>
+  <div class="ttl" data-ri><h2 class="dsp"><span><i>A New</i></span><span><i>Standard</i></span></h2></div>
+  <div class="wrap g12 cards3">
+    <div class="nscard img" data-r>
+      <div class="bgi"><img src="https://images.unsplash.com/photo-1716940985006-c93f30b14b59?auto=format&fit=crop&w=1000&q=80" alt="눈을 감은 여성"></div>
+      <div class="dsp">Mission</div>
+      <p class="p">피부를 정확히 읽고, 꼭 필요한 것만 설계합니다. 더하는 시술이 아닌 정확한 시술로 피부 본연의 균형을 되찾습니다.</p>
+      <a href="#about" class="pill white">About Us <span class="arw">→</span></a>
+    </div>
+    <div class="nscard mid" data-r>
+      <span class="glyph" style="color:var(--cyan)">✳</span>
+      <div class="dsp">A New Standard<br>of Skin Care</div>
+      <p class="p" style="margin-top:0">진단부터 동행까지,<br>한 사람의 피부를 오래 지켜보는 클리닉.</p>
+      <div class="chips"><span class="lbl">Diagnosis</span><span class="lbl">Design</span><span class="lbl">Follow-up</span></div>
+    </div>
+    <div class="nscard" data-r>
+      <div class="head"><div class="dsp">Vision</div><span class="lbl" style="color:var(--ink50);text-align:right">XENXEN<br>Clinic</span></div>
+      <p class="p" style="margin-top:24px">오늘의 변화보다 1년 뒤의 피부를 먼저 생각합니다. 시술 기록을 쌓아 좋아진 피부가 오래 머무는 새로운 기준을 만듭니다.</p>
+      <a href="#doctor" class="pill">Our Doctor <span class="arw">→</span></a>
+      <div class="thumb2"><img src="https://images.unsplash.com/photo-1748543668676-ea8241cb3886?auto=format&fit=crop&w=900&q=80" alt="홈케어 제품"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SIGNATURE -->
+<section class="sec signature" id="signature">
+  <div class="wrap">
+    <div class="stc"><h2 class="dsp" data-r>Signature</h2><p class="p" data-r="2">가장 많이 찾으시는 세 가지 고민을, 대표원장이 직접 설계한 프로토콜로 해결합니다.</p></div>
+    <div class="g12 cards">
+      <a href="#reservation" class="card" data-r>
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1728727267814-792db55ce678?fit=facearea&facepad=1.6&w=786&h=1040&q=80" alt="리프팅" class="up50"><span class="badge lbl">01</span></div>
+        <span class="lbl en">Balance Lifting</span><h3>밸런스 리프팅</h3><p class="p">처진 구조를 층별로 잡아 윤곽의 균형을 되찾는 리프팅.</p>
+        <div class="tags"><span>울쎄라</span><span>써마지 FLX</span><span>슈링크</span></div><span class="pill">View More</span>
+      </a>
+      <a href="#reservation" class="card" data-r="2">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1718389692380-0e9c56235981?fit=facearea&facepad=3.2&w=786&h=1040&q=80" alt="색소 케어" class="z120 up50"><span class="badge lbl">02</span></div>
+        <span class="lbl en">Clear Tone</span><h3>클리어 톤 레이저</h3><p class="p">기미·잡티·홍조를 원인별로 나눠 레이저 조합을 달리합니다.</p>
+        <div class="tags"><span>피코토닝</span><span>엑셀V</span><span>IPL</span></div><span class="pill">View More</span>
+      </a>
+      <a href="#reservation" class="card" data-r="3">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1655026392641-bf283a5f12d4?fit=facearea&facepad=3.2&w=786&h=1040&q=80" alt="스킨부스터"><span class="badge lbl">03</span></div>
+        <span class="lbl en">Skin Booster</span><h3>스킨 부스터</h3><p class="p">수분과 콜라겐을 채워 결과 광을 오래 유지하는 정기 관리.</p>
+        <div class="tags"><span>리쥬란</span><span>쥬베룩</span><span>스킨보톡스</span></div><span class="pill">View More</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURE (full-screen stacking) -->
+<section class="feature" id="feature">
+  <div class="fpanel">
+    <div class="bgw"><img src="https://images.unsplash.com/photo-1659417281281-41b32f7bb7c9?auto=format&fit=crop&w=2000&q=80" alt="XEN LIFT 30 리프팅"></div>
+    <div class="shade"></div>
+    <div class="wrap cnt">
+      <span class="m"><span class="lbl" style="color:var(--cyan)">Signature program 01</span></span>
+      <span class="m"><span class="dsp">XEN Lift <em>30</em></span></span>
+      <span class="m"><p class="kh">30분 예약제로 만나는 밸런스 리프팅</p></span>
+      <span class="m"><p class="p">상담부터 세안, 시술, 진정 관리까지 한 사람만을 위한 30분. 피부 두께와 처짐의 방향을 분석해 탄력과 윤곽을 함께 끌어올립니다.</p></span>
+      <span class="m"><a href="#reservation" class="pill white">View More <span class="arw">→</span></a></span>
+    </div>
+    <div class="count"><b>01</b><i></i><span>03</span></div>
+    <div class="dim"></div>
+  </div>
+  <div class="fpanel">
+    <div class="bgw"><img src="https://images.unsplash.com/photo-1544717304-a2db4a7b16ee?auto=format&fit=crop&w=2000&q=80" alt="XENXEN's GLOW 스킨부스터"></div>
+    <div class="shade"></div>
+    <div class="wrap cnt">
+      <span class="m"><span class="lbl" style="color:var(--cyan)">Signature program 02</span></span>
+      <span class="m"><span class="dsp">XENXEN<em>'s</em> Glow</span></span>
+      <span class="m"><p class="kh">스킨부스터, 필요한 곳을 더 섬세하게.</p></span>
+      <span class="m"><p class="p">피부 상태에 맞춰 부스터 종류와 주입 깊이를 다르게 설계하는 맞춤 프로그램. XEN LIFT 30과 함께하면 결과가 더 오래 머뭅니다.</p></span>
+      <span class="m"><a href="#reservation" class="pill white">View More <span class="arw">→</span></a></span>
+    </div>
+    <div class="count"><b>02</b><i></i><span>03</span></div>
+    <div class="dim"></div>
+  </div>
+  <div class="fpanel">
+    <div class="bgw"><img src="https://images.unsplash.com/photo-1614817232756-bb1a0781f4b9?auto=format&fit=crop&w=2000&q=80" alt="XEN CLEAR TONE 색소 케어" style="object-position:50% 18%"></div>
+    <div class="shade"></div>
+    <div class="wrap cnt">
+      <span class="m"><span class="lbl" style="color:var(--cyan)">Signature program 03</span></span>
+      <span class="m"><span class="dsp">XEN <em>Clear</em> Tone</span></span>
+      <span class="m"><p class="kh">기미 · 잡티 · 홍조, 원인부터 맑게.</p></span>
+      <span class="m"><p class="p">색소의 깊이와 원인을 먼저 구분하고, 레이저 조합과 간격을 한 사람에게 맞춰 설계합니다. 재발을 줄이는 홈케어 가이드까지 함께 드립니다.</p></span>
+      <span class="m"><a href="#reservation" class="pill white">View More <span class="arw">→</span></a></span>
+    </div>
+    <div class="count"><b>03</b><i></i><span>03</span></div>
+    <div class="dim"></div>
+  </div>
+</section>
+
+<!-- PROGRAM -->
+<section class="sec program" id="program">
+  <div class="wrap">
+    <div class="g12 st"><h2 class="dsp" data-r>Program</h2><p class="kh" data-r="2">고민에 맞는 진료 프로그램.<br><span style="font-weight:400;font-size:17px;color:var(--ink80)">정확한 비용과 일정은 상담 후 안내해 드립니다.</span></p></div>
+    <div class="plist">
+      <a href="#reservation" class="pitem" data-r data-img="https://images.unsplash.com/photo-1555820585-c5ae44394b79?auto=format&fit=crop&w=600&h=760&q=80"><span class="no">01</span><h3>콜라겐 부스팅</h3><span class="d">탄력 · 잔주름 · 피부결</span><span class="ar">→</span></a>
+      <a href="#reservation" class="pitem" data-r data-img="https://images.unsplash.com/photo-1618161581676-ae569d5d5328?auto=format&fit=crop&w=600&h=760&q=80"><span class="no">02</span><h3>보톡스 · 필러</h3><span class="d">주름 · 윤곽 · 풀페이스 필러</span><span class="ar">→</span></a>
+      <a href="#reservation" class="pitem" data-r data-img="https://images.unsplash.com/photo-1728727325013-6aa5218a1d6d?auto=format&fit=crop&w=600&h=760&q=80"><span class="no">03</span><h3>여드름 · 흉터</h3><span class="d">압출 · 프락셀 · 서브시전</span><span class="ar">→</span></a>
+      <a href="#reservation" class="pitem" data-r data-img="https://images.unsplash.com/photo-1700319147220-57ce8725dd51?auto=format&fit=crop&w=600&h=760&q=80"><span class="no">04</span><h3>모공 · 피지</h3><span class="d">레이저 · 아쿠아필</span><span class="ar">→</span></a>
+      <a href="#reservation" class="pitem" data-r data-img="https://images.unsplash.com/photo-1761718210089-ba3bb5ccb54f?auto=format&fit=crop&w=600&h=760&q=80"><span class="no">05</span><h3>일반 피부질환</h3><span class="d">아토피 · 습진 · 사마귀 · 탈모</span><span class="ar">→</span></a>
+      <a href="#reservation" class="pitem" data-r data-img="https://images.unsplash.com/photo-1643684391140-c5056cfd3436?auto=format&fit=crop&w=600&h=760&q=80"><span class="no">06</span><h3>웰니스 · 바디</h3><span class="d">수액 · 지방분해주사 · 제모</span><span class="ar">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- CARE THAT LASTS -->
+<section class="lasts" id="lasts">
+  <div class="wrapL">
+    <div class="vid"><video autoplay muted loop playsinline preload="auto" poster="https://images.unsplash.com/photo-1655026392641-bf283a5f12d4?auto=format&fit=crop&w=1200&q=70"><source src="https://assets.mixkit.co/videos/51185/51185-720.mp4" type="video/mp4"></video></div>
+    <div class="txt">
+      <div class="meta"><span class="lbl">XENXEN CLINIC ©</span><span class="lbl">2026</span></div>
+      <h2 class="dsp" data-r>Care<br>That<br>Lasts</h2>
+      <p class="lead" data-r="2"><b>젠젠클리닉</b>이 말하는 좋은 결과는<br>시술 직후의 달라진 얼굴만을 뜻하지 않습니다.</p>
+      <p class="para" data-r>쉽게 흔들리지 않는 피부.<br>계절과 환경이 바뀌어도 유지되는 균형.<br>거울 앞에서 조금 더 편안해지는 아침.</p>
+      <p class="para" data-r>우리가 지키고 싶은 것은<br>그렇게 오래 머무는 피부의 편안함입니다.</p>
+      <p class="para last" data-r>정기적인 관리만으로도<br>피부 고민을 잊고 지낼 수 있을 만큼 편안하게.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DOCTOR -->
+<section class="sec doctor" id="doctor">
+  <div class="wrap">
+    <div class="g12 st"><h2 class="dsp" data-r>Doctor</h2><p class="kh" data-r="2">처음 상담한 의사가<br>끝까지 책임집니다.</p></div>
+    <div class="g12 body">
+      <div class="ri ph" data-ri><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&crop=faces&w=1100&h=1400&q=80" alt="대표원장 한유지"></div>
+      <div class="info">
+        <span class="lbl" data-r>Medical Director</span>
+        <p class="q" data-r="2">“오늘의 변화보다<br>1년 뒤의 피부를 먼저 생각합니다.”</p>
+        <div class="name" data-r="3"><b>한유지</b><span>대표원장 · 피부과 전문의</span></div>
+        <ul class="career" data-r="4">
+          <li>서울 소재 의과대학 졸업 · 피부과 전문의</li>
+          <li>대학병원 피부과 임상강사 역임</li>
+          <li>대한피부과학회 · 대한피부미용학회 정회원</li>
+          <li>레이저 · 리프팅 시술 경력 10년 이상</li>
+        </ul>
+        <div class="sign" data-r="4">Han Yu-ji</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<section class="journey" id="journey">
+  <div class="wrap center">
+    <span class="glyph" data-r>✳</span>
+    <h2 class="dsp" data-r="2">Care<br>Journey</h2>
+    <p class="p" data-r="3">젠젠클리닉은 네 단계로 피부와 동행합니다.</p>
+    <p class="kh" data-r="3">진단에서 시술, 그리고 그 이후까지.<br>한 사람의 피부를 오래 지켜봅니다.</p>
+  </div>
+  <div class="fcard c1" data-r><div class="im"><img src="https://images.unsplash.com/photo-1731514693674-a32211b63996?auto=format&fit=crop&w=400&q=80" alt="상담실"></div><div class="box"><span class="lbl">01</span><div class="dsp">Diagnosis</div><p>진단 — 피부 분석 장비 촬영과 대표원장 1:1 상담</p></div></div>
+  <div class="fcard c2" data-r><div class="im"><img src="https://images.unsplash.com/photo-1786937680099-779e1da6f7f7?auto=format&fit=crop&w=400&q=80" alt="설계"></div><div class="box"><span class="lbl">02</span><div class="dsp">Design</div><p>설계 — 고민·일정·예산에 맞춘 시술 순서와 강도</p></div></div>
+  <div class="fcard c3" data-r><div class="im"><img src="https://images.unsplash.com/photo-1787496994867-939269b4d323?auto=format&fit=crop&w=400&q=80" alt="시술실"></div><div class="box"><span class="lbl">03</span><div class="dsp">Treatment</div><p>시술 — 1인 시술실에서 대표원장이 직접</p></div></div>
+  <div class="fcard c4" data-r><div class="im"><img src="https://images.unsplash.com/photo-1731514721772-329626f84c8b?auto=format&fit=crop&w=400&q=80" alt="라운지"></div><div class="box"><span class="lbl">04</span><div class="dsp">Follow-up</div><p>동행 — 2주 후 경과 확인과 다음 관리 안내</p></div></div>
+</section>
+
+<!-- SPACE -->
+<section class="sec space" id="space">
+  <div class="wrap g12 st"><h2 class="dsp" data-r>Space</h2><p class="kh" data-r="2">머무는 시간까지 편안하게.<br><span style="font-weight:400;font-size:16px;color:var(--ink50)">드래그해서 공간을 둘러보세요 →</span></p></div>
+  <div class="slider" id="slider">
+    <div class="slide"><div class="ri" data-ri><img src="https://images.unsplash.com/photo-1787496994867-939269b4d323?auto=format&fit=crop&w=1000&q=80" alt="로비"></div><p><span class="dsp">Lobby</span><span>로비</span></p></div>
+    <div class="slide"><div class="ri" data-ri><img src="https://images.unsplash.com/photo-1731514693674-a32211b63996?auto=format&fit=crop&w=1000&q=80" alt="상담실"></div><p><span class="dsp">Consulting</span><span>상담실</span></p></div>
+    <div class="slide"><div class="ri" data-ri><img src="https://images.unsplash.com/photo-1786937680099-779e1da6f7f7?auto=format&fit=crop&w=1000&q=80" alt="파우더룸"></div><p><span class="dsp">Powder room</span><span>파우더룸</span></p></div>
+    <div class="slide"><div class="ri" data-ri><img src="https://images.unsplash.com/photo-1731514721772-329626f84c8b?auto=format&fit=crop&w=1000&q=80" alt="대기 공간"></div><p><span class="dsp">Lounge</span><span>대기 공간</span></p></div>
+    <div class="slide"><div class="ri" data-ri><img src="https://images.unsplash.com/photo-1739979872134-84280666bc32?auto=format&fit=crop&w=1000&q=80" alt="홈케어 존"></div><p><span class="dsp">Home care</span><span>홈케어 존</span></p></div>
+    <div class="slide" style="width:40px"></div>
+  </div>
+  <div class="wrap"><div class="prog"><i id="progBar"></i></div></div>
+</section>
+
+<!-- BOARD -->
+<section class="sec board" id="board">
+  <div class="wrap g12 cols">
+    <div data-r>
+      <h3><span class="dsp">Column</span><a href="#board" class="ulink">View all</a></h3>
+      <a href="#board" class="post"><span>겨울철 기미가 더 짙어 보이는 이유</span><time>2026.11.24</time></a>
+      <a href="#board" class="post"><span>울쎄라와 써마지, 무엇이 다를까요?</span><time>2026.11.12</time></a>
+      <a href="#board" class="post"><span>스킨부스터, 얼마나 자주 맞아야 할까</span><time>2026.10.30</time></a>
+    </div>
+    <div data-r="2">
+      <h3><span class="dsp">Notice</span><a href="#board" class="ulink">View all</a></h3>
+      <a href="#board" class="post"><span>[이벤트] 12월 첫 방문 혜택</span><time>2026.12.01</time></a>
+      <a href="#board" class="post"><span>[공지] 연말 진료시간 안내</span><time>2026.11.28</time></a>
+      <a href="#board" class="post"><span>[공지] 네이버 예약 오픈</span><time>2026.11.10</time></a>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVATION -->
+<section class="sec resv" id="reservation">
+  <div class="bg par" data-speed="0.12"><video autoplay muted loop playsinline preload="auto" poster="https://images.unsplash.com/photo-1746132730694-92a72b5dc843?auto=format&fit=crop&w=2000&q=70"><source src="https://assets.mixkit.co/videos/18312/18312-1080.mp4" type="video/mp4"></video></div>
+  <div class="wrap">
+    <div class="g12 st"><h2 class="dsp" data-r>Reservation</h2><p class="kh" data-r="2">100% 예약제로 운영합니다.<br><span style="font-weight:400;font-size:17px;color:rgba(255,255,255,.7)">기다림 없이 온전히 상담받으실 수 있도록, 모든 진료는 예약 후 진행됩니다.</span></p></div>
+    <div class="g12 rgrid">
+      <div class="rcard" data-r>
+        <div class="t"><span class="dsp">Hours</span><small>진료시간</small></div>
+        <dl class="hours">
+          <dt>월 – 금</dt><dd>10:00 – 19:00</dd>
+          <dt>목요일</dt><dd>10:00 – 21:00 야간진료</dd>
+          <dt>토요일</dt><dd>10:00 – 16:00</dd>
+          <dt>점심시간</dt><dd>13:00 – 14:00</dd>
+          <dt>휴진</dt><dd>일요일 · 공휴일</dd>
+          <dd class="note">토요일은 점심시간 없이 진료합니다.</dd>
+        </dl>
+      </div>
+      <div class="rcard" data-r="2">
+        <div class="t"><span class="dsp">Location</span><small>오시는 길</small></div>
+        <div class="map"><img src="https://images.unsplash.com/photo-1730402224803-7e17932be9d4?auto=format&fit=crop&w=1200&q=70" alt=""><div class="pin"><i></i>XENXEN CLINIC · 압구정로데오</div></div>
+        <p class="addr">서울특별시 강남구 압구정로 000, 젠젠빌딩 5층<span>압구정로데오역 3번 출구 도보 3분 · 발렛 주차 가능</span></p>
+      </div>
+      <div class="rcard" data-r="3">
+        <div class="t"><span class="dsp">Contact</span><small>예약 · 상담</small></div>
+        <a href="#reservation" class="tel">02.000.0000</a>
+        <div class="ch">
+          <a href="#reservation" class="pill">네이버 예약 <span class="arw">→</span></a>
+          <a href="#reservation" class="pill white">카카오톡 상담 <span class="arw">→</span></a>
+          <a href="#reservation" class="pill white">WeChat · LINE <span class="arw">→</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="big" id="ftBig" data-ri><span class="ch" style="transition-delay:0.00s">X</span><span class="ch" style="transition-delay:0.06s">E</span><span class="ch" style="transition-delay:0.12s">N</span><span class="ch" style="transition-delay:0.18s">X</span><span class="ch" style="transition-delay:0.24s">E</span><span class="ch" style="transition-delay:0.30s">N</span><span class="sp"></span><span class="ch" style="transition-delay:0.42s">C</span><span class="ch" style="transition-delay:0.48s">L</span><span class="ch" style="transition-delay:0.54s">I</span><span class="ch" style="transition-delay:0.60s">N</span><span class="ch" style="transition-delay:0.66s">I</span><span class="ch" style="transition-delay:0.72s">C</span></div>
+    <div class="g12 row">
+      <div><h4>XENXEN CLINIC</h4>젠젠클리닉 · 대표자 한유지<br>사업자등록번호 000-00-00000<br>서울특별시 강남구 압구정로 000, 젠젠빌딩 5층</div>
+      <div><h4>MENU</h4><a href="#about">About</a><br><a href="#signature">Signature</a><br><a href="#program">Program</a><br><a href="#reservation">Reservation</a></div>
+      <div><h4>CONTACT</h4>대표전화 02-000-0000<br>카카오톡 @xenxenclinic<br>평일 10:00 – 19:00</div>
+      <div><h4>SNS</h4><a href="#top">Instagram</a><br><a href="#top">YouTube</a><br><a href="#top">Blog</a></div>
+    </div>
+    <div class="copy"><span>© 2026 XENXEN CLINIC. All rights reserved.</span><span><a href="#top">개인정보처리방침</a> · <a href="#top">비급여 진료비용 안내</a></span></div>
+  </div>
+</footer>
+
+<div class="quick" id="quick"><a href="#reservation">예약</a><a href="#reservation">상담</a><a href="#top" aria-label="맨 위로">TOP</a></div>
+
+<script>
+(function(){
+  document.querySelectorAll('img').forEach(function(im){im.addEventListener('error',function(){im.style.opacity='0';});});
+
+  /* 12그리드 가이드: 주소 끝에 ?grid 또는 G 키 */
+  var gv=document.getElementById('gridview');if(/grid/.test(location.search+location.hash))gv.classList.add('on');
+  window.addEventListener('keydown',function(e){if((e.key==='g'||e.key==='G')&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))gv.classList.toggle('on');});
+
+  /* 상단 이벤트 띠 + 헤더 위치 */
+  var tb=document.getElementById('topbar'),hd=document.getElementById('hd');
+  (function(){var h=null;try{h=localStorage.getItem('xenxen_v2_bar')}catch(e){} if(h===new Date().toDateString())tb.classList.add('off');})();
+  function hdOffset(){document.documentElement.style.setProperty('--tbh',(tb.classList.contains('off')?0:tb.offsetHeight)+'px');var bh=tb.classList.contains('off')?0:tb.offsetHeight;hd.style.top=Math.max(0,bh-window.scrollY)+'px';}
+  window.addEventListener('scroll',hdOffset,{passive:true});window.addEventListener('resize',hdOffset);hdOffset();
+  document.getElementById('closeBar').addEventListener('click',function(){tb.classList.add('off');hdOffset();try{localStorage.setItem('xenxen_v2_bar',new Date().toDateString())}catch(e){}});
+
+  /* 로더 → 히어로 */
+  var hero=document.querySelector('.hero'),started=false;
+  function start(){if(started)return;started=true;setTimeout(function(){document.getElementById('loader').classList.add('done');},800);setTimeout(function(){hero.classList.add('on');},1150);}
+  window.addEventListener('load',start);setTimeout(start,2200);
+
+  /* 전체 메뉴 */
+  var menu=document.getElementById('menu');
+  document.getElementById('burger').addEventListener('click',function(){menu.classList.add('on');});
+  document.getElementById('menuClose').addEventListener('click',function(){menu.classList.remove('on');});
+  menu.querySelectorAll('nav a').forEach(function(a,i){a.style.transitionDelay=(.25+i*.06)+'s';a.addEventListener('click',function(){menu.classList.remove('on');});});
+
+  /* 스크롤 등장 */
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.15,rootMargin:'0px 0px -60px 0px'});
+  document.querySelectorAll('[data-r],[data-ri]').forEach(function(el){io.observe(el);});
+
+  /* 헤더 · 패럴랙스 · 퀵메뉴 · 풀스크린 패널 */
+  var quick=document.getElementById('quick'),last=0,ticking=false,pars=[].slice.call(document.querySelectorAll('.par'));
+  var fPanels=[].slice.call(document.querySelectorAll('.fpanel'));
+  var fio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in');});},{threshold:.35});
+  fPanels.forEach(function(el){fio.observe(el);});
+  function onScroll(){
+    var y=window.scrollY,vh=window.innerHeight;
+    hd.classList.toggle('solid',y>60);
+    hd.classList.toggle('hide',y>last&&y>400&&!menu.classList.contains('on'));
+    last=y; quick.classList.toggle('on',y>600);
+    pars.forEach(function(el){var r=el.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;var s=parseFloat(el.dataset.speed||.1);el.style.transform='translate3d(0,'+((r.top+r.height/2-vh/2)*-s)+'px,0)';});
+    fPanels.forEach(function(el,i){var next=fPanels[i+1],dim=el.querySelector('.dim'),cnt=el.querySelector('.cnt');
+      if(!next){dim.style.opacity=0;return;}
+      var t=Math.min(1,Math.max(0,1-next.getBoundingClientRect().top/vh));
+      dim.style.opacity=(t*.6).toFixed(3);cnt.style.transform='translateY('+(-t*80)+'px)';el.querySelector('.bgw').style.transform='scale('+(1-t*.08)+')';});
+    var bt=document.getElementById('bandTag');
+    if(bt&&bt.classList.contains('in')){var br=bt.parentElement.getBoundingClientRect();
+      var pr=Math.min(1,Math.max(0,(vh*0.5-br.top-br.height*0.5)/(br.height*0.5+vh*0.5)));
+      bt.querySelectorAll('i[data-dx]').forEach(function(el,i){
+        if(!el.classList.contains('go')){if(!el.dataset.t){el.dataset.t=1;setTimeout(function(){el.classList.add('go');},1700);}return;}
+        var up=pr*(60+i*70), op=Math.min(1,Math.max(0,1-pr*1.6+i*0.12)), bl=Math.min(8,pr*10);
+        el.style.transform='translate3d(0,'+(-up)+'px,0)';el.style.opacity=op.toFixed(3);el.style.filter='blur('+bl.toFixed(2)+'px)';
+      });}
+    var ns=document.getElementById('standard'),nsImg=document.getElementById('nsImg');
+    if(ns){var r=ns.getBoundingClientRect(),tot=ns.offsetHeight-vh,pr=Math.min(1,Math.max(0,-r.top/tot));nsImg.style.transform='scale('+(1.25-pr*.25)+')';}
+    ticking=false;
+  }
+  window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(onScroll);}},{passive:true});
+  window.addEventListener('resize',onScroll);onScroll();
+
+  /* 하단 XENXEN CLINIC: 컨테이너 폭에 꽉 맞춤 */
+  var ftBig=document.getElementById('ftBig');
+  function fitBig(){ftBig.style.fontSize='100px';ftBig.style.width='max-content';var w=ftBig.getBoundingClientRect().width;ftBig.style.width='';
+    var p=ftBig.parentElement,cs=getComputedStyle(p),cw=p.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);ftBig.style.fontSize=(100*cw/w*.998)+'px';}
+  fitBig();window.addEventListener('resize',fitBig);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitBig);
+
+  /* 커서 + 프로그램 미리보기 */
+  var cur=document.getElementById('cursor'),pv=document.getElementById('preview'),pvi=document.getElementById('previewImg');
+  var mx=-100,my=-100,cx=-100,cy=-100,px=-100,py=-100;
+  window.addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;cur.style.opacity=1;});
+  (function loop(){cx+=(mx-cx)*.22;cy+=(my-cy)*.22;px+=(mx-px)*.12;py+=(my-py)*.12;cur.style.left=cx+'px';cur.style.top=cy+'px';pv.style.left=(px+170)+'px';pv.style.top=py+'px';requestAnimationFrame(loop);})();
+  document.querySelectorAll('a,button,.slide').forEach(function(el){el.addEventListener('mouseenter',function(){cur.classList.add('big');});el.addEventListener('mouseleave',function(){cur.classList.remove('big');});});
+  document.querySelectorAll('.pitem').forEach(function(el){el.addEventListener('mouseenter',function(){pvi.src=el.dataset.img;pv.classList.add('on');});el.addEventListener('mouseleave',function(){pv.classList.remove('on');});});
+
+  /* 공간 슬라이더 */
+  var sl=document.getElementById('slider'),bar=document.getElementById('progBar'),down=false,sx=0,sl0=0;
+  sl.addEventListener('mousedown',function(e){down=true;sx=e.pageX;sl0=sl.scrollLeft;sl.classList.add('drag');});
+  window.addEventListener('mouseup',function(){down=false;sl.classList.remove('drag');});
+  window.addEventListener('mousemove',function(e){if(!down)return;e.preventDefault();sl.scrollLeft=sl0-(e.pageX-sx)*1.4;});
+  sl.addEventListener('scroll',function(){var m=sl.scrollWidth-sl.clientWidth;bar.style.width=(20+(m>0?sl.scrollLeft/m:0)*80)+'%';});
+})();
+</script>
 </body>
 </html>
