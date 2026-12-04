@@ -90,15 +90,20 @@ button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}
 .menu nav a:hover{color:var(--cyanD)}
 
 /* hero */
-.hero{padding:180px 0 0;position:relative}
-.hero .g12{align-items:end}
+.hero{padding:0;position:relative}
+.hero>.g12{position:relative;min-height:calc(100vh - var(--tbh,0px));padding-top:130px;padding-bottom:110px;align-items:end;align-content:center}
+.hero .cue{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font-family:'Inter',sans-serif;font-size:12px;font-weight:500;letter-spacing:.2em;color:var(--ink50)}
+.hero .cue i{display:block;width:1px;height:44px;background:var(--line);position:relative;overflow:hidden}
+.hero .cue i::after{content:"";position:absolute;left:0;top:-50%;width:1px;height:50%;background:var(--ink);animation:cue 2s var(--ease) infinite}
+@keyframes cue{to{top:100%}}
 .hero h1{grid-column:1/9;font-size:clamp(64px,9.6vw,150px)}
 .hero h1 .ln{display:block;overflow:hidden}
 .hero h1 .ln>span{display:block;transform:translateY(105%);transition:transform 1.3s var(--ease)}
 .hero.on h1 .ln>span{transform:none}
 .hero.on h1 .ln:nth-child(2)>span{transition-delay:.12s}
 .hero .ko{grid-column:1/9;margin-top:26px;font-size:clamp(24px,2.5vw,38px);font-weight:500;letter-spacing:-.03em}
-.hero .card{grid-column:9/13;grid-row:1/3;align-self:start;display:flex;flex-direction:column;gap:24px}
+.hero .card{grid-column:9/13;grid-row:1/4;align-self:center;display:flex;flex-direction:column;gap:24px}
+.hero .card,.hero .card:hover{background:none;padding:0;box-shadow:none;border-radius:0;align-items:stretch;text-align:left;transform:none}
 .hero .card .im{aspect-ratio:4/3;border-radius:6px;overflow:hidden;background:var(--sand)}
 .hero .card .im img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
 .hero .card .row{display:grid;grid-template-columns:1fr 1.5fr;gap:var(--gut)}
@@ -107,7 +112,7 @@ button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}
 .hero.on .fade{opacity:1;transform:none}
 .hero.on .fade.d1{transition-delay:.4s}.hero.on .fade.d2{transition-delay:.55s}.hero.on .fade.d3{transition-delay:.7s}
 .hero .btns{grid-column:1/9;display:flex;gap:10px;margin-top:40px}
-.hero-band{position:relative;margin-top:100px;height:110vh;overflow:hidden;background:var(--sand)}
+.hero-band{position:relative;margin-top:0;height:110vh;overflow:hidden;background:var(--sand)}
 .hero-band .bg{position:absolute;left:0;right:0;top:-10%;height:120%}
 .hero-band .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .hero-band .tag{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;color:#fff;z-index:2;font-family:'Italiana',serif;text-transform:uppercase;font-size:clamp(56px,9vw,150px);line-height:.95;letter-spacing:-.01em;pointer-events:none}
@@ -480,6 +485,7 @@ button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}
     </div>
     <p class="ko fade d1">피부의 결을 읽고, 가장 나다운 균형을 설계합니다.</p>
     <div class="btns fade d3"><a href="#reservation" class="pill">상담 예약하기 <span class="arw">→</span></a><a href="#signature" class="pill line">시그니처 시술 <span class="arw">→</span></a></div>
+    <span class="cue" aria-hidden="true">SCROLL<i></i></span>
   </div>
   <div class="hero-band">
     <div class="bg par" data-speed="0.15"><img src="https://images.unsplash.com/photo-1655028363534-24b96530f8ae?auto=format&fit=crop&w=2400&q=80" alt="턱에 손을 얹은 여성"></div>
@@ -766,7 +772,7 @@ button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}
   /* 상단 이벤트 띠 + 헤더 위치 */
   var tb=document.getElementById('topbar'),hd=document.getElementById('hd');
   (function(){var h=null;try{h=localStorage.getItem('xenxen_v2_bar')}catch(e){} if(h===new Date().toDateString())tb.classList.add('off');})();
-  function hdOffset(){var bh=tb.classList.contains('off')?0:tb.offsetHeight;hd.style.top=Math.max(0,bh-window.scrollY)+'px';}
+  function hdOffset(){document.documentElement.style.setProperty('--tbh',(tb.classList.contains('off')?0:tb.offsetHeight)+'px');var bh=tb.classList.contains('off')?0:tb.offsetHeight;hd.style.top=Math.max(0,bh-window.scrollY)+'px';}
   window.addEventListener('scroll',hdOffset,{passive:true});window.addEventListener('resize',hdOffset);hdOffset();
   document.getElementById('closeBar').addEventListener('click',function(){tb.classList.add('off');hdOffset();try{localStorage.setItem('xenxen_v2_bar',new Date().toDateString())}catch(e){}});
 
