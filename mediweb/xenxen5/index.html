@@ -177,12 +177,19 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .dev .dh .eb{font-family:var(--disp);font-weight:700;font-size:20px;color:var(--ink)}
 .dev .dh h2{font-family:var(--disp);font-weight:500;font-size:var(--fs-h1);line-height:.95;letter-spacing:-.03em;margin-top:10px}
 .dev .dh p{font-size:var(--fs-body);margin-top:18px;color:var(--ink2);word-break:keep-all}
-.dtrack{display:flex;gap:calc(var(--u)*24);width:max-content;margin-top:calc(var(--u)*60);animation:dmove 48s linear infinite}
-.dev:hover .dtrack{animation-play-state:paused}
-@keyframes dmove{to{transform:translateX(calc(-50% - var(--u)*12))}}
+.dview{margin-top:calc(var(--u)*60);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.dview.drag{cursor:grabbing}
+.dview img{-webkit-user-drag:none;pointer-events:none}
+.dtrack{display:flex;gap:calc(var(--u)*24);width:max-content;will-change:transform}
+.dctl{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:calc(var(--u)*40);padding:0 20px}
+.dctl .n{font-family:var(--disp);font-size:22px;font-weight:600;min-width:72px;text-align:center}
+.dctl .n span{color:var(--ink2)}
+.dctl .bar{position:relative;width:min(360px,40vw);height:2px;background:var(--line);border-radius:2px;overflow:hidden}
+.dctl .bar i{position:absolute;left:0;top:0;height:100%;width:calc(100%/13);background:var(--pt);border-radius:2px;transition:transform .5s var(--ease)}
 .dcard{width:max(220px,calc(var(--u)*297));flex:none}
 .dcard figure{position:relative;aspect-ratio:2/3;border-radius:13px;overflow:hidden;background:#EEECEB}
-.dcard figure img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.dcard figure{background:#fff}
+.dcard figure img{width:100%;height:100%;object-fit:contain;padding:8% 4%;transition:transform 1.2s var(--ease)}
 .dcard figure .hv{position:absolute;inset:0;display:grid;place-items:center;background:rgba(87,72,57,.78);opacity:0;transition:opacity .5s var(--ease)}
 .dcard figure .hv b{font-family:var(--disp);font-weight:700;font-size:max(28px,calc(var(--u)*39));color:#EFE3B1;letter-spacing:-.02em;transform:translateY(14px);transition:transform .6s var(--ease)}
 .dcard:hover figure .hv{opacity:1}
@@ -191,6 +198,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .dcard h4{font-size:var(--fs-h3);font-weight:600;letter-spacing:-.02em;margin-top:20px;color:var(--ink)}
 .dcard .cg{font-size:var(--fs-sm);text-transform:uppercase;color:var(--ink2);margin-top:4px}
 .dcard:hover h4,.dcard:hover .more{color:var(--pt)}
+.dcard .ty{font-size:var(--fs-desc);font-weight:600;color:var(--ink);margin-top:14px;line-height:1.5;word-break:keep-all;min-height:calc(1.5em*2)}
+.dcard .ds{font-size:var(--fs-sm);color:var(--ink2);margin-top:6px;line-height:1.65;word-break:keep-all;min-height:calc(1.65em*4)}
 .dcard .more{display:inline-flex;gap:8px;font-size:15px;letter-spacing:.08em;margin-top:14px}
 .dcard .more i{font-style:normal;transition:transform .4s var(--ease)}
 .dcard:hover .more i{transform:translateX(4px)}
@@ -584,20 +593,35 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <!-- DEVICES -->
 <section class="dev" id="devices">
   <div class="dh rise"><span class="eyebrow">장비 소개</span><h2 class="ln"><span>Devices</span></h2><p>피부 상태와 체질에 맞춰 다양한 장비를 선택해 시술 계획을 세웁니다.</p></div>
-  <div class="dtrack">
-      <a href="#book" class="dcard"><figure><img src="https://ithn.co.kr/storage/uploads/attachments/temp/image/2026/07/b4d7f0a8ecffdc1b4fd11671e658ca9d.webp" alt="쿨소닉" loading="lazy" referrerpolicy="no-referrer"><span class="hv"><b>CoolSoniq</b></span></figure><h4>쿨소닉</h4><p class="cg">HIFU</p><span class="more">VIEW MORE <i>→</i></span></a>
-      <a href="#book" class="dcard"><figure><img src="https://ithn.co.kr/storage/uploads/attachments/temp/image/2026/07/fcc8196f3f0d309e50e3eb34e955cc7d.webp" alt="슈링크 유니버스" loading="lazy" referrerpolicy="no-referrer"><span class="hv"><b>Shurink Universe</b></span></figure><h4>슈링크 유니버스</h4><p class="cg">HIFU</p><span class="more">VIEW MORE <i>→</i></span></a>
-      <a href="#book" class="dcard"><figure><img src="https://ithn.co.kr/storage/uploads/attachments/temp/image/2026/07/f6c3c86c4fb58c3bfba04b4c8c511fde.webp" alt="올리지오" loading="lazy" referrerpolicy="no-referrer"><span class="hv"><b>Oligio</b></span></figure><h4>올리지오</h4><p class="cg">RF</p><span class="more">VIEW MORE <i>→</i></span></a>
-      <a href="#book" class="dcard"><figure><img src="https://ithn.co.kr/storage/uploads/attachments/temp/image/2026/07/030d94cfe7851d8a3829d781b15bd8f9.webp" alt="볼뉴머" loading="lazy" referrerpolicy="no-referrer"><span class="hv"><b>Volnewmer</b></span></figure><h4>볼뉴머</h4><p class="cg">RF</p><span class="more">VIEW MORE <i>→</i></span></a>
-      <a href="#book" class="dcard"><figure><img src="https://ithn.co.kr/storage/uploads/attachments/temp/image/2026/07/603a4a00b7ee591be66cd7edc044765d.webp" alt="포텐자" loading="lazy" referrerpolicy="no-referrer"><span class="hv"><b>Potenza</b></span></figure><h4>포텐자</h4><p class="cg">Microneedle RF</p><span class="more">VIEW MORE <i>→</i></span></a>
-      <a href="#book" class="dcard"><figure><img src="https://ithn.co.kr/storage/uploads/attachments/temp/image/2026/07/e0ba09d41311ca8806c630bb9d6ff843.webp" alt="헬리오스 III" loading="lazy" referrerpolicy="no-referrer"><span class="hv"><b>Helios III</b></span></figure><h4>헬리오스 III</h4><p class="cg">Toning Laser</p><span class="more">VIEW MORE <i>→</i></span></a>
-      <a href="#book" class="dcard" aria-hidden="true" tabindex="-1"><figure><img src="https://ithn.co.kr/storage/uploads/attachments/temp/image/2026/07/b4d7f0a8ecffdc1b4fd11671e658ca9d.webp" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="hv"><b>CoolSoniq</b></span></figure><h4>쿨소닉</h4><p class="cg">HIFU</p><span class="more">VIEW MORE <i>→</i></span></a>
-      <a href="#book" class="dcard" aria-hidden="true" tabindex="-1"><figure><img src="https://ithn.co.kr/storage/uploads/attachments/temp/image/2026/07/fcc8196f3f0d309e50e3eb34e955cc7d.webp" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="hv"><b>Shurink Universe</b></span></figure><h4>슈링크 유니버스</h4><p class="cg">HIFU</p><span class="more">VIEW MORE <i>→</i></span></a>
-      <a href="#book" class="dcard" aria-hidden="true" tabindex="-1"><figure><img src="https://ithn.co.kr/storage/uploads/attachments/temp/image/2026/07/f6c3c86c4fb58c3bfba04b4c8c511fde.webp" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="hv"><b>Oligio</b></span></figure><h4>올리지오</h4><p class="cg">RF</p><span class="more">VIEW MORE <i>→</i></span></a>
-      <a href="#book" class="dcard" aria-hidden="true" tabindex="-1"><figure><img src="https://ithn.co.kr/storage/uploads/attachments/temp/image/2026/07/030d94cfe7851d8a3829d781b15bd8f9.webp" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="hv"><b>Volnewmer</b></span></figure><h4>볼뉴머</h4><p class="cg">RF</p><span class="more">VIEW MORE <i>→</i></span></a>
-      <a href="#book" class="dcard" aria-hidden="true" tabindex="-1"><figure><img src="https://ithn.co.kr/storage/uploads/attachments/temp/image/2026/07/603a4a00b7ee591be66cd7edc044765d.webp" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="hv"><b>Potenza</b></span></figure><h4>포텐자</h4><p class="cg">Microneedle RF</p><span class="more">VIEW MORE <i>→</i></span></a>
-      <a href="#book" class="dcard" aria-hidden="true" tabindex="-1"><figure><img src="https://ithn.co.kr/storage/uploads/attachments/temp/image/2026/07/e0ba09d41311ca8806c630bb9d6ff843.webp" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="hv"><b>Helios III</b></span></figure><h4>헬리오스 III</h4><p class="cg">Toning Laser</p><span class="more">VIEW MORE <i>→</i></span></a>
-  </div>
+  <div class="dview" id="dView"><div class="dtrack" id="dTrack">
+      <a href="#book" class="dcard"><figure><img src="https://static.wixstatic.com/media/41232c_ceaa447fb4d444258e4a8f352160c557~mv2.png" alt="포텐자" loading="lazy"><span class="hv"><b>Potenza</b></span></figure><h4>포텐자</h4><p class="cg">Microneedle RF</p><p class="ty">미세침 고주파(Needle RF)를 이용한 레이저</p><p class="ds">모공 · 잔주름 · 피부톤 · 여드름 흉터 등 다양한 피부 고민 개선에 효과적입니다.</p><span class="more">VIEW MORE <i>→</i></span></a>
+      <a href="#book" class="dcard"><figure><img src="https://static.wixstatic.com/media/41232c_c204c8993802487c8addf874717e4578~mv2.jpg" alt="울트라포머 MPT" loading="lazy"><span class="hv"><b>Ultraformer MPT</b></span></figure><h4>울트라포머 MPT</h4><p class="cg">HIFU</p><p class="ty">고강도 집속 초음파를 이용한 미용 의료기기</p><p class="ds">SMAS 근막층에 작용해 시술 직후 탄력을 높이고 콜라겐 생성을 촉진하여, 처짐의 근본적인 개선을 목표로 합니다.</p><span class="more">VIEW MORE <i>→</i></span></a>
+      <a href="#book" class="dcard"><figure><img src="https://static.wixstatic.com/media/ee15dd_d83bccb460354e09951ef60756925e74~mv2.png" alt="올리지오" loading="lazy"><span class="hv"><b>Oligio</b></span></figure><h4>올리지오</h4><p class="cg">Monopolar RF</p><p class="ty">모노폴라 RF 기술을 적용한 원텍社의 고주파 장비</p><p class="ds">콜라겐 재생 능력이 뛰어나 잔주름과 처짐을 개선하는, 시술 시간이 짧고 통증이 적은 차세대 고주파 치료기입니다.</p><span class="more">VIEW MORE <i>→</i></span></a>
+      <a href="#book" class="dcard"><figure><img src="https://static.wixstatic.com/media/41232c_8f1eefd0701c4cea8e93ee695c76a181~mv2.jpg" alt="카프리" loading="lazy"><span class="hv"><b>Capri</b></span></figure><h4>카프리</h4><p class="cg">Acne Laser</p><p class="ty">1450nm · 400nm 듀얼 파장의 여드름 레이저</p><p class="ds">주변 조직에 부담을 주지 않고 여드름과 모공을 안전하고 효과적으로 개선합니다.</p><span class="more">VIEW MORE <i>→</i></span></a>
+      <a href="#book" class="dcard"><figure><img src="https://static.wixstatic.com/media/ee15dd_09588177d8db4905852a140daaa01b98~mv2.png" alt="피코K" loading="lazy"><span class="hv"><b>Pico-K</b></span></figure><h4>피코K</h4><p class="cg">Pico Laser</p><p class="ty">색소침착 위험이 없는 1064nm 레이저</p><p class="ds">피부 깊숙이 도달하면서도 주변 조직을 보호해 확실한 치료 효과를 냅니다.</p><span class="more">VIEW MORE <i>→</i></span></a>
+      <a href="#book" class="dcard"><figure><img src="https://static.wixstatic.com/media/41232c_87999bf7d720479aab62ea407255d25b~mv2.jpg" alt="헬리오스 3" loading="lazy"><span class="hv"><b>Helios III</b></span></figure><h4>헬리오스 3</h4><p class="cg">Toning Laser</p><p class="ty">두 가지 파장으로 얕은 층부터 깊은 층까지 폭넓은 색소에 작용</p><p class="ds">피부 부담을 줄이면서 맑은 피부톤과 탄력을 끌어내는 고성능 레이저입니다.</p><span class="more">VIEW MORE <i>→</i></span></a>
+      <a href="#book" class="dcard"><figure><img src="https://static.wixstatic.com/media/41232c_5109c824d85e4ea6a3738c7347f789a9~mv2.jpg" alt="인모드" loading="lazy"><span class="hv"><b>InMode</b></span></figure><h4>인모드</h4><p class="cg">RF Lifting</p><p class="ty">고주파(RF) 에너지를 이용한 비절개 리프팅 장비</p><p class="ds">지방세포 감소 · 콜라겐 생성 · 피부 탄력을 도와 잔주름과 처짐을 개선하고, 갸름한 얼굴선으로 이끕니다.</p><span class="more">VIEW MORE <i>→</i></span></a>
+      <a href="#book" class="dcard"><figure><img src="https://static.wixstatic.com/media/ee15dd_309114b04ecc40b58556f391e199d41c~mv2.png" alt="CO2 프락셔널" loading="lazy"><span class="hv"><b>CO2 Fractional</b></span></figure><h4>CO2 프락셔널</h4><p class="cg">CO2 Laser</p><p class="ty">점 · 사마귀 제거에 효과적인 레이저</p><p class="ds">기존 레이저에 비해 붉은기가 덜 생기는 것이 특징입니다.</p><span class="more">VIEW MORE <i>→</i></span></a>
+      <a href="#book" class="dcard"><figure><img src="https://static.wixstatic.com/media/ee15dd_5300aa7a47e046a8a6115693feea1d7f~mv2.jpg" alt="덴서티" loading="lazy"><span class="hv"><b>Density</b></span></figure><h4>덴서티</h4><p class="cg">RF Lifting</p><p class="ty">6.78MHz 고출력 고주파로 진피~피하조직을 가열하는 리프팅 레이저</p><p class="ds">한 번의 조사로 넓은 부위에 작용해 처짐을 당겨 주고 탄력을 개선합니다.</p><span class="more">VIEW MORE <i>→</i></span></a>
+      <a href="#book" class="dcard"><figure><img src="https://static.wixstatic.com/media/ee15dd_ead812b915e34374abd023e4392aae2b~mv2.png" alt="LDM" loading="lazy"><span class="hv"><b>LDM</b></span></figure><h4>LDM</h4><p class="cg">Ultrasound</p><p class="ty">고밀도 초음파로 피부를 활성화하는 치료 장비</p><p class="ds">콜라겐 생성 · 장벽 개선 · 리프팅을 돕고, 혈류와 림프 순환을 촉진하며 염증을 진정시켜 건강한 피부로 가꿉니다.</p><span class="more">VIEW MORE <i>→</i></span></a>
+      <a href="#book" class="dcard"><figure><img src="https://static.wixstatic.com/media/ee15dd_4c21368644fc4ed095715a0853475a8d~mv2.png" alt="리프테라" loading="lazy"><span class="hv"><b>Liftera</b></span></figure><h4>리프테라</h4><p class="cg">HIFU</p><p class="ty">고강도 초음파(HIFU)로 콜라겐 생성을 돕는 미용 장비</p><p class="ds">펜 타입 장비로 턱선 · 눈가 등 국소 부위까지 세밀한 시술이 가능합니다.</p><span class="more">VIEW MORE <i>→</i></span></a>
+      <a href="#book" class="dcard"><figure><img src="https://static.wixstatic.com/media/ee15dd_133dddd3f624497d95492e1e88ec9a4a~mv2.png" alt="멀티마스터" loading="lazy"><span class="hv"><b>Multi Master</b></span></figure><h4>멀티마스터</h4><p class="cg">Micro Current</p><p class="ty">미세 전류로 유효 성분을 피부 깊숙이 침투시키는 장비</p><p class="ds">다운타임이 거의 없고 콜라겐 생성을 촉진해 탄력 있고 생기 있는 피부로 이끕니다.</p><span class="more">VIEW MORE <i>→</i></span></a>
+      <a href="#book" class="dcard"><figure><img src="https://static.wixstatic.com/media/ee15dd_d7d96de23aa249fdace54f0be2d769ef~mv2.png" alt="아쿠아필" loading="lazy"><span class="hv"><b>Aqua Peel</b></span></figure><h4>아쿠아필</h4><p class="cg">Peeling</p><p class="ty">물줄기와 전용 용액으로 각질과 모공 노폐물을 제거하는 필링 장비</p><p class="ds">자극을 줄이면서 모공 막힘과 칙칙함을 개선해 매끄럽고 맑은 피부로 이끕니다.</p><span class="more">VIEW MORE <i>→</i></span></a>
+      <a href="#book" class="dcard" aria-hidden="true" tabindex="-1"><figure><img src="https://static.wixstatic.com/media/41232c_ceaa447fb4d444258e4a8f352160c557~mv2.png" alt="" loading="lazy"><span class="hv"><b>Potenza</b></span></figure><h4>포텐자</h4><p class="cg">Microneedle RF</p><p class="ty">미세침 고주파(Needle RF)를 이용한 레이저</p><p class="ds">모공 · 잔주름 · 피부톤 · 여드름 흉터 등 다양한 피부 고민 개선에 효과적입니다.</p><span class="more">VIEW MORE <i>→</i></span></a>
+      <a href="#book" class="dcard" aria-hidden="true" tabindex="-1"><figure><img src="https://static.wixstatic.com/media/41232c_c204c8993802487c8addf874717e4578~mv2.jpg" alt="" loading="lazy"><span class="hv"><b>Ultraformer MPT</b></span></figure><h4>울트라포머 MPT</h4><p class="cg">HIFU</p><p class="ty">고강도 집속 초음파를 이용한 미용 의료기기</p><p class="ds">SMAS 근막층에 작용해 시술 직후 탄력을 높이고 콜라겐 생성을 촉진하여, 처짐의 근본적인 개선을 목표로 합니다.</p><span class="more">VIEW MORE <i>→</i></span></a>
+      <a href="#book" class="dcard" aria-hidden="true" tabindex="-1"><figure><img src="https://static.wixstatic.com/media/ee15dd_d83bccb460354e09951ef60756925e74~mv2.png" alt="" loading="lazy"><span class="hv"><b>Oligio</b></span></figure><h4>올리지오</h4><p class="cg">Monopolar RF</p><p class="ty">모노폴라 RF 기술을 적용한 원텍社의 고주파 장비</p><p class="ds">콜라겐 재생 능력이 뛰어나 잔주름과 처짐을 개선하는, 시술 시간이 짧고 통증이 적은 차세대 고주파 치료기입니다.</p><span class="more">VIEW MORE <i>→</i></span></a>
+      <a href="#book" class="dcard" aria-hidden="true" tabindex="-1"><figure><img src="https://static.wixstatic.com/media/41232c_8f1eefd0701c4cea8e93ee695c76a181~mv2.jpg" alt="" loading="lazy"><span class="hv"><b>Capri</b></span></figure><h4>카프리</h4><p class="cg">Acne Laser</p><p class="ty">1450nm · 400nm 듀얼 파장의 여드름 레이저</p><p class="ds">주변 조직에 부담을 주지 않고 여드름과 모공을 안전하고 효과적으로 개선합니다.</p><span class="more">VIEW MORE <i>→</i></span></a>
+      <a href="#book" class="dcard" aria-hidden="true" tabindex="-1"><figure><img src="https://static.wixstatic.com/media/ee15dd_09588177d8db4905852a140daaa01b98~mv2.png" alt="" loading="lazy"><span class="hv"><b>Pico-K</b></span></figure><h4>피코K</h4><p class="cg">Pico Laser</p><p class="ty">색소침착 위험이 없는 1064nm 레이저</p><p class="ds">피부 깊숙이 도달하면서도 주변 조직을 보호해 확실한 치료 효과를 냅니다.</p><span class="more">VIEW MORE <i>→</i></span></a>
+      <a href="#book" class="dcard" aria-hidden="true" tabindex="-1"><figure><img src="https://static.wixstatic.com/media/41232c_87999bf7d720479aab62ea407255d25b~mv2.jpg" alt="" loading="lazy"><span class="hv"><b>Helios III</b></span></figure><h4>헬리오스 3</h4><p class="cg">Toning Laser</p><p class="ty">두 가지 파장으로 얕은 층부터 깊은 층까지 폭넓은 색소에 작용</p><p class="ds">피부 부담을 줄이면서 맑은 피부톤과 탄력을 끌어내는 고성능 레이저입니다.</p><span class="more">VIEW MORE <i>→</i></span></a>
+      <a href="#book" class="dcard" aria-hidden="true" tabindex="-1"><figure><img src="https://static.wixstatic.com/media/41232c_5109c824d85e4ea6a3738c7347f789a9~mv2.jpg" alt="" loading="lazy"><span class="hv"><b>InMode</b></span></figure><h4>인모드</h4><p class="cg">RF Lifting</p><p class="ty">고주파(RF) 에너지를 이용한 비절개 리프팅 장비</p><p class="ds">지방세포 감소 · 콜라겐 생성 · 피부 탄력을 도와 잔주름과 처짐을 개선하고, 갸름한 얼굴선으로 이끕니다.</p><span class="more">VIEW MORE <i>→</i></span></a>
+      <a href="#book" class="dcard" aria-hidden="true" tabindex="-1"><figure><img src="https://static.wixstatic.com/media/ee15dd_309114b04ecc40b58556f391e199d41c~mv2.png" alt="" loading="lazy"><span class="hv"><b>CO2 Fractional</b></span></figure><h4>CO2 프락셔널</h4><p class="cg">CO2 Laser</p><p class="ty">점 · 사마귀 제거에 효과적인 레이저</p><p class="ds">기존 레이저에 비해 붉은기가 덜 생기는 것이 특징입니다.</p><span class="more">VIEW MORE <i>→</i></span></a>
+      <a href="#book" class="dcard" aria-hidden="true" tabindex="-1"><figure><img src="https://static.wixstatic.com/media/ee15dd_5300aa7a47e046a8a6115693feea1d7f~mv2.jpg" alt="" loading="lazy"><span class="hv"><b>Density</b></span></figure><h4>덴서티</h4><p class="cg">RF Lifting</p><p class="ty">6.78MHz 고출력 고주파로 진피~피하조직을 가열하는 리프팅 레이저</p><p class="ds">한 번의 조사로 넓은 부위에 작용해 처짐을 당겨 주고 탄력을 개선합니다.</p><span class="more">VIEW MORE <i>→</i></span></a>
+      <a href="#book" class="dcard" aria-hidden="true" tabindex="-1"><figure><img src="https://static.wixstatic.com/media/ee15dd_ead812b915e34374abd023e4392aae2b~mv2.png" alt="" loading="lazy"><span class="hv"><b>LDM</b></span></figure><h4>LDM</h4><p class="cg">Ultrasound</p><p class="ty">고밀도 초음파로 피부를 활성화하는 치료 장비</p><p class="ds">콜라겐 생성 · 장벽 개선 · 리프팅을 돕고, 혈류와 림프 순환을 촉진하며 염증을 진정시켜 건강한 피부로 가꿉니다.</p><span class="more">VIEW MORE <i>→</i></span></a>
+      <a href="#book" class="dcard" aria-hidden="true" tabindex="-1"><figure><img src="https://static.wixstatic.com/media/ee15dd_4c21368644fc4ed095715a0853475a8d~mv2.png" alt="" loading="lazy"><span class="hv"><b>Liftera</b></span></figure><h4>리프테라</h4><p class="cg">HIFU</p><p class="ty">고강도 초음파(HIFU)로 콜라겐 생성을 돕는 미용 장비</p><p class="ds">펜 타입 장비로 턱선 · 눈가 등 국소 부위까지 세밀한 시술이 가능합니다.</p><span class="more">VIEW MORE <i>→</i></span></a>
+      <a href="#book" class="dcard" aria-hidden="true" tabindex="-1"><figure><img src="https://static.wixstatic.com/media/ee15dd_133dddd3f624497d95492e1e88ec9a4a~mv2.png" alt="" loading="lazy"><span class="hv"><b>Multi Master</b></span></figure><h4>멀티마스터</h4><p class="cg">Micro Current</p><p class="ty">미세 전류로 유효 성분을 피부 깊숙이 침투시키는 장비</p><p class="ds">다운타임이 거의 없고 콜라겐 생성을 촉진해 탄력 있고 생기 있는 피부로 이끕니다.</p><span class="more">VIEW MORE <i>→</i></span></a>
+      <a href="#book" class="dcard" aria-hidden="true" tabindex="-1"><figure><img src="https://static.wixstatic.com/media/ee15dd_d7d96de23aa249fdace54f0be2d769ef~mv2.png" alt="" loading="lazy"><span class="hv"><b>Aqua Peel</b></span></figure><h4>아쿠아필</h4><p class="cg">Peeling</p><p class="ty">물줄기와 전용 용액으로 각질과 모공 노폐물을 제거하는 필링 장비</p><p class="ds">자극을 줄이면서 모공 막힘과 칙칙함을 개선해 매끄럽고 맑은 피부로 이끕니다.</p><span class="more">VIEW MORE <i>→</i></span></a>
+  </div></div>
+  <div class="dctl"><button type="button" class="cbtn" id="dPrev" aria-label="이전 장비">←</button><span class="n" id="dNo">01 <span>/ 13</span></span><div class="bar"><i id="dBar"></i></div><button type="button" class="cbtn" id="dNext" aria-label="다음 장비">→</button></div>
 </section>
 
 <!-- DOCTOR -->
@@ -965,6 +989,39 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   $('#sPrev').addEventListener('click',()=>sGoto(sCur-1));$('#sNext').addEventListener('click',()=>sGoto(sCur+1));
   si.forEach((el,i)=>el.addEventListener('click',()=>sGoto(i)));
   sLayout();addEventListener('resize',sLayout);document.fonts&&document.fonts.ready.then(sLayout);addEventListener('load',sLayout);
+
+  /* devices: auto flow + drag/swipe/trackpad + arrows */
+  (function(){
+    const view=$('#dView'),tr=$('#dTrack'),cards=$$('.dcard',tr),N=cards.length/2,no=$('#dNo'),bar=$('#dBar');
+    let x=0,period=1,step=1,vel=0,drag=false,sx=0,sxx=0,lx=0,lt=0,moved=0,target=null,hover=false,idle=0,last=performance.now(),cur=-1;
+    function measure(){const g=parseFloat(getComputedStyle(tr).columnGap)||0;step=cards[0].getBoundingClientRect().width+g;period=step*N;}
+    measure();addEventListener('resize',measure);document.fonts&&document.fonts.ready.then(measure);
+    const AUTO=0.03; // px per ms
+    function loop(t){
+      const dt=Math.min(50,t-last);last=t;
+      if(!drag){
+        if(target!==null){x+=(target-x)*Math.min(1,dt*0.012);if(Math.abs(target-x)<0.5){x=target;target=null;idle=t;}}
+        else{x+=vel*dt;vel*=Math.pow(0.94,dt/16);if(Math.abs(vel)<0.01)vel=0;
+          if(!hover&&vel===0&&t-idle>2500)x+=AUTO*dt;}
+      }
+      const w=((x%period)+period)%period;
+      tr.style.transform='translate3d('+(-w).toFixed(1)+'px,0,0)';
+      const k=Math.round(w/step)%N;
+      if(k!==cur){cur=k;no.innerHTML=String(k+1).padStart(2,'0')+' <span>/ '+N+'</span>';bar.style.transform='translateX('+(k*100)+'%)';}
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+    view.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hover=true;});
+    view.addEventListener('pointerleave',()=>{hover=false;});
+    view.addEventListener('pointerdown',e=>{drag=true;target=null;vel=0;moved=0;sx=e.clientX;sxx=x;lx=e.clientX;lt=performance.now();view.classList.add('drag');view._pid=e.pointerId;});
+    view.addEventListener('pointermove',e=>{if(!drag)return;const now=performance.now();x=sxx-(e.clientX-sx);moved=Math.max(moved,Math.abs(e.clientX-sx));if(moved>6&&!view.hasPointerCapture(e.pointerId)){try{view.setPointerCapture(e.pointerId)}catch(_){}}const d=now-lt;if(d>0){vel=-(e.clientX-lx)/d;}lx=e.clientX;lt=now;});
+    const end=e=>{if(!drag)return;drag=false;view.classList.remove('drag');idle=performance.now();vel=Math.max(-3,Math.min(3,vel));};
+    view.addEventListener('pointerup',end);view.addEventListener('pointercancel',end);
+    view.addEventListener('click',e=>{if(moved>6){e.preventDefault();e.stopPropagation();}},true);
+    view.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();target=null;x+=e.deltaX;vel=0;idle=performance.now();}},{passive:false});
+    function go(d){const base=target!==null?target:x;target=(Math.round(base/step)+d)*step;vel=0;}
+    $('#dPrev').addEventListener('click',()=>go(-1));$('#dNext').addEventListener('click',()=>go(1));
+  })();
 
   /* scroll-linked effects */
   const acard=$('#acard'), abg=$('#acard .bg');
