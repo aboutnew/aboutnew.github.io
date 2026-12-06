@@ -80,9 +80,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .btn:hover{transform:translateY(-2px)}
 
 /* ---------- hero ---------- */
-.hero{position:relative;height:100vh;min-height:640px;padding:64px var(--mar) var(--mar)}
-.hcard{position:relative;height:100%;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;padding:0 calc(var(--u)*24) 14px;background:var(--tan);clip-path:inset(4% 3% 0 3% round 14px);transition:clip-path 1.6s var(--ease)}
-.loaded .hcard{clip-path:inset(0 0 0 0 round 14px)}
+.hero{position:relative;height:220vh}
+.hpin{position:sticky;top:0;height:100vh;min-height:640px;padding:64px var(--mar) var(--mar)}
+.hcue{position:absolute;left:50%;bottom:calc(var(--mar) + 2vh);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.24em;color:var(--ink2);pointer-events:none}
+.hcue i{width:1px;height:38px;background:var(--ink2);transform-origin:top;animation:cue 1.8s var(--ease) infinite}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.hcard{position:relative;height:100%;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;padding:0 calc(var(--u)*24) 14px;background:var(--tan);clip-path:inset(28% 26% 28% 26% round 14px);will-change:clip-path;}
 .hcard video,.hcard .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hcard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,24,22,.32),rgba(40,24,22,0) 34%,rgba(40,24,22,0) 55%,rgba(40,24,22,.42))}
 .hmid{position:relative;z-index:2;flex:1}
@@ -443,7 +446,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .menu nav{grid-template-columns:1fr 1fr}
   .intro .row{grid-template-columns:1fr;justify-items:center;margin-top:-120px}
   .ccard{grid-column:1;width:min(467px,100%);height:700px}
-  .stack,.qa,.bcard{width:min(680px,100%)}
+  .stack,.bcard{width:min(680px,calc(100% - var(--mar)*2))}.qa{width:min(680px,100%)}
+  .bexp .cards{width:100%}
   .intro h2{width:100%}
   .stat{display:none}
   .agrid{grid-template-columns:1fr 1fr}
@@ -453,6 +457,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 }
 @media (max-width:700px){
   .nav{display:none}
+  :root{--mar:16px}
+  .dev .dh,.dctl,.book .bt{padding-left:16px;padding-right:16px}
+  .qcard{right:78px;bottom:20px}.totop{right:16px;bottom:20px}
+  .menu .close{right:6px}
   /* --- 360 mobile fixes --- */
   .hcard .t2{display:none}
   .hcard .t1{font-size:44px}
@@ -527,7 +535,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 <main id="top">
 <!-- HERO -->
-<section class="hero">
+<section class="hero" id="hero">
+ <div class="hpin">
   <div class="hcard">
     <img class="poster" src="https://images.unsplash.com/photo-1618161581676-ae569d5d5328?auto=format&fit=crop&w=2000&q=80" alt="">
     <video id="heroV" autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1618161581676-ae569d5d5328?auto=format&fit=crop&w=2000&q=80">
@@ -545,6 +554,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       <span class="c">X</span><span class="c">E</span><span class="c">N</span><span class="c">X</span><span class="c">E</span><span class="c">N</span><span class="fl c"><svg><use href="#flower"/></svg></span><span class="c">C</span><span class="c">L</span><span class="c">I</span><span class="c">N</span><span class="c">I</span><span class="c">C</span>
     </div></div>
   </div>
+  <div class="hcue" id="hcue"><span>SCROLL</span><i></i></div>
+ </div>
 </section>
 
 <!-- INTRO -->
@@ -907,7 +918,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   /* page intro */
   requestAnimationFrame(()=>setTimeout(()=>{
     document.documentElement.classList.add('loaded');
-    $$('[data-auto]').forEach((e,i)=>setTimeout(()=>e.classList.add('in'),300+i*180));
+
   },60));
 
   /* reveal on view */
@@ -1039,6 +1050,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     $('#dPrev').addEventListener('click',()=>go(-1));$('#dNext').addEventListener('click',()=>go(1));
   })();
 
+  /* hero: centered rectangle grows to full box on scroll */
+  const heroS=$('#hero'),hcardEl=$('.hcard'),hcue=$('#hcue'),hAuto=$$('#hero [data-auto]');let hShown=false;
+  const easeOutC=t=>1-Math.pow(1-t,3);
+
   /* scroll-linked effects */
   const acard=$('#acard'), abg=$('#acard .bg');
   const speedEls=$$('[data-speed]');
@@ -1051,6 +1066,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     const r=it.getBoundingClientRect();
     const p=clamp((vh*0.88-r.top)/(r.height+vh*0.35),0,1)*words.length;
     words.forEach((w,i)=>w.style.opacity=(0.14+0.86*clamp(p-i,0,1)).toFixed(3));
+    /* hero grow */
+    {const hr=heroS.getBoundingClientRect(),hp=clamp(-hr.top/Math.max(1,heroS.offsetHeight-vh),0,1),e=easeIO(clamp(hp/0.8,0,1)),mob=innerWidth<=700;
+     const iy=(mob?18:28)*(1-e),ix=(mob?8:26)*(1-e);
+     hcardEl.style.clipPath='inset('+iy+'% '+ix+'% '+iy+'% '+ix+'% round 14px)';
+     hcue.style.opacity=(1-clamp(hp/0.25,0,1)).toFixed(2);
+     if(!hShown&&e>0.96){hShown=true;hAuto.forEach((el,i)=>setTimeout(()=>el.classList.add('in'),i*160));}
+     if(hShown&&e<0.6){hShown=false;hAuto.forEach(el=>el.classList.remove('in'));}}
     /* statement scrub */
     const sr=scrub.getBoundingClientRect(),sp=clamp((vh*0.85-sr.top)/(sr.height+vh*0.35),0,1),sn=Math.floor(sp*sw.length*1.05);
     sw.forEach((w,i)=>w.classList.toggle('on',i<sn));
