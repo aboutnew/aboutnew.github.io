@@ -1,0 +1,1206 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>연희수치과의원 — MediWeb Sample</title>
+<style>
+body{margin:0}
+/* =========================================================
+   SAMPLE DESIGN SYSTEM · 샘플 전용 디자인 시스템 (smp)
+   - 모든 값은 --smp- 이름만 사용. About New 본 사이트의 --h2-fs, --body-en-fs 등과 겹치지 않음
+   - 모든 규칙은 .smp 안에서만 적용됨
+   - every token is --smp-*, every rule is scoped under .smp; nothing here touches the main site
+   ========================================================= */
+.smp{
+  /* color */
+  --smp-ink:#141414;
+  --smp-paper:#FFFFFF;
+  --smp-mist:#F4F2EF;
+  --smp-line:#E3DFD9;
+  --smp-mute:#67625C;
+  --smp-accent:#7E6650;
+  --smp-dark:#121212;
+  --smp-on-dark:#F4F2EF;
+  --smp-on-dark-mute:#A8A39D;
+  --smp-accent-on-dark:#C9B39A;
+  /* type */
+  --smp-font:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','Segoe UI','Malgun Gothic','Noto Sans KR',Roboto,'Helvetica Neue',Arial,sans-serif;
+  /* 글자 크기 7단계 · seven sizes, each one smaller than the one above
+     t1 첫 화면 대표 글자 128 / t2 영역 제목 72 / t3 중제목 28 (최소 24) / t4 소제목 22 / t5 본문 18 / tn 번호 16 / t6 보조 14
+     굵기도 위 단계가 같거나 더 굵게: t1·t2 800 / t3·t4 700 / t5 600 · weights never increase going down */
+  --smp-t1:clamp(48px, 8vw, 128px);
+  --smp-t2:clamp(36px, 4.8vw, 72px);
+  --smp-t3:clamp(24px, 2vw, 28px);
+  --smp-t4:22px;
+  --smp-t5:18px;
+  --smp-tn:16px;
+  --smp-t6:14px;
+  /* space · 8의 배수 */
+  --smp-s1:8px;--smp-s2:16px;--smp-s3:24px;--smp-s4:32px;--smp-s5:48px;--smp-s6:64px;--smp-s7:96px;
+  --smp-gut:clamp(20px, 4vw, 64px);
+  --smp-sec:clamp(96px, 12vw, 200px);
+  --smp-max:1360px;
+  /* 그리드 · grid: 12칸, 칸 간격 24px, 좌우 여백 --smp-gut, 최대 폭 --smp-max
+     --smp-bleed: 화면 끝까지 나가는 줄이 시작/끝나는 위치 = 1칸 시작선 · where full-bleed rows meet column 1 */
+  --smp-cols:12;
+  --smp-gap:24px;
+  --smp-bleed:max(var(--smp-gut), calc((100vw - var(--smp-max)) / 2 + var(--smp-gut)));
+  /* shape · motion */
+  --smp-r-card:20px;
+  --smp-r-pill:999px;
+  --smp-ease:cubic-bezier(.16,1,.3,1);
+  position:relative;
+  background:var(--smp-paper);
+  color:var(--smp-ink);
+  font-family:var(--smp-font);
+  font-size:var(--smp-t5);
+  line-height:1.7;
+  letter-spacing:0;
+  word-break:keep-all;
+  overflow-x:clip;
+  -webkit-font-smoothing:antialiased;
+}
+/* 본 사이트의 전역 규칙이 남아 있어도 막음 (굵기·링크·커서) · shield from the main site's global rules */
+html body .smp,html body .smp *{font-weight:var(--smp-fw,400) !important;mix-blend-mode:normal}
+.smp a,.smp a:hover{color:inherit;text-decoration:none}
+html.cur-on .smp,html.cur-on .smp *{cursor:auto}
+html.cur-on .smp a,html.cur-on .smp button{cursor:pointer}
+.smp button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.smp img,.smp video{display:block;max-width:100%}
+.smp :focus-visible{outline:2px solid var(--smp-accent);outline-offset:3px}
+
+/* type levels · 글자 단계 (샘플 전용, 6단계)
+   제목 태그는 항상 같은 단계로 · every heading tag always uses the same level
+   h1 = t4(국문 병원명) + t1(영문)  /  h2 = t2  /  h3 = t3  /  h4 = t4  /  h5·h6 사용 안 함 */
+.smp .smp-t1{margin:0;font-size:var(--smp-t1);line-height:.92;letter-spacing:-0.02em;--smp-fw:800}
+.smp .smp-t2{margin:0;font-size:var(--smp-t2);line-height:1;letter-spacing:-0.02em;--smp-fw:800}
+.smp .smp-t3{margin:0;font-size:var(--smp-t3);line-height:1.4;letter-spacing:-0.02em;--smp-fw:700}
+.smp .smp-t4{margin:0;font-size:var(--smp-t4);line-height:1.4;letter-spacing:-0.01em;--smp-fw:700}
+.smp .smp-t5{margin:0;font-size:var(--smp-t5);line-height:1.8;color:var(--smp-mute);--smp-fw:600}
+.smp .smp-t6{font-size:var(--smp-t6)}
+.smp .smp-label{font-size:var(--smp-t6);letter-spacing:.08em;text-transform:uppercase;--smp-fw:600}
+.smp .smp-rg{--smp-fw:500}
+.smp .smp-ac{color:var(--smp-accent)}
+.smp .smp-num{font-variant-numeric:tabular-nums}
+
+/* layout */
+.smp .smp-in{max-width:var(--smp-max);margin:0 auto;padding:0 var(--smp-gut);box-sizing:border-box}
+.smp .smp-grid{display:grid;grid-template-columns:repeat(var(--smp-cols),minmax(0,1fr));column-gap:var(--smp-gap)}
+.smp .smp-sec{padding:var(--smp-sec) 0}
+
+/* buttons */
+.smp .smp-btn{display:inline-flex;align-items:center;gap:var(--smp-s1);min-height:48px;padding:0 var(--smp-s3);border-radius:var(--smp-r-pill);font-size:var(--smp-t6);--smp-fw:600;transition:background 250ms ease,color 250ms ease,border-color 250ms ease;box-sizing:border-box;white-space:nowrap}
+.smp .smp-btn-solid{background:var(--smp-paper);color:var(--smp-ink)}
+.smp .smp-btn-solid:hover{background:var(--smp-mist)}
+.smp .smp-btn-ghost{border:1px solid rgba(244,242,239,.5);color:var(--smp-on-dark)}
+.smp .smp-btn-ghost:hover{background:rgba(244,242,239,.12)}
+.smp .smp-btn-dark{background:var(--smp-ink);color:var(--smp-paper)}
+.smp .smp-btn-dark:hover{background:#2A2A2A}
+.smp .smp-btn-line{border:1px solid var(--smp-line);color:var(--smp-ink)}
+.smp .smp-btn-line:hover{border-color:var(--smp-ink)}
+.smp .smp-ar{display:inline-block;width:14px;height:14px}
+
+/* header · 처음엔 투명(흰 글자), 내리면 흰 바탕 */
+.smp .smp-hd{position:fixed;left:0;right:0;top:0;z-index:30;transition:background 300ms ease,color 300ms ease,box-shadow 300ms ease,transform 400ms cubic-bezier(.16,1,.3,1);color:var(--smp-on-dark)}
+/* 본 사이트와 같은 방식: 아래로 스크롤하면 숨고, 위로 올리거나 멈추면 나타남 · hides on scroll down, returns on scroll up or when idle */
+.smp .smp-hd.is-hide{transform:translateY(-100%)}
+.smp .smp-hd-row{align-items:center;height:80px}
+.smp .smp-hd-row .smp-logo{grid-column:1 / 4}
+.smp .smp-hd-r{grid-column:4 / 13;display:flex;align-items:center;justify-content:flex-end;gap:var(--smp-s5)}
+.smp .smp-hd.is-on{background:rgba(255,255,255,.6);color:var(--smp-ink);box-shadow:0 1px 0 rgba(20,20,20,.08);-webkit-backdrop-filter:blur(20px) saturate(140%);backdrop-filter:blur(20px) saturate(140%)}
+.smp .smp-logo{position:relative;display:block;width:150px;height:23px;flex:0 0 auto}
+/* 헤더 로고는 메뉴 글자와 균형 맞게 크게 (원본 비율 183:28) · larger header logo, original ratio */
+.smp .smp-hd .smp-logo{width:216px;height:33px}
+.smp .smp-logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:left center;transition:opacity 300ms ease}
+.smp .smp-logo .lg-b{opacity:0}
+.smp .smp-hd.is-on .lg-w{opacity:0}
+.smp .smp-hd.is-on .lg-b{opacity:1}
+.smp .smp-nav{display:flex;gap:var(--smp-s4)}
+.smp .smp-nav button{min-height:44px;font-size:var(--smp-t5);--smp-fw:600;opacity:.85;transition:opacity 200ms ease}
+.smp .smp-nav button:hover{opacity:1}
+.smp .smp-hd .smp-btn{min-height:44px}
+.smp .smp-hd:not(.is-on) .smp-btn-dark{background:var(--smp-paper);color:var(--smp-ink)}
+/* 전체메뉴 · full menu (태블릿·모바일) */
+.smp .smp-mbtn{display:none;grid-column:7 / 13;justify-self:end;align-items:center;justify-content:center;width:48px;height:48px;margin-right:-12px;color:inherit}
+.smp .smp-mbtn svg{width:24px;height:24px}
+.smp .smp-mn{position:fixed;inset:0;z-index:40;background:var(--smp-paper);color:var(--smp-ink);display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;animation:smpMnIn 300ms var(--smp-ease) both}
+.smp .smp-mn > .smp-in{width:100%}
+.smp .smp-mn-top{align-items:center;height:80px;flex:0 0 auto;border-bottom:1px solid var(--smp-line)}
+.smp .smp-mn-top .smp-logo{grid-column:1 / 7;width:216px;height:33px}
+.smp .smp-mn-top .smp-logo img{opacity:1}
+.smp .smp-mn-top .smp-mbtn{display:inline-flex}
+.smp .smp-mn-list{display:flex;flex-direction:column;padding-top:var(--smp-s3);padding-bottom:var(--smp-s6)}
+.smp .smp-mn-list button{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:72px;border-bottom:1px solid var(--smp-line);text-align:left}
+.smp .smp-mn-list button .smp-label{color:var(--smp-mute)}
+@keyframes smpMnIn{from{opacity:0}to{opacity:1}}
+
+/* hero · 화면 가득 영상 */
+.smp .smp-hero{position:relative;min-height:100svh;min-height:max(640px,100svh);color:var(--smp-on-dark);display:flex;align-items:flex-end;background:#1C1B1A;overflow:hidden}
+.smp .smp-hero video,.smp .smp-hero .smp-hero-po{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
+.smp .smp-hero video{opacity:0;transition:opacity 800ms ease}
+.smp .smp-hero video.on{opacity:1}
+.smp .smp-hero .smp-hero-po{transform:scale(1.08);animation:smpZoom 2400ms var(--smp-ease) forwards}
+.smp .smp-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,18,18,.45) 0%,rgba(18,18,18,.15) 40%,rgba(18,18,18,.7) 100%)}
+.smp .smp-hero-in{position:relative;z-index:1;width:100%;padding-top:calc(80px + var(--smp-s5));padding-bottom:clamp(40px,6vw,80px)}
+.smp .smp-hero-grid{row-gap:var(--smp-s5);align-items:end}
+.smp .smp-hero-copy{grid-column:1 / 9}
+.smp .smp-hours{grid-column:9 / 13}
+.smp .smp-hero-copy{display:flex;flex-direction:column;gap:var(--smp-s3)}
+.smp .smp-hero .smp-t5{color:inherit}
+/* 첫 화면 큰 문구: 섹션 제목(h2)과 같은 크기·명조, 흰색 · hero tagline: same size and serif as section titles, white */
+.smp .smp-hero .smp-hero-tag{color:var(--smp-paper);line-height:1.15}
+.smp .smp-tl{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+.smp .smp-tc{display:inline-block;white-space:pre;transform:translateY(110%);animation:smpUp 1000ms var(--smp-ease) forwards;animation-delay:var(--d,0ms)}
+.smp .smp-hero-h1{margin:0;display:flex;flex-direction:column;gap:var(--smp-s2)}
+.smp .smp-hero .smp-t1{display:block;margin-left:-0.04em}
+.smp .smp-hero-act{display:flex;flex-wrap:wrap;gap:var(--smp-s1);margin-top:var(--smp-s1)}
+.smp .smp-ln{display:block;overflow:hidden}
+.smp .smp-ln > span{display:block;transform:translateY(105%);animation:smpUp 1100ms var(--smp-ease) forwards;animation-delay:var(--d,0ms)}
+.smp .smp-fade{opacity:0;animation:smpFade 900ms ease forwards;animation-delay:var(--d,0ms)}
+/* 진료시간 유리 카드 */
+.smp .smp-hours{padding:var(--smp-s4);border-radius:var(--smp-r-card);background:rgba(28,27,26,.42);border:1px solid rgba(244,242,239,.16);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.smp .smp-hours dl{margin:var(--smp-s2) 0 0;display:grid;grid-template-columns:auto 1fr;column-gap:var(--smp-s3);row-gap:var(--smp-s1);font-size:var(--smp-t6)}
+.smp .smp-hours dt{color:var(--smp-on-dark-mute)}
+.smp .smp-hours dd{margin:0;font-variant-numeric:tabular-nums}
+.smp .smp-hours dd small{display:block;font-size:var(--smp-t6);color:var(--smp-accent-on-dark)}
+.smp .smp-hours .smp-tel{display:flex;justify-content:space-between;align-items:center;margin-top:var(--smp-s3);padding-top:var(--smp-s2);border-top:1px solid rgba(244,242,239,.16);font-size:var(--smp-t4);--smp-fw:700;font-variant-numeric:tabular-nums;min-height:44px}
+.smp .smp-scroll{position:absolute;left:50%;bottom:var(--smp-s3);z-index:1;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:var(--smp-s1);font-size:var(--smp-t6);letter-spacing:.2em;color:var(--smp-on-dark-mute)}
+/* 마우스 모양 안에서 휠이 아래로 굴러감 · a mouse whose wheel rolls downward */
+.smp .smp-mouse{position:relative;width:22px;height:34px;border:1.5px solid currentColor;border-radius:12px;color:var(--smp-on-dark)}
+.smp .smp-mouse i{position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:currentColor;animation:smpWheel 1800ms cubic-bezier(.65,0,.35,1) infinite}
+@keyframes smpWheel{0%{transform:translateY(0);opacity:0}20%{opacity:1}70%{transform:translateY(10px);opacity:0}100%{transform:translateY(10px);opacity:0}}
+
+/* 흐르는 띠 · outline marquee */
+.smp .smp-mq{overflow:hidden;padding:clamp(40px,6vw,80px) 0;border-bottom:1px solid var(--smp-line)}
+.smp .smp-mq-t{display:flex;width:max-content;animation:smpMq 40s linear infinite}
+.smp .smp-mq-t span{flex:0 0 auto;padding-right:.5em;font-size:var(--smp-t1);line-height:1;letter-spacing:-0.02em;--smp-fw:800;white-space:nowrap}
+/* 테스트: 깨끗한 외곽선 글자 · test: clean outline text
+   외곽선을 2배 두께로 먼저 그리고(paint-order: stroke) 그 위를 배경색으로 덮어, 획이 겹친 안쪽 선은 가리고 바깥 테두리만 남김
+   stroke is painted first at double width, then the fill in the background colour covers the inner half and every overlap line */
+.smp .smp-mq-t span{color:var(--smp-paper);-webkit-text-stroke:3px var(--smp-accent);paint-order:stroke fill}
+.smp .smp-mq-t span i{font-style:normal;color:var(--smp-accent);-webkit-text-stroke:0}
+
+/* about · 스크롤하면 단어가 차례로 진해짐 */
+.smp .smp-about{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--smp-s3);row-gap:var(--smp-s5)}
+.smp .smp-about-h{grid-column:1 / 6;display:flex;flex-direction:column;gap:var(--smp-s3)}
+.smp .smp-about-b{grid-column:6 / 13;display:flex;flex-direction:column;gap:var(--smp-s5)}
+.smp .smp-sw{--smp-fw:800}
+.smp .smp-dq{white-space:normal}
+.smp .smp-dl{display:block;min-height:1.8em}
+.smp .smp-w{transition:color 200ms linear;color:var(--c,#C9C5BF)}
+.smp .smp-about-b .smp-t5{max-width:560px}
+
+/* 펼쳐지는 이미지: 가운데 작은 창 → 화면 가득 · expands from a centred window to full bleed */
+.smp .smp-xp{position:relative;height:200vh;margin-bottom:var(--smp-sec)}
+.smp .smp-xp-st{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.smp .smp-xp-img{position:absolute;inset:0;--q:calc(1 - var(--p,0));clip-path:inset(calc(var(--q) * 18%) calc(var(--q) * 30%) round calc(var(--q) * 24px));will-change:clip-path}
+.smp .smp-xp-img img{width:100%;height:100%;object-fit:cover;max-width:none;transform:scale(calc(1.18 - var(--p,0) * 0.18));will-change:transform}
+@media (max-width: 600px){.smp .smp-xp-img{clip-path:inset(calc(var(--q) * 22%) calc(var(--q) * 12%) round calc(var(--q) * 20px))}}
+/* 로고가 잘 보이도록 이미지 위에 옅은 어둠 · a light dark veil so the logo reads */
+.smp .smp-xp-img::after{content:'';position:absolute;inset:0;background:rgba(18,18,18,.35);pointer-events:none}
+/* 가운데 로고 · 뒤 이미지가 펼쳐지는 동안 제자리에 고정 · centred logo stays put while the image opens behind it */
+.smp .smp-xp-logo{position:relative;z-index:1;width:clamp(200px,28vw,440px);height:auto;pointer-events:none;user-select:none}
+
+/* director · 이미지 + 인사말 */
+.smp .smp-dir{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--smp-s3);align-items:center}
+/* 영상 원래 비율(세로 9:16) 그대로 · the video's own 9:16 ratio */
+.smp .smp-dir-img{grid-column:2 / 6;border-radius:var(--smp-r-card);overflow:hidden;aspect-ratio:9 / 16;background:var(--smp-mist)}
+.smp .smp-dir-img video{width:100%;height:100%;object-fit:cover;max-width:none;transform:scale(1.12);transition:transform 1600ms var(--smp-ease)}
+.smp .smp-dir-img.is-in video{transform:scale(1)}
+.smp .smp-dir-tx{grid-column:8 / 13;display:flex;flex-direction:column;gap:var(--smp-s4)}
+.smp .smp-quote{margin:0;font-size:var(--smp-t4);line-height:1.8;letter-spacing:-0.02em;--smp-fw:600;white-space:pre-line}
+.smp .smp-sign{display:flex;align-items:baseline;gap:var(--smp-s2);padding-top:var(--smp-s3);border-top:1px solid var(--smp-line)}
+.smp .smp-sign b{font-size:var(--smp-t3);--smp-fw:700;letter-spacing:-0.02em}
+
+/* treatments · 왼쪽 제목 + 오른쪽 가로 슬라이드 */
+.smp .smp-tr{background:var(--smp-mist)}
+.smp .smp-tr-row{row-gap:var(--smp-s5);align-items:start}
+.smp .smp-tr-h{grid-column:1 / 5;display:flex;flex-direction:column;gap:var(--smp-s3);position:sticky;top:120px}
+.smp .smp-tr-ctl{display:flex;align-items:center;gap:var(--smp-s2);margin-top:var(--smp-s3)}
+.smp .smp-tr-bar{position:relative;flex:1;height:2px;background:var(--smp-line);overflow:hidden;max-width:160px}
+.smp .smp-tr-bar i{position:absolute;left:0;top:0;bottom:0;width:25%;background:var(--smp-ink);transition:transform 400ms var(--smp-ease)}
+.smp .smp-ib{width:48px;height:48px;border-radius:50%;border:1px solid var(--smp-line);display:inline-flex;align-items:center;justify-content:center;background:var(--smp-paper);transition:border-color 200ms ease}
+.smp .smp-ib:hover{border-color:var(--smp-ink)}
+.smp .smp-tr-sc{display:flex;gap:var(--smp-s3);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:var(--smp-s1);margin-right:calc(-1 * var(--smp-bleed));padding-right:var(--smp-bleed);grid-column:5 / 13;min-width:0}
+.smp .smp-tr-sc::-webkit-scrollbar{display:none}
+.smp .smp-tr-sc.drag{scroll-snap-type:none;cursor:grabbing}
+.smp .smp-card{flex:0 0 clamp(260px,30vw,400px);scroll-snap-align:start;display:flex;flex-direction:column;gap:var(--smp-s2)}
+.smp .smp-card-img{position:relative;display:block;width:100%;aspect-ratio:4 / 5;border-radius:var(--smp-r-card);overflow:hidden;background:var(--smp-paper)}
+.smp .smp-card-more{position:absolute;right:var(--smp-s2);bottom:var(--smp-s2);display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:var(--smp-r-pill);background:var(--smp-ink);color:var(--smp-paper);font-size:var(--smp-t6);--smp-fw:600;transition:transform 300ms var(--smp-ease)}
+.smp .smp-card-img:hover .smp-card-more{transform:translateY(-4px)}
+.smp .smp-card-img img{width:100%;height:100%;object-fit:contain;padding:12%;box-sizing:border-box;transition:transform 700ms var(--smp-ease)}
+.smp .smp-card:hover .smp-card-img img{transform:scale(1.06)}
+.smp .smp-card-n{position:absolute;left:var(--smp-s3);top:var(--smp-s2);font-size:var(--smp-tn);--smp-fw:600;color:var(--smp-mute)}
+.smp .smp-card-tx{display:flex;flex-direction:column;gap:var(--smp-s1);padding:0 var(--smp-s1)}
+
+/* implant · 어두운 영역: 머리말 + 종류 4개 + 진료 4단계 */
+.smp .smp-imp{background:#004878;color:var(--smp-on-dark)}
+.smp .smp-imp .smp-t5{color:var(--smp-on-dark-mute)}
+.smp .smp-imp .smp-ac{color:var(--smp-accent-on-dark)}
+.smp .smp-imp-hd{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--smp-s3);row-gap:var(--smp-s5);align-items:end}
+.smp .smp-imp-hl{grid-column:1 / 7;display:flex;flex-direction:column;gap:var(--smp-s3)}
+.smp .smp-imp-hl .smp-t5{max-width:480px}
+.smp .smp-imp-hero{grid-column:8 / 13;aspect-ratio:4 / 3;border-radius:var(--smp-r-card);overflow:hidden;background:#1E1D1C}
+.smp .smp-imp-hero img,.smp .smp-imp-hero video{width:100%;height:100%;object-fit:cover;max-width:none;transform:scale(1.12);transition:transform 1600ms var(--smp-ease)}
+.smp .smp-imp-hero.is-in img,.smp .smp-imp-hero.is-in video{transform:scale(1)}
+.smp .smp-imp-sub{display:flex;justify-content:space-between;align-items:end;gap:var(--smp-s3);flex-wrap:wrap;margin:var(--smp-s7) 0 var(--smp-s4);padding-top:var(--smp-s4);border-top:1px solid rgba(244,242,239,.14)}
+.smp .smp-imp-sub .smp-t5{max-width:420px}
+.smp .smp-imp-types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--smp-s3)}
+.smp .smp-imp-type{display:flex;flex-direction:column;gap:var(--smp-s1)}
+.smp .smp-imp-type-img{aspect-ratio:1 / 1;border-radius:var(--smp-r-card);overflow:hidden;background:#F4F2EF;margin-bottom:var(--smp-s2)}
+.smp .smp-imp-type-img img{width:100%;height:100%;object-fit:cover;transition:transform 700ms var(--smp-ease)}
+.smp .smp-imp-type:hover .smp-imp-type-img img{transform:scale(1.05)}
+.smp .smp-imp-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--smp-gap)}
+.smp .smp-imp-step{position:relative;display:flex;flex-direction:column;gap:var(--smp-s1);padding:var(--smp-s4) var(--smp-s3);border-radius:var(--smp-r-card);background:#003A61;border:1px solid rgba(244,242,239,.08);overflow:hidden;transition:background 300ms ease,border-color 300ms ease}
+.smp .smp-imp-step:hover{background:#00416C;border-color:rgba(201,179,154,.3)}
+.smp .smp-imp-step .smp-t4{color:var(--smp-on-dark)}
+
+/* 맨 위로 가기 · back to top */
+.smp .smp-top{position:fixed;right:var(--smp-s3);bottom:96px;z-index:31;width:48px;height:48px;border-radius:50%;background:var(--smp-accent);color:var(--smp-paper);display:inline-flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.18);opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity 300ms ease,transform 300ms ease,background 200ms ease}
+.smp .smp-top.is-on{opacity:1;pointer-events:auto;transform:none}
+.smp .smp-top:hover{background:#6B5644}
+
+/* gallery · 두 줄이 서로 반대로 흐름 */
+.smp .smp-gal-h{align-items:end;row-gap:var(--smp-s3);margin-bottom:var(--smp-s6)}
+.smp .smp-gal-h1{grid-column:1 / 6}
+.smp .smp-gal-h2{grid-column:7 / 13}
+/* 명조체 · serif (기기에 있는 명조 글꼴 사용, 웹폰트 없음) · system serif, no webfont */
+.smp .smp-serif{font-family:'AppleMyungjo','Apple Myungjo','Noto Serif KR','Nanum Myeongjo','Batang','바탕',serif;letter-spacing:-0.04em}
+/* 섹션 제목(h2): 명조체 + 포인트 갈색 · section titles in serif, accent brown */
+.smp h2.smp-t2{color:var(--smp-accent);line-height:1.15}
+/* 남색 섹션의 제목은 밝은 갈색 · lighter brown on the navy sections */
+.smp .smp-imp h2.smp-t2,.smp .smp-loc h2.smp-t2{color:var(--smp-accent-on-dark)}
+/* 이어지는 두 문장(큰 문장 + 설명) · a lead line and its description read as one group */
+.smp .smp-pair{display:flex;flex-direction:column;gap:4px}
+.smp .smp-pair .smp-t5{line-height:1.6}
+.smp .smp-hero .smp-pair{gap:var(--smp-s2)}
+.smp .smp-gal-row{overflow:hidden}
+.smp .smp-gal-row + .smp-gal-row{margin-top:var(--smp-s3)}
+.smp .smp-gal-t{display:flex;gap:var(--smp-s3);width:max-content;animation:smpMq 70s linear infinite}
+.smp .smp-gal-row.rev .smp-gal-t{animation-direction:reverse}
+.smp .smp-gal-row:hover .smp-gal-t{animation-play-state:paused}
+.smp .smp-gal-t figure{margin:0;flex:0 0 auto;width:clamp(260px,28vw,420px);aspect-ratio:3 / 2;border-radius:var(--smp-r-card);overflow:hidden;background:var(--smp-mist)}
+.smp .smp-gal-t img{width:100%;height:100%;object-fit:cover}
+/* 갤러리 한 줄: 오른쪽에서 왼쪽으로 저절로 흐르고, 아래 막대로 직접 넘길 수도 있음 · single row, auto-advances right-to-left, with a scrollbar */
+.smp .smp-gal-sc{overflow-x:auto;overflow-y:hidden;padding:0 var(--smp-bleed) var(--smp-s3);scroll-padding-left:var(--smp-bleed);scrollbar-width:thin;scrollbar-color:var(--smp-ink) var(--smp-line);cursor:grab}
+.smp .smp-gal-sc.drag{cursor:grabbing}
+.smp .smp-gal-sc::-webkit-scrollbar{height:6px}
+.smp .smp-gal-sc::-webkit-scrollbar-track{background:var(--smp-line);border-radius:6px;margin:0 var(--smp-bleed)}
+.smp .smp-gal-sc::-webkit-scrollbar-thumb{background:var(--smp-ink);border-radius:6px}
+.smp .smp-gal-t2{display:flex;gap:var(--smp-gap);width:max-content}
+.smp .smp-gal-t2 figure{margin:0;flex:0 0 auto;width:clamp(390px,42vw,630px);aspect-ratio:3 / 2;border-radius:var(--smp-r-card);overflow:hidden;background:var(--smp-mist)}
+.smp .smp-gal-t2 img{width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
+@media (max-width: 600px){.smp .smp-gal-t2 figure{width:84vw}}
+
+
+/* 진료과목 팝업 · treatment popup */
+.smp .smp-pop{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:var(--smp-s3);box-sizing:border-box;animation:smpFade 300ms ease forwards;opacity:0}
+.smp .smp-pop-bg{position:absolute;inset:0;width:100%;height:100%;background:rgba(18,18,18,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);cursor:pointer}
+/* 팝업 높이는 모두 같게: 큰 화면 760px, 그보다 낮은 화면은 화면 높이에서 64px를 뺀 만큼. 내용만 안에서 스크롤 · one fixed height for every popup; only the body scrolls */
+.smp .smp-pop-box{position:relative;width:min(720px,100%);height:min(760px,calc(100vh - 64px));height:min(760px,calc(100svh - 64px));display:flex;flex-direction:column;overflow:hidden;background:var(--smp-paper);border-radius:var(--smp-r-card);box-shadow:0 24px 64px rgba(0,0,0,.3);animation:smpPopIn 500ms var(--smp-ease) forwards}
+.smp .smp-pop-img{position:relative;height:76px;background:var(--smp-mist);overflow:hidden}
+.smp .smp-pop-img img{width:100%;height:100%;object-fit:cover}
+.smp .smp-pop-img .smp-label{position:absolute;left:var(--smp-s4);top:50%;transform:translateY(-50%);color:var(--smp-ink)}
+.smp .smp-pop-x{position:absolute;right:var(--smp-s2);top:var(--smp-s2);width:44px;height:44px;border-radius:50%;background:var(--smp-paper);display:inline-flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.smp .smp-pop-img{flex:0 0 auto}
+/* 팝업 안 스크롤바를 항상 보이게 · always-visible thin scrollbar inside the popup */
+.smp .smp-pop-in{scrollbar-width:thin;scrollbar-color:#B9B3AC transparent}
+.smp .smp-pop-in::-webkit-scrollbar{width:8px}
+.smp .smp-pop-in::-webkit-scrollbar-track{background:transparent}
+.smp .smp-pop-in::-webkit-scrollbar-thumb{background:#C9C3BC;border-radius:8px;border:2px solid var(--smp-paper)}
+.smp .smp-pop-in{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:var(--smp-s4);padding:var(--smp-s4)}
+.smp .smp-pop-g{display:flex;flex-direction:column;gap:var(--smp-s1);padding-top:var(--smp-s3);border-top:1px solid var(--smp-line)}
+.smp .smp-pop-li{list-style:none;margin:var(--smp-s1) 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:var(--smp-s1)}
+.smp .smp-pop-li li{display:flex;gap:10px;align-items:baseline;padding:14px 16px;border-radius:12px;background:var(--smp-mist);font-size:var(--smp-t5);line-height:1.5;--smp-fw:600}
+.smp .smp-pop-li li span{font-size:var(--smp-tn);color:var(--smp-accent);--smp-fw:700}
+@keyframes smpPopIn{from{transform:translateY(32px)}to{transform:none}}
+@media (max-width: 600px){.smp .smp-pop{padding:0;align-items:flex-end}.smp .smp-pop-box{height:88vh;height:88svh;border-radius:var(--smp-r-card) var(--smp-r-card) 0 0}.smp .smp-pop-li{grid-template-columns:1fr}.smp .smp-pop-in{padding:var(--smp-s3)}}
+
+/* 치과 방문 전 체크사항 · before your visit */
+.smp .smp-ck{background:var(--smp-mist)}
+.smp .smp-ck-row{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--smp-s3);row-gap:var(--smp-s5);align-items:start}
+.smp .smp-ck-l{grid-column:1 / 6;display:flex;flex-direction:column;gap:var(--smp-s3);position:sticky;top:120px}
+.smp .smp-ck-img{margin-top:var(--smp-s3);border-radius:var(--smp-r-card);overflow:hidden;aspect-ratio:883 / 919;background:var(--smp-paper)}
+.smp .smp-ck-img img{width:100%;height:100%;object-fit:cover}
+.smp .smp-ck-list{grid-column:7 / 13;list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.smp .smp-ck-list li{display:grid;grid-template-columns:56px 1fr;gap:var(--smp-s2);padding:var(--smp-s4) 0;border-top:1px solid var(--smp-line)}
+.smp .smp-ck-list li:last-child{border-bottom:1px solid var(--smp-line)}
+.smp .smp-ck-n{font-size:var(--smp-tn);--smp-fw:700;color:var(--smp-accent);font-variant-numeric:tabular-nums;padding-top:4px}
+.smp .smp-ck-list .smp-ck-t{margin:0 0 var(--smp-s1)}
+
+/* FAQ · 체크사항과 같은 좌우 배치, 질문을 누르면 답이 열림 · same layout as the checklist; tap a question to open its answer */
+.smp .smp-fq-list{grid-column:7 / 13;display:flex;flex-direction:column;border-bottom:1px solid var(--smp-line)}
+.smp .smp-fq-item{border-top:1px solid var(--smp-line)}
+.smp .smp-fq-q{display:grid;grid-template-columns:56px 1fr 24px;gap:var(--smp-s2);align-items:start;width:100%;padding:var(--smp-s4) 0;text-align:left}
+.smp .smp-fq-h{margin:0}
+.smp .smp-fq-q .smp-t3{display:block}
+.smp .smp-fq-ic{position:relative;width:24px;height:24px;margin-top:4px;color:var(--smp-accent)}
+.smp .smp-fq-ic::before,.smp .smp-fq-ic::after{content:'';position:absolute;left:50%;top:50%;width:16px;height:1.5px;margin:-0.75px 0 0 -8px;background:currentColor;transition:transform 300ms var(--smp-ease)}
+.smp .smp-fq-ic::after{transform:rotate(90deg)}
+.smp .smp-fq-item.is-open .smp-fq-ic::after{transform:rotate(0deg)}
+.smp .smp-fq-a{padding:0 calc(24px + var(--smp-s2)) var(--smp-s4) calc(56px + var(--smp-s2))}
+/* 높이가 부드럽게 늘고 줄어듦 · height eases open and closed */
+.smp .smp-fq-aw{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows 500ms var(--smp-ease),opacity 300ms ease}
+.smp .smp-fq-ai{min-height:0;overflow:hidden}
+.smp .smp-fq-item.is-open .smp-fq-aw{grid-template-rows:1fr;opacity:1}
+/* FAQ 왼쪽 원형 이미지 · round image under the FAQ intro */
+.smp .smp-fq-img{width:min(160px,45%);align-self:center;aspect-ratio:1 / 1;border-radius:50%;overflow:hidden;background:var(--smp-mist);margin-top:var(--smp-s3)}
+.smp .smp-fq-img img{width:100%;height:100%;object-fit:cover}
+
+/* location · 어두운 영역 */
+.smp .smp-loc{background:#004878;color:var(--smp-on-dark)}
+.smp .smp-loc .smp-t5{color:var(--smp-on-dark-mute)}
+.smp .smp-loc .smp-ac{color:var(--smp-accent-on-dark)}
+.smp .smp-loc-row{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--smp-s3);row-gap:var(--smp-s6);margin-top:var(--smp-s6)}
+/* 지도: 지도 그림 조각을 이어 붙이고 어둡게 · map tiles stitched and darkened to sit in the dark section */
+.smp .smp-map-col{grid-column:1 / 8;display:flex;flex-direction:column;gap:var(--smp-s2);align-self:start}
+.smp .smp-map-links{margin:0;display:flex;gap:var(--smp-s3);flex-wrap:wrap;justify-content:flex-start}
+.smp .smp-map-links a{display:inline-flex;align-items:center;min-height:44px;color:var(--smp-on-dark);text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(244,242,239,.35)}
+.smp .smp-map-links a:hover{color:var(--smp-on-dark);text-decoration-color:currentColor}
+.smp .smp-map{position:relative;width:100%;overflow:hidden;border-radius:var(--smp-r-card);aspect-ratio:4 / 3;background:#F2F0ED}
+.smp .smp-map-l{position:absolute;width:1280px;height:1280px;filter:grayscale(1)}
+.smp .smp-map-l img{position:absolute;width:256px;height:256px;max-width:none;user-select:none;-webkit-user-drag:none}
+.smp .smp-pin{position:absolute;left:50%;top:50%;transform:translate(-50%,-100%);color:var(--smp-accent);filter:drop-shadow(0 6px 12px rgba(0,0,0,.25))}
+.smp .smp-pin::after{content:'';position:absolute;left:50%;bottom:-6px;width:16px;height:16px;margin-left:-8px;border-radius:50%;border:2px solid var(--smp-accent-on-dark);animation:smpPing 2s ease-out infinite;box-sizing:border-box}
+.smp .smp-map-lb{position:absolute;left:var(--smp-s3);bottom:var(--smp-s3);display:flex;flex-direction:column;gap:2px;padding:var(--smp-s2) var(--smp-s3);border-radius:12px;background:rgba(255,255,255,.9);border:1px solid var(--smp-line);box-shadow:0 4px 16px rgba(0,0,0,.08);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:var(--smp-t6)}
+.smp .smp-map-lb b{--smp-fw:700;color:var(--smp-ink)}
+.smp .smp-map-lb span{color:var(--smp-mute)}
+.smp .smp-map-cr{position:absolute;right:8px;bottom:6px;font-size:var(--smp-t6);color:var(--smp-mute);opacity:.9}
+.smp .smp-loc-note{color:var(--smp-accent-on-dark)}
+.smp .smp-loc-info{grid-column:9 / 13;display:flex;flex-direction:column}
+.smp .smp-loc-item{display:grid;grid-template-columns:120px 1fr;gap:var(--smp-s2);padding:var(--smp-s3) 0;border-top:1px solid rgba(244,242,239,.14)}
+.smp .smp-loc-item:last-of-type{border-bottom:1px solid rgba(244,242,239,.14)}
+.smp .smp-loc-item dt{font-size:var(--smp-t6);color:var(--smp-on-dark-mute)}
+.smp .smp-loc-item dd{margin:0;--smp-fw:600}
+.smp .smp-loc-hr{display:grid;grid-template-columns:auto 1fr;column-gap:var(--smp-s3);row-gap:4px;font-variant-numeric:tabular-nums}
+.smp .smp-loc-hr small{color:var(--smp-accent-on-dark);font-size:var(--smp-t6)}
+.smp .smp-loc-act{display:flex;flex-wrap:wrap;gap:var(--smp-s1);margin-top:var(--smp-s4)}
+
+/* footer */
+.smp .smp-ft{background:var(--smp-dark);color:var(--smp-on-dark-mute);border-top:1px solid rgba(244,242,239,.1);padding:var(--smp-s6) 0 calc(var(--smp-s6) + 72px);font-size:var(--smp-t6)}
+.smp .smp-ft-row{row-gap:var(--smp-s4);align-items:end}
+.smp .smp-ft-l{grid-column:1 / 7}
+.smp .smp-ft-r{grid-column:7 / 13;text-align:right}
+.smp .smp-ft .smp-logo{width:150px}
+.smp .smp-ft p{margin:0;line-height:1.8}
+
+/* 아래 고정 바 · bottom quick bar */
+.smp .smp-qb{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--smp-accent);color:var(--smp-on-dark);transform:translateY(100%);transition:transform 500ms var(--smp-ease)}
+.smp .smp-qb.is-on{transform:none}
+.smp .smp-qb-row{align-items:center;min-height:72px}
+.smp .smp-qb-tel{grid-column:1 / 7}
+.smp .smp-qb-act{grid-column:7 / 13;justify-self:end}
+.smp .smp-qb-tel{display:inline-flex;align-items:center;gap:var(--smp-s1);font-size:var(--smp-t4);--smp-fw:700;font-variant-numeric:tabular-nums;min-height:44px}
+.smp .smp-qb-lb{font-size:var(--smp-t6);--smp-fw:500;color:var(--smp-on-dark);margin-right:4px}
+.smp .smp-qb-act{display:flex;gap:var(--smp-s1)}
+.smp .smp-qb .smp-btn{min-height:44px}
+.smp .smp-back{display:inline-flex;align-items:center;gap:var(--smp-s1);min-height:44px;font-size:var(--smp-t6);letter-spacing:.08em;color:var(--smp-on-dark-mute)}
+.smp .smp-back:hover{color:var(--smp-on-dark)}
+
+/* 등장 효과 · reveal */
+.smp [data-rv]{opacity:0;transform:translateY(48px);transition:opacity 1000ms var(--smp-ease),transform 1100ms var(--smp-ease);transition-delay:var(--d,0ms)}
+.smp [data-rv].is-in{opacity:1;transform:none}
+
+@keyframes smpUp{to{transform:none}}
+@keyframes smpFade{to{opacity:1}}
+@keyframes smpZoom{to{transform:scale(1)}}
+@keyframes smpPing{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.6);opacity:0}}
+@keyframes smpMq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+@media (max-width: 960px){
+  .smp .smp-nav{display:none}
+  .smp .smp-hero-copy,.smp .smp-tr-h,.smp .smp-tr-sc,.smp .smp-gal-h1,.smp .smp-gal-h2{grid-column:1 / -1}
+  .smp .smp-hours{grid-column:1 / 9}
+  /* 태블릿·모바일: 첫 화면은 영상과 문구, 진료시간은 제목만 살짝 보이고 아래로 이어짐
+     tablet/mobile: first screen is video + copy; only the hours title peeks in at the bottom */
+  .smp .smp-hero-copy{min-height:calc(100svh - 304px);justify-content:flex-end}
+  .smp .smp-hero-grid{row-gap:calc(var(--smp-s5) * 2)}
+  .smp .smp-hd-row .smp-logo{grid-column:1 / 7}
+  .smp .smp-hd-r{display:none}
+  .smp .smp-hd-row .smp-mbtn{display:inline-flex}
+  .smp .smp-about-h,.smp .smp-about-b,.smp .smp-dir-img,.smp .smp-dir-tx,.smp .smp-map-col,.smp .smp-loc-info,.smp .smp-ck-l,.smp .smp-ck-list,.smp .smp-fq-list,.smp .smp-imp-hl,.smp .smp-imp-hero{grid-column:1 / -1}
+  .smp .smp-imp-types,.smp .smp-imp-steps{grid-template-columns:1fr 1fr}
+  .smp .smp-ck-l{position:static}
+  .smp .smp-dir{row-gap:var(--smp-s5)}
+  .smp .smp-tr-h{position:static}
+  .smp .smp-scroll{display:none}
+}
+@media (max-width: 600px){
+  .smp .smp-hd-row{height:64px}
+  .smp .smp-hero-in{padding-top:calc(64px + var(--smp-s4))}
+  .smp .smp-hero-copy{min-height:calc(100svh - 272px)}
+  .smp .smp-hours{grid-column:1 / -1}
+  .smp .smp-ft-l,.smp .smp-ft-r{grid-column:1 / -1;text-align:left}
+  .smp .smp-qb-lb{display:none}
+  .smp .smp-logo{width:120px;height:19px}
+  .smp .smp-hd .smp-logo{width:164px;height:25px}
+  .smp .smp-mn-top{height:64px}
+  .smp .smp-mn-top .smp-logo{width:164px;height:25px}
+  .smp .smp-hd .smp-btn{padding:0 var(--smp-s2)}
+  .smp .smp-qb-act .smp-hide-s{display:none}
+  .smp .smp-back span{display:none}
+  .smp .smp-loc-item{grid-template-columns:1fr;gap:var(--smp-s1)}
+  .smp .smp-imp-steps{grid-template-columns:1fr}
+  .smp .smp-fq-q{grid-template-columns:40px 1fr 24px;gap:var(--smp-s1)}
+  .smp .smp-fq-a{padding:0 0 var(--smp-s4) calc(40px + var(--smp-s1))}
+  .smp .smp-top{right:var(--smp-s2);bottom:88px}
+}
+@media (prefers-reduced-motion: reduce){
+  .smp *,.smp *::before,.smp *::after{animation:none !important;transition:none !important}
+  .smp .smp-ln > span,.smp .smp-tc{transform:none}
+  .smp .smp-fade,.smp [data-rv]{opacity:1;transform:none}
+  .smp .smp-w{color:var(--smp-ink)}
+  .smp .smp-xp{height:auto}.smp .smp-xp-st{position:static;height:70vh}.smp .smp-xp-img{clip-path:none}.smp .smp-xp-img img{transform:none}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+<div class="smp">
+
+<!-- HEADER -->
+<header class="smp-hd">
+<div class="smp-in smp-grid smp-hd-row">
+<button type="button" class="smp-logo" onClick="{{goTop}}" aria-label="연희수치과의원 맨 위로"><img class="lg-w" data-smp-src="https://static.wixstatic.com/media/41232c_52af4f93ff264e3f83a44b8f0dad3c23~mv2.png" alt=""><img class="lg-b" data-smp-src="https://static.wixstatic.com/media/41232c_0cdf714fd102410eaa899851cdd18c37~mv2.png" alt=""></button>
+<div class="smp-hd-r">
+<nav class="smp-nav" aria-label="연희수치과의원 메뉴">
+<button type="button" onClick="{{goAbout}}">의원소개</button>
+<button type="button" onClick="{{goTreat}}">진료과목</button>
+<button type="button" onClick="{{goGallery}}">갤러리</button>
+<button type="button" onClick="{{goCheck}}">체크사항</button>
+<button type="button" onClick="{{goLoc}}">오시는 길</button>
+</nav>
+<a class="smp-btn smp-btn-dark" href="https://naver.me/G1w6zHvQ" target="_blank" rel="noopener">네이버 예약 <svg class="smp-ar" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 10 10 4M5 4h5v5"></path></svg></a>
+</div>
+<button type="button" class="smp-mbtn" onClick="{{mnOpen}}" aria-label="전체메뉴 열기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"></path></svg></button>
+</div>
+</header>
+
+<!-- 전체메뉴 · full menu -->
+<sc-if value="{{mnOn}}" hint-placeholder-val="{{ false }}">
+<div class="smp-mn" data-native-scroll="" role="dialog" aria-modal="true" aria-label="전체메뉴">
+<div class="smp-in smp-grid smp-mn-top">
+<span class="smp-logo"><img class="lg-b" src="https://static.wixstatic.com/media/41232c_0cdf714fd102410eaa899851cdd18c37~mv2.png" alt="연희수치과의원"></span>
+<button type="button" class="smp-mbtn smp-mn-x" onClick="{{mnClose}}" aria-label="전체메뉴 닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"></path></svg></button>
+</div>
+<nav class="smp-in smp-mn-list" aria-label="연희수치과의원 전체메뉴">
+<sc-for list="{{mnItems}}" as="m" hint-placeholder-count="5"><button type="button" onClick="{{m.go}}"><span class="smp-t3">{{m.t}}</span><span class="smp-label">{{m.en}}</span></button></sc-for>
+</nav>
+</div>
+</sc-if>
+
+<!-- HERO -->
+<section class="smp-hero" aria-label="연희수치과의원">
+<img class="smp-hero-po" data-smp-src="https://static.wixstatic.com/media/41232c_8d7a2f334f1a4980ba1c9a0623a75237f000.jpg/v1/fill/w_1920,h_1080,q_80/41232c_8d7a2f334f1a4980ba1c9a0623a75237f000.jpg" alt="">
+<video data-smp-v="https://video.wixstatic.com/video/41232c_8d7a2f334f1a4980ba1c9a0623a75237/720p/mp4/file.mp4" muted="" loop="" playsinline="" preload="none" aria-hidden="true"></video>
+<div class="smp-in smp-hero-in">
+<div class="smp-grid smp-hero-grid">
+<div class="smp-hero-copy">
+<!-- h1: 페이지에 하나, 병원 이름(국문·영문)을 담음 · the one h1 carries the clinic name -->
+<h1 class="smp-hero-h1"><span class="smp-t4 smp-fade" style="--d: 150ms">연희수(秀)치과의원</span></h1>
+<!-- 한 덩어리: 헤드라인 + 소개 줄 · one group: tagline + intro line -->
+<div class="smp-pair">
+<!-- 글자가 한 자씩 아래에서 올라옴 · letters rise one by one -->
+<p class="smp-t2 smp-serif smp-hero-tag" aria-label="품격 있는 미소, 그 이상의 가치."><sc-for list="{{tagLines}}" as="l" hint-placeholder-count="2"><span class="smp-tl" aria-hidden="true"><sc-for list="{{l.cs}}" as="c" hint-placeholder-count="8"><span class="smp-tc" style="{{c.st}}">{{c.ch}}</span></sc-for></span></sc-for></p>
+<p class="smp-t5 smp-fade" style="--d: 1300ms">‘秀’의 뜻처럼, 기본에 충실한 진료를 지향합니다.</p>
+</div>
+<div class="smp-hero-act smp-fade" style="--d: 900ms">
+<a class="smp-btn smp-btn-solid" href="https://naver.me/G1w6zHvQ" target="_blank" rel="noopener">진료 예약 <svg class="smp-ar" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 10 10 4M5 4h5v5"></path></svg></a>
+<button type="button" class="smp-btn smp-btn-ghost" onClick="{{goLoc}}">오시는 길</button>
+</div>
+</div>
+<div class="smp-hours smp-fade" style="--d: 1100ms">
+<p class="smp-t4" style="margin: 0">진료시간</p>
+<dl>
+<sc-for list="{{hoursShort}}" as="h" hint-placeholder-count="5">
+<dt>{{h.d}}</dt><dd>{{h.t}}<sc-if value="{{h.hasNote}}" hint-placeholder-val="{{ false }}"><small>{{h.note}}</small></sc-if></dd>
+</sc-for>
+</dl>
+<a class="smp-tel" href="tel:032-421-2828"><span>032-421-2828</span><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 3h3l1.5 4-2 1.2a10 10 0 0 0 4.3 4.3l1.2-2 4 1.5v3a1.5 1.5 0 0 1-1.6 1.5A14 14 0 0 1 3.5 4.6 1.5 1.5 0 0 1 5 3Z"></path></svg></a>
+</div>
+</div>
+</div>
+<span class="smp-scroll" aria-hidden="true"><span class="smp-mouse"><i></i></span>SCROLL</span>
+</section>
+
+<!-- ABOUT -->
+<section id="smp-about" class="smp-sec">
+<div class="smp-in smp-about">
+<div class="smp-about-h" data-rv="">
+<span class="smp-label smp-ac">About</span>
+<h2 class="smp-t2 smp-serif">진료를<br>대하는<br>우리의 태도</h2>
+<p class="smp-t4" style="color: var(--smp-mute)">연희수(秀)를 선택하는 이유</p>
+</div>
+<div class="smp-about-b">
+<p class="smp-t3 smp-sw">
+<sc-for list="{{aboutWords}}" as="w" hint-placeholder-count="30"><span class="smp-w">{{w.t}}</span></sc-for>
+</p>
+<p class="smp-t5" data-rv="">연희수(秀)치과의원의 ‘秀’는 빼어나다, 뛰어나다는 의미를 담고 있습니다. 이는 단순히 결과가 좋다는 뜻이 아니라, 정확한 진단과 기본에 충실한 치료 과정을 통해 환자 한 분 한 분에게 신뢰받는 진료를 지향한다는 약속입니다.</p>
+<p class="smp-t4" data-rv="">‘秀’는 그 선택의 방향을 가장 잘 설명하는 이름입니다.</p>
+</div>
+</div>
+</section>
+
+<!-- 스크롤하면 펼쳐지는 이미지 · image that opens up as you scroll -->
+<section class="smp-xp" aria-hidden="true">
+<div class="smp-xp-st">
+<div class="smp-xp-img"><img data-smp-src="https://static.wixstatic.com/media/11062b_03bd4698136248f08734cdbae20773af~mv2.jpg/v1/fill/w_2160,h_976,al_c,q_90/11062b_03bd4698136248f08734cdbae20773af~mv2.jpg" alt="" draggable="false"></div>
+<img class="smp-xp-logo" data-smp-src="https://static.wixstatic.com/media/41232c_52af4f93ff264e3f83a44b8f0dad3c23~mv2.png" alt="" draggable="false">
+</div>
+</section>
+
+<!-- DIRECTOR -->
+<section id="smp-director" class="smp-sec" style="padding-top: 0">
+<div class="smp-in smp-dir">
+<div class="smp-dir-img" data-rvi=""><video data-smp-v="https://video.wixstatic.com/video/41232c_9abe0e552baa47d6bb5afaa17f28a4e9/720p/mp4/file.mp4" muted="" loop="" playsinline="" preload="none" aria-hidden="true"></video></div>
+<div class="smp-dir-tx" data-rv="">
+<span class="smp-label smp-ac">Message from the Director</span>
+<h2 class="smp-t2 smp-serif">인사말</h2>
+<p class="smp-quote smp-dq" aria-label="{{dirMsg}}"><sc-for list="{{dirLines}}" as="l" hint-placeholder-count="10"><span class="smp-dl" aria-hidden="true"><sc-for list="{{l.ws}}" as="w" hint-placeholder-count="4"><span class="smp-w">{{w.t}}</span></sc-for></span></sc-for></p>
+<div class="smp-sign"><span class="smp-t6" style="color: var(--smp-mute)">대표원장</span><b>이주성</b></div>
+</div>
+</div>
+</section>
+
+<!-- MARQUEE -->
+<div class="smp-mq" aria-hidden="true">
+<div class="smp-mq-t">
+<sc-for list="{{marquee}}" as="m" hint-placeholder-count="6"><span>{{m.t}} <i>·</i></span></sc-for>
+</div>
+</div>
+
+<!-- TREATMENTS -->
+<section id="smp-treat" class="smp-sec smp-tr">
+<div class="smp-in smp-grid smp-tr-row">
+<div class="smp-tr-h" data-rv="">
+<span class="smp-label smp-ac">Treatments</span>
+<h2 class="smp-t2 smp-serif">진료과목</h2>
+<p class="smp-t5">연희수(秀)치과의원은 정확한 진단과 섬세한 치료를 바탕으로 환자 한 분 한 분에게 꼭 맞는 진료를 제공합니다.</p>
+<div class="smp-tr-ctl">
+<span class="smp-t6 smp-num">{{trNo}}</span>
+<span class="smp-tr-bar" aria-hidden="true"><i style="{{trBar}}"></i></span>
+<span class="smp-t6 smp-num" style="color: var(--smp-mute)">04</span>
+</div>
+<div style="display: flex; gap: 8px">
+<button type="button" class="smp-ib" onClick="{{trPrev}}" aria-label="이전 진료과목"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 3 5 8l5 5"></path></svg></button>
+<button type="button" class="smp-ib" onClick="{{trNext}}" aria-label="다음 진료과목"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 3 5 5-5 5"></path></svg></button>
+</div>
+</div>
+<div class="smp-tr-sc" data-rv="" style="--d: 150ms">
+<sc-for list="{{treats}}" as="t" hint-placeholder-count="4">
+<article class="smp-card">
+<button type="button" class="smp-card-img" onClick="{{t.open}}" aria-label="{{t.aria}}"><span class="smp-card-n smp-num">{{t.n}}</span><img data-smp-src="{{t.img}}" alt="" loading="lazy" draggable="false"></button>
+<div class="smp-card-tx">
+<h3 class="smp-t3">{{t.name}}</h3>
+<p class="smp-t4" style="color: var(--smp-accent)">{{t.head}}</p>
+<p class="smp-t5">{{t.desc}}</p>
+</div>
+</article>
+</sc-for>
+</div>
+</div>
+</section>
+
+
+<!-- IMPLANT · 임플란트 (어두운 영역) -->
+<section id="smp-implant" class="smp-sec smp-imp">
+<div class="smp-in">
+<div class="smp-imp-hd">
+<div class="smp-imp-hl" data-rv="">
+<span class="smp-label smp-ac">Dental Implants</span>
+<h2 class="smp-t2 smp-serif">임플란트</h2>
+<div class="smp-pair">
+<p class="smp-t3">정밀 진단으로 <span class="smp-ac">안전하고 정확한</span><br>임플란트를 제공합니다.</p>
+<p class="smp-t5">임플란트는 인공 치근을 턱뼈에 심고 그 위에 보철물을 올려 치아를 대체하는 치료입니다.</p>
+</div>
+</div>
+<div class="smp-imp-hero" data-rvi=""><video data-smp-v="https://video.wixstatic.com/video/41232c_97e35a8c39cc4ff288fe141a79f2db1c/720p/mp4/file.mp4" muted="" loop="" playsinline="" preload="none" aria-hidden="true"></video></div>
+</div>
+
+<!-- 임플란트 종류 -->
+<div class="smp-imp-sub" data-rv="">
+<h3 class="smp-t3">임플란트 종류</h3>
+</div>
+<div class="smp-imp-types">
+<sc-for list="{{impTypes}}" as="b" hint-placeholder-count="4">
+<article class="smp-imp-type" data-rv="">
+<div class="smp-imp-type-img"><img data-smp-src="{{b.img}}" alt="" loading="lazy"></div>
+<h4 class="smp-t4">{{b.name}}</h4>
+<p class="smp-t5">{{b.desc}}</p>
+</article>
+</sc-for>
+</div>
+
+<!-- 진료 과정 4단계 -->
+<div class="smp-imp-sub smp-imp-sub2" data-rv="">
+<h3 class="smp-t3">치료과정</h3>
+</div>
+<ol class="smp-imp-steps">
+<sc-for list="{{impSteps}}" as="st" hint-placeholder-count="4">
+<li class="smp-imp-step" data-rv="">
+<span class="smp-label smp-ac smp-num">Step {{st.n}}</span>
+<h4 class="smp-t4">{{st.t}}</h4>
+<p class="smp-t5">{{st.d}}</p>
+</li>
+</sc-for>
+</ol>
+</div>
+</section>
+
+<!-- 진료과목 팝업 · treatment popup -->
+<sc-if value="{{popOn}}" hint-placeholder-val="{{ false }}">
+<div class="smp-pop" data-native-scroll="">
+<button type="button" class="smp-pop-bg" onClick="{{popClose}}" aria-label="닫기"></button>
+<div class="smp-pop-box" role="dialog" aria-modal="true" aria-label="{{pop.name}} 안내">
+<div class="smp-pop-img"><img data-smp-src="{{pop.hero}}" alt=""><span class="smp-label">{{pop.en}}</span></div>
+<button type="button" class="smp-pop-x" onClick="{{popClose}}" aria-label="닫기"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3l12 12M15 3 3 15"></path></svg></button>
+<div class="smp-pop-in">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span class="smp-label smp-ac smp-num">{{pop.n}} · Treatment</span>
+<h3 class="smp-t3">{{pop.name}}</h3>
+<p class="smp-t5" style="color: var(--smp-ink)">{{pop.intro}}</p>
+</div>
+<sc-for list="{{pop.groups}}" as="g" hint-placeholder-count="2">
+<div class="smp-pop-g">
+<h4 class="smp-t4">{{g.title}}</h4>
+<p class="smp-t5">{{g.sub}}</p>
+<ol class="smp-pop-li">
+<sc-for list="{{g.items}}" as="it" hint-placeholder-count="4"><li><span class="smp-num">{{it.n}}</span>{{it.t}}</li></sc-for>
+</ol>
+</div>
+</sc-for>
+<p class="smp-t6" style="margin: 0; color: var(--smp-mute)">치료 가능 여부는 의료진과의 상담을 통해 정확히 확인할 수 있습니다.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<a class="smp-btn smp-btn-dark" href="https://naver.me/G1w6zHvQ" target="_blank" rel="noopener">진료 예약</a>
+<button type="button" class="smp-btn smp-btn-line" onClick="{{popClose}}">닫기</button>
+</div>
+</div>
+</div>
+</div>
+</sc-if>
+
+<!-- GALLERY -->
+<section id="smp-gallery" class="smp-sec">
+<div class="smp-in smp-grid smp-gal-h" data-rv="">
+<div class="smp-gal-h1" style="display: flex; flex-direction: column; gap: 24px">
+<span class="smp-label smp-ac">Gallery</span>
+<h2 class="smp-t2 smp-serif">갤러리</h2>
+</div>
+<div class="smp-gal-h2 smp-pair">
+<p class="smp-t4">쾌적하고 편안한 진료 환경을 확인해보세요.</p>
+<p class="smp-t5">환자 중심으로 설계된 공간과 진료 시설을 소개합니다.</p>
+</div>
+</div>
+<div class="smp-gal-sc" role="region" aria-label="진료 공간 사진 · 좌우로 넘겨 보기" tabindex="0">
+<div class="smp-gal-t2">
+<sc-for list="{{galAll}}" as="g" hint-placeholder-count="20"><figure><img data-smp-src="{{g.src}}" alt="" loading="lazy" draggable="false"></figure></sc-for>
+</div>
+</div>
+</section>
+
+<!-- BEFORE YOUR VISIT · 치과 방문 전 체크사항 -->
+<section id="smp-check" class="smp-sec smp-ck">
+<div class="smp-in smp-ck-row">
+<div class="smp-ck-l" data-rv="">
+<span class="smp-label smp-ac">Before Your Visit</span>
+<h2 class="smp-t2 smp-serif">방문 전<br>체크사항</h2>
+<div class="smp-pair">
+<p class="smp-t4">치과 방문 전 꼭 확인하세요.</p>
+<p class="smp-t5">진료의 시작부터 끝까지 세심하게 함께합니다.</p>
+</div>
+<div class="smp-ck-img"><img data-smp-src="https://static.wixstatic.com/media/41232c_7a302c7ecff64e69a6bcde4892f5833a~mv2.png/v1/crop/x_0,y_0,w_883,h_1056/fill/w_883,h_919,fp_0.36_0.26,q_90/41232c_7a302c7ecff64e69a6bcde4892f5833a~mv2.png" alt="" loading="lazy"></div>
+</div>
+<ol class="smp-ck-list">
+<sc-for list="{{checks}}" as="c" hint-placeholder-count="6">
+<li data-rv=""><span class="smp-ck-n">{{c.n}}</span><div><h3 class="smp-t3 smp-ck-t">{{c.t}}</h3><p class="smp-t5 smp-ck-d">{{c.d}}</p></div></li>
+</sc-for>
+</ol>
+</div>
+</section>
+
+<!-- FAQ · 자주 묻는 질문 -->
+<section id="smp-faq" class="smp-sec">
+<div class="smp-in smp-ck-row">
+<div class="smp-ck-l" data-rv="">
+<span class="smp-label smp-ac">FAQ</span>
+<h2 class="smp-t2 smp-serif">자주 묻는<br>질문</h2>
+<div class="smp-pair">
+<p class="smp-t4">궁금한 점을 먼저 확인하세요.</p>
+<p class="smp-t5">더 궁금한 점은 전화로 편하게 문의해주세요.</p>
+</div>
+<div class="smp-fq-img"><img data-smp-src="https://static.wixstatic.com/media/41232c_fac1b5ce92184d43a0c05b00b814985a~mv2.png/v1/fill/w_560,h_560,fp_0.53_0.23,q_90/41232c_fac1b5ce92184d43a0c05b00b814985a~mv2.png" alt="" loading="lazy"></div>
+</div>
+<div class="smp-fq-list">
+<sc-for list="{{faqs}}" as="f" hint-placeholder-count="6">
+<div data-rv=""><div class="{{f.cls}}">
+<h3 class="smp-fq-h"><button type="button" class="smp-fq-q" onClick="{{f.toggle}}" aria-expanded="{{f.exp}}" aria-controls="{{f.aid}}"><span class="smp-ck-n">{{f.n}}</span><span class="smp-t3">{{f.q}}</span><span class="smp-fq-ic" aria-hidden="true"></span></button></h3>
+<div class="smp-fq-aw" id="{{f.aid}}" aria-hidden="{{f.hid}}"><div class="smp-fq-ai"><p class="smp-t5 smp-fq-a">{{f.a}}</p></div></div>
+</div></div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- LOCATION -->
+<section id="smp-loc" class="smp-sec smp-loc">
+<div class="smp-in">
+<div style="display: flex; flex-direction: column; gap: 24px" data-rv="">
+<span class="smp-label smp-ac">Location</span>
+<h2 class="smp-t2 smp-serif">오시는 길</h2>
+<div class="smp-pair">
+<p class="smp-t4">편안한 상담부터 정확한 진료까지</p>
+<p class="smp-t5">궁금한 점이 있으시다면 언제든지 문의해주세요.</p>
+</div>
+</div>
+<div class="smp-loc-row">
+<div class="smp-map-col">
+<div class="smp-map" data-rv="" role="img" aria-label="연희수치과의원 위치 지도 · 인천광역시 서구 간촌로 4, 2층">
+<div class="smp-map-l" style="{{map.layer}}" aria-hidden="true">
+<sc-for list="{{map.tiles}}" as="t" hint-placeholder-count="25"><img data-smp-src="{{t.src}}" alt="" style="{{t.pos}}" draggable="false"></sc-for>
+</div>
+<span class="smp-pin" aria-hidden="true"><svg width="40" height="48" viewBox="0 0 40 48"><path d="M20 47s17-15.6 17-28A17 17 0 0 0 3 19c0 12.4 17 28 17 28Z" fill="currentColor"></path><circle cx="20" cy="19" r="6.5" fill="#FFFFFF"></circle></svg></span>
+<span class="smp-map-lb"><b>연희수치과의원</b><span>간촌로 4, 2층</span></span>
+<a class="smp-map-cr" href="https://carto.com/attributions" target="_blank" rel="noopener">© OpenStreetMap contributors © CARTO</a>
+</div>
+<p class="smp-map-links smp-t6"><a href="https://naver.me/GgU6Kxh1" target="_blank" rel="noopener">네이버 지도 보기 ↗</a><a href="https://place.map.kakao.com/13520928" target="_blank" rel="noopener">카카오 지도 보기 ↗</a></p>
+<p class="smp-t4 smp-loc-note">매주 화요일 8시까지 야간진료합니다.</p>
+</div>
+<div class="smp-loc-info" data-rv="" style="--d: 150ms">
+<dl style="margin: 0">
+<div class="smp-loc-item"><dt>주소</dt><dd>인천광역시 서구 간촌로 4, (연희동) 2층</dd></div>
+<div class="smp-loc-item"><dt>지하철</dt><dd>인천2 지하철 아시아드경기장역 2번 출구 도보 5분</dd></div>
+<div class="smp-loc-item"><dt>버스</dt><dd>연희동행정복지센터 정류소 · 13, 70, 8801</dd></div>
+<div class="smp-loc-item"><dt>진료시간</dt><dd><div class="smp-loc-hr">
+<sc-for list="{{hours}}" as="h" hint-placeholder-count="6"><span>{{h.d}}</span><span>{{h.t}} <sc-if value="{{h.hasNote}}" hint-placeholder-val="{{ false }}"><small>{{h.note}}</small></sc-if></span></sc-for>
+</div></dd></div>
+<div class="smp-loc-item"><dt>휴진</dt><dd>일요일, 공휴일, 2·4째 주 목요일</dd></div>
+<div class="smp-loc-item"><dt>전화</dt><dd><a href="tel:032-421-2828" style="font-variant-numeric: tabular-nums">032-421-2828</a></dd></div>
+</dl>
+</div>
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer class="smp-ft">
+<div class="smp-in smp-grid smp-ft-row">
+<div class="smp-ft-l" style="display: flex; flex-direction: column; gap: 16px">
+<span class="smp-logo"><img class="lg-w" data-smp-src="https://static.wixstatic.com/media/41232c_52af4f93ff264e3f83a44b8f0dad3c23~mv2.png" alt="연희수치과의원"></span>
+<p>상호명: 연희수치과의원 | 대표자: 이주성<br>인천광역시 서구 간촌로 4, (연희동) 2층 | TEL 032-421-2828</p>
+</div>
+<p class="smp-ft-r">Copyright ⓒ 연희수치과의원 All rights reserved.<br>Made by ABOUT NEW</p>
+</div>
+</footer>
+
+<!-- 맨 위로 가기 · back to top -->
+<button type="button" class="smp-top" onClick="{{goTop}}" aria-label="맨 위로"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 15V3M4 8l5-5 5 5"></path></svg></button>
+
+<!-- QUICK BAR -->
+<div class="{{qbCls}}">
+<div class="smp-in smp-grid smp-qb-row">
+<a class="smp-qb-tel" href="tel:032-421-2828" aria-label="전화상담 032-421-2828"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 3h3l1.5 4-2 1.2a10 10 0 0 0 4.3 4.3l1.2-2 4 1.5v3a1.5 1.5 0 0 1-1.6 1.5A14 14 0 0 1 3.5 4.6 1.5 1.5 0 0 1 5 3Z"></path></svg><span class="smp-qb-lb">전화상담</span>032-421-2828</a>
+<div class="smp-qb-act">
+<a class="smp-btn smp-btn-ghost" href="https://naver.me/G1w6zHvQ" target="_blank" rel="noopener">네이버 예약</a>
+<a class="smp-btn smp-btn-ghost smp-hide-s" href="https://place.map.kakao.com/13520928" target="_blank" rel="noopener">카카오 예약</a>
+</div>
+</div>
+</div>
+
+</div>
+</template>
+<script>
+
+// ===== 작은 화면 그리기 도구 · tiny renderer for this page's template ({{ }}, sc-for, sc-if, onClick) =====
+(function () {
+  class DCLogic {
+    constructor(props) { this.props = props || {}; this.state = {}; }
+    setState(p) { Object.assign(this.state, typeof p === 'function' ? p(this.state) : p); if (this.__upd) this.__upd(); }
+  }
+  window.DCLogic = DCLogic;
+  const get = (ctx, path) => { path = path.trim(); if (path === 'false') return false; if (path === 'true') return true; let cur = ctx; for (const k of path.split('.')) { if (cur == null) return undefined; cur = cur[k]; } return cur; };
+  const RE = /\{\{\s*([^}]+?)\s*\}\}/g;
+  const interp = (str, ctx) => str.replace(RE, (m, p) => { const v = get(ctx, p); return v == null ? '' : String(v); });
+  const has = (str) => RE.test(str) && !(RE.lastIndex = 0);
+  window.__dcRun = function (Comp, tplEl, mountEl) {
+    const comp = new Comp({});
+    let vals = comp.renderVals();
+    const binds = []; // { node, attr, raw, scope }
+    const blocks = []; // { start, end, tpl, path, scope, on }
+    // scope: 목록 안에서는 [이름, 목록 경로, 번호]를 이어 붙여 새 값에서도 같은 항목을 찾음 · resolvable list scopes
+    const ctxOf = (scope) => { let ctx = Object.assign({}, vals); for (const s of scope) { const list = get(ctx, s.list) || []; ctx = Object.assign({}, ctx, { [s.as]: list[s.i] }); } return ctx; };
+    const build = (nodes, scope, parent) => {
+      const ctx = ctxOf(scope);
+      nodes.forEach((n) => {
+        if (n.nodeType === 3) { const t = document.createTextNode(has(n.nodeValue) ? interp(n.nodeValue, ctx) : n.nodeValue); if (has(n.nodeValue)) binds.push({ node: t, attr: null, raw: n.nodeValue, scope }); parent.appendChild(t); return; }
+        if (n.nodeType !== 1) return;
+        const tag = n.tagName.toLowerCase();
+        if (tag === 'sc-for') {
+          const lp = (n.getAttribute('list') || '').replace(RE, '$1').trim(); const as = n.getAttribute('as');
+          const list = get(ctx, lp) || [];
+          list.forEach((_, i) => build(Array.from(n.childNodes), scope.concat([{ list: lp, as, i }]), parent));
+          return;
+        }
+        if (tag === 'sc-if') {
+          const vp = (n.getAttribute('value') || '').replace(RE, '$1').trim();
+          const start = document.createComment('if'), end = document.createComment('/if');
+          parent.appendChild(start); parent.appendChild(end);
+          const b = { start, end, tpl: Array.from(n.childNodes), path: vp, scope, on: false };
+          blocks.push(b); fill(b, ctx);
+          return;
+        }
+        const el = n.namespaceURI === 'http://www.w3.org/2000/svg' ? document.createElementNS(n.namespaceURI, n.tagName) : document.createElement(tag);
+        Array.from(n.attributes).forEach((a) => {
+          const name = a.name;
+          if (name.indexOf('hint-') === 0) return;
+          if (name === 'onclick') { const fp = a.value.replace(RE, '$1').trim(); el.addEventListener('click', (e) => { const f = get(ctxOf(scope), fp); if (typeof f === 'function') f(e); }); return; }
+          if (has(a.value)) { el.setAttribute(name, interp(a.value, ctx)); binds.push({ node: el, attr: name, raw: a.value, scope }); }
+          else el.setAttribute(name, a.value);
+        });
+        build(Array.from((n.content || n).childNodes), scope, el);
+        parent.appendChild(el);
+      });
+    };
+    const fill = (b, ctx) => {
+      const on = !!get(ctx, b.path);
+      if (on === b.on && !b.force) return;
+      let x = b.start.nextSibling; while (x && x !== b.end) { const nx = x.nextSibling; x.remove(); x = nx; }
+      b.on = on;
+      if (on) { const frag = document.createDocumentFragment(); build(b.tpl, b.scope, frag); b.end.parentNode.insertBefore(frag, b.end); }
+    };
+    comp.__upd = () => {
+      vals = comp.renderVals();
+      binds.forEach((bd) => { if (!bd.node.isConnected) return; const v = interp(bd.raw, ctxOf(bd.scope)); if (bd.attr) { if (bd.node.getAttribute(bd.attr) !== v) bd.node.setAttribute(bd.attr, v); } else if (bd.node.nodeValue !== v) bd.node.nodeValue = v; });
+      blocks.slice().forEach((b) => { if (b.start.isConnected) fill(b, ctxOf(b.scope)); });
+      if (comp.componentDidUpdate) comp.componentDidUpdate();
+    };
+    build(Array.from(tplEl.content.childNodes), [], mountEl);
+    if (comp.componentDidMount) comp.componentDidMount();
+    return comp;
+  };
+})();
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tr: 0, qb: false, pop: -1, mn: false, fq: -1 };
+  }
+  // 스크롤 위치: 창 또는 실제로 스크롤되는 영역(Wix 등) · window or the real scroller
+  scY() { const s = window.__anScEl; return s ? s.scrollTop : (window.scrollY || document.documentElement.scrollTop || 0); }
+  goTo(id) {
+    const el = document.getElementById(id); if (!el) return;
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const hd = document.querySelector('.smp-hd');
+    const off = hd ? hd.getBoundingClientRect().height : 0;
+    const s = window.__anScEl;
+    const top = el.getBoundingClientRect().top + this.scY() - off + 1;
+    if (s && s.scrollTo) s.scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
+    else window.scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
+  }
+  componentDidMount() {
+    const root = document.querySelector('.smp'); if (!root) return;
+    this.root = root;
+    const vh = () => window.innerHeight || 800;
+    // 머리글 · 아래 고정 바 · 단어 밝아짐을 한 번에 갱신 · header, quick bar and word brightening in one pass
+    // 스크롤하면 단어가 차례로 진해지는 문단들 (의원소개 문장, 인사말) · paragraphs whose words darken in turn
+    const groups = Array.from(root.querySelectorAll('.smp-sw, .smp-dq')).map((para) => ({ para, words: Array.from(para.querySelectorAll('.smp-w')) }));
+    let raf = 0;
+    const upd = () => {
+      raf = 0;
+      const y = this.scY();
+      const hd = root.querySelector('.smp-hd');
+      if (hd) {
+        hd.classList.toggle('is-on', y > 40);
+        const ly = this.hdY || 0;
+        if (y < 120 || y < ly - 4) hd.classList.remove('is-hide');
+        else if (y > ly + 4) hd.classList.add('is-hide');
+        if (Math.abs(y - ly) > 4 || y < 120) this.hdY = y;
+        // 스크롤이 멈추면 0.8초 뒤 다시 표시 · show again 0.8s after scrolling stops
+        clearTimeout(this.hdT);
+        this.hdT = setTimeout(() => hd.classList.remove('is-hide'), 800);
+      }
+      const tp = root.querySelector('.smp-top'); if (tp) tp.classList.toggle('is-on', y > vh());
+      const qb = y > vh() * 0.6;
+      if (qb !== this.state.qb) this.setState({ qb });
+      const xp = root.querySelector('.smp-xp');
+      if (xp) {
+        const r = xp.getBoundingClientRect();
+        const run = Math.max(1, r.height - vh());
+        const px = Math.max(0, Math.min(1, -r.top / (run * 0.85)));
+        const el = xp.querySelector('.smp-xp-img');
+        if (el && el._p !== px) { el._p = px; el.style.setProperty('--p', px.toFixed(3)); }
+      }
+      groups.forEach(({ para, words }) => {
+        if (!words.length) return;
+        const r = para.getBoundingClientRect();
+        const p = Math.max(0, Math.min(1, (vh() * 0.85 - r.top) / (r.height + vh() * 0.25)));
+        const lit = p * (words.length + 2);
+        words.forEach((w, i) => { const o = Math.max(0, Math.min(1, lit - i)); w.style.setProperty('--c', o > 0.5 ? '#141414' : '#C9C5BF'); });
+      });
+    };
+    this.onScroll = () => { if (!raf) raf = requestAnimationFrame(upd); };
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+    document.addEventListener('scroll', this.onScroll, { passive: true, capture: true });
+    window.addEventListener('resize', this.onScroll);
+    upd();
+    // 등장 효과 · reveal on view
+    if ('IntersectionObserver' in window) {
+      this.io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); this.io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
+      root.querySelectorAll('[data-rv], [data-rvi]').forEach((el) => this.io.observe(el));
+    } else root.querySelectorAll('[data-rv], [data-rvi]').forEach((el) => el.classList.add('is-in'));
+    // 진료과목 가로 슬라이드: 마우스로 끌기 + 현재 번호 · drag to scroll + current index
+    const sc = root.querySelector('.smp-tr-sc');
+    if (sc) {
+      this.sc = sc;
+      const onSc = () => {
+        const cards = sc.querySelectorAll('.smp-card'); if (!cards.length) return;
+        const w = cards[0].getBoundingClientRect().width + 24;
+        const max = sc.scrollWidth - sc.clientWidth;
+        const i = sc.scrollLeft >= max - 4 ? cards.length - 1 : Math.round(sc.scrollLeft / w);
+        if (i !== this.state.tr) this.setState({ tr: i });
+      };
+      sc.addEventListener('scroll', onSc, { passive: true });
+      let down = false, sx = 0, sl = 0, moved = false;
+      sc.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' || e.button !== 0) return; down = true; moved = false; sx = e.clientX; sl = sc.scrollLeft; });
+      this.onMove = (e) => { if (!down) return; const dx = e.clientX - sx; if (!moved && Math.abs(dx) > 6) { moved = true; sc.classList.add('drag'); } if (moved) sc.scrollLeft = sl - dx; };
+      this.onUp = () => { if (!down) return; down = false; if (moved) sc.classList.remove('drag'); };
+      window.addEventListener('pointermove', this.onMove);
+      window.addEventListener('pointerup', this.onUp);
+    }
+    // 이미지·영상은 화면에 뜬 뒤 주소를 넣음 (Wix로 보낼 때 파일 안에 통째로 들어가지 않도록) · lazy media, keeps the export bundle small
+    this.mediaLoad();
+    // 갤러리 자동 흐름: 오른쪽→왼쪽, 손대면 잠시 멈춤 · gallery auto-advance, pauses on interaction
+    const gs = root.querySelector('.smp-gal-sc');
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (gs) {
+      let pos = 0, last = 0, hold = 0, over = false, vis = false, gd = false, gx = 0, gl = 0, gm = false;
+      const half = () => gs.scrollWidth / 2;
+      const SPEED = 40; // px/s
+      const tick = (t) => {
+        this.galRaf = requestAnimationFrame(tick);
+        const dt = last ? Math.min(0.05, (t - last) / 1000) : 0; last = t;
+        if (reduce || !vis || over || gd || document.hidden || Date.now() < hold) { pos = gs.scrollLeft; return; }
+        pos += SPEED * dt;
+        const h = half(); if (h > 0 && pos >= h) pos -= h;
+        gs.scrollLeft = pos;
+      };
+      const wait = () => { hold = Date.now() + 2500; };
+      gs.addEventListener('mouseenter', () => { over = true; });
+      gs.addEventListener('mouseleave', () => { over = false; wait(); });
+      gs.addEventListener('wheel', wait, { passive: true });
+      gs.addEventListener('touchstart', wait, { passive: true });
+      gs.addEventListener('keydown', wait);
+      gs.addEventListener('pointerdown', (e) => { wait(); if (e.pointerType !== 'mouse' || e.button !== 0) return; gd = true; gm = false; gx = e.clientX; gl = gs.scrollLeft; });
+      this.onGalMove = (e) => { if (!gd) return; const dx = e.clientX - gx; if (!gm && Math.abs(dx) > 6) { gm = true; gs.classList.add('drag'); } if (gm) gs.scrollLeft = gl - dx; };
+      this.onGalUp = () => { if (!gd) return; gd = false; gs.classList.remove('drag'); wait(); };
+      window.addEventListener('pointermove', this.onGalMove);
+      window.addEventListener('pointerup', this.onGalUp);
+      if ('IntersectionObserver' in window) { this.galIo = new IntersectionObserver((es) => { vis = es[0].isIntersecting; }); this.galIo.observe(gs); } else vis = true;
+      this.galRaf = requestAnimationFrame(tick);
+    }
+  }
+  componentDidUpdate() { this.mediaLoad(); }
+  mediaLoad() {
+    const root = this.root || document.querySelector('.smp'); if (!root) return;
+    // 팝업 이미지는 열릴 때마다 바로 넣음 (내용이 바뀌므로) · popup image is set on every open
+    root.querySelectorAll('.smp-pop img[data-smp-src]').forEach((im) => { im._smp = 1; const u = im.getAttribute('data-smp-src'); if (u && im.getAttribute('src') !== u) im.setAttribute('src', u); });
+    const cn = navigator.connection || {};
+    const lite = cn.saveData || /(^|-)2g$/.test(cn.effectiveType || '');
+    const imgs = Array.from(root.querySelectorAll('img[data-smp-src]' + (lite ? '' : ', video[data-smp-v]'))).filter((im) => !im._smp);
+    if (!imgs.length) return;
+    const set = (im) => {
+      if (im.tagName === 'VIDEO') {
+        if (im.getAttribute('src')) return;
+        im.muted = true; im.setAttribute('src', im.getAttribute('data-smp-v'));
+        im.addEventListener('playing', () => im.classList.add('on'), { once: true });
+        try { const pr = im.play(); if (pr && pr.catch) pr.catch(() => {}); } catch (e) {}
+        return;
+      }
+      const u = im.getAttribute('data-smp-src'); if (u && im.getAttribute('src') !== u) im.setAttribute('src', u);
+    };
+    imgs.forEach((im) => { im._smp = 1; });
+    if (!('IntersectionObserver' in window)) { imgs.forEach(set); return; }
+    if (!this.mIo) this.mIo = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { set(e.target); this.mIo.unobserve(e.target); } }), { rootMargin: '600px 600px' });
+    imgs.forEach((im) => this.mIo.observe(im));
+  }
+  componentWillUnmount() {
+    clearTimeout(this.hdT);
+    if (this.onScroll) { window.removeEventListener('scroll', this.onScroll); document.removeEventListener('scroll', this.onScroll, { capture: true }); window.removeEventListener('resize', this.onScroll); }
+    if (this.io) this.io.disconnect();
+    if (this.mIo) this.mIo.disconnect();
+    if (this.galRaf) cancelAnimationFrame(this.galRaf);
+    if (this.galIo) this.galIo.disconnect();
+    if (this.onGalMove) window.removeEventListener('pointermove', this.onGalMove);
+    if (this.onGalUp) window.removeEventListener('pointerup', this.onGalUp);
+    if (this.onMove) window.removeEventListener('pointermove', this.onMove);
+    if (this.onUp) window.removeEventListener('pointerup', this.onUp);
+    try { document.documentElement.style.overflow = ''; if (window.__anScEl) window.__anScEl.style.overflow = ''; } catch (e) {}
+  }
+  popOpen(i) {
+    this.setState({ pop: i });
+    try { document.documentElement.style.overflow = 'hidden'; if (window.__anScEl) window.__anScEl.style.overflow = 'hidden'; } catch (e) {}
+    setTimeout(() => { const x = document.querySelector('.smp-pop-x'); if (x) x.focus(); }, 60);
+  }
+  mnOpen() {
+    this.setState({ mn: true });
+    try { document.documentElement.style.overflow = 'hidden'; if (window.__anScEl) window.__anScEl.style.overflow = 'hidden'; } catch (e) {}
+    setTimeout(() => { const x = document.querySelector('.smp-mn-x'); if (x) x.focus(); }, 60);
+  }
+  mnClose(id) {
+    this.setState({ mn: false });
+    try { document.documentElement.style.overflow = ''; if (window.__anScEl) window.__anScEl.style.overflow = ''; } catch (e) {}
+    if (id) setTimeout(() => this.goTo(id), 30);
+  }
+  popClose() {
+    this.setState({ pop: -1 });
+    try { document.documentElement.style.overflow = ''; if (window.__anScEl) window.__anScEl.style.overflow = ''; } catch (e) {}
+  }
+  trGo(d) {
+    const sc = this.sc || document.querySelector('.smp-tr-sc'); if (!sc) return;
+    const c = sc.querySelector('.smp-card'); if (!c) return;
+    const w = c.getBoundingClientRect().width + 24;
+    const n = sc.querySelectorAll('.smp-card').length;
+    const i = Math.max(0, Math.min(n - 1, this.state.tr + d));
+    sc.scrollTo({ left: i * w, behavior: 'smooth' });
+  }
+  renderVals() {
+    const img = (id, w, h) => 'https://static.wixstatic.com/media/' + id + '/v1/fill/w_' + w + ',h_' + h + ',q_85/' + id;
+    const gal = ['41232c_4d1a9f799e94436d99fe6f2b1710ea41~mv2.jpg', '41232c_e107d6846a4e4d54813faa528d322ee5~mv2.jpg', '41232c_de8f4bed6b30479cba0483ae0e5d12a9~mv2.jpg', '41232c_b7b2547cc6f2481d86ef697da5124f83~mv2.jpg', '41232c_fd335fa925ba4850b901580bcb58d33d~mv2.jpg', '41232c_92d38ff5f05749b7bf9d4b4128222d35~mv2.jpg', '41232c_5a786d5fe7d1422bae8fe09c1c6df96e~mv2.jpg', '41232c_7f08bb43e2ab4486b59daa3b0eda81f6~mv2.jpg', '41232c_4f209b9c51bc4ecf94eb21f1556ac3ae~mv2.jpg', '41232c_538fcce370f147d6af1d1c04a4d3ab99~mv2.jpg'];
+    const g = gal.map((id) => ({ src: img(id, 1260, 840) }));
+    const a = g.slice(0, 5), b = g.slice(5);
+    const hours = [
+      { d: '월', t: '10:00 – 18:30' },
+      { d: '화', t: '10:00 – 20:00', note: '야간진료' },
+      { d: '수', t: '10:00 – 18:30' },
+      { d: '목', t: '14:00 – 18:30', note: '2·4째 주 휴진' },
+      { d: '금', t: '10:00 – 18:30' },
+      { d: '토', t: '10:00 – 13:00' }
+    ].map((h) => ({ ...h, note: h.note || '', hasNote: !!h.note }));
+    const dirMsgText = '연희수치과의원은\n‘빼어남은 기본에서 나온다’고 믿습니다.\n\n단순히 치료를 잘하는 것을 넘어,\n환자 한 분의 개성과 삶의 방식까지 고려한\n맞춤형 치과 케어를 추구합니다.\n\n겉으로 드러내는 화려함보다\n결과로 증명되는 뛰어남,\n그것이 연희수치과의 기준입니다.';
+    const lead = '치과 치료는 겉으로 보이는 결과보다 보이지 않는 과정이 더 중요하다고 생각합니다. 연희수치과의원은 화려한 말이나 과장된 표현 대신, 정확한 진단과 섬세한 치료로 환자의 신뢰를 쌓아가는 길을 선택했습니다.';
+    // 지도 조각 계산: 병원 좌표가 지도 상자 한가운데 오도록 · tile math so the clinic sits at the centre
+    const LAT = 37.54908071640013, LON = 126.67733443012611, Z = 17, N = Math.pow(2, Z);
+    const fx = (LON + 180) / 360 * N;
+    const rl = LAT * Math.PI / 180;
+    const fy = (1 - Math.log(Math.tan(rl) + 1 / Math.cos(rl)) / Math.PI) / 2 * N;
+    const cx = Math.floor(fx), cy = Math.floor(fy);
+    const ox = ((fx - (cx - 2)) * 256).toFixed(1), oy = ((fy - (cy - 2)) * 256).toFixed(1);
+    const tiles = [];
+    for (let j = 0; j < 5; j++) for (let i = 0; i < 5; i++) tiles.push({ src: 'https://' + 'abcd'.charAt((i + j) % 4) + '.basemaps.cartocdn.com/light_all/' + Z + '/' + (cx - 2 + i) + '/' + (cy - 2 + j) + '.png', pos: 'left: ' + (i * 256) + 'px; top: ' + (j * 256) + 'px' });
+    const map = { layer: 'left: calc(50% - ' + ox + 'px); top: calc(50% - ' + oy + 'px)', tiles };
+
+    const L = (arr) => arr.map((t, i) => ({ n: String(i + 1).padStart(2, '0'), t }));
+    const POPS = [
+      { n: '01', name: '심미치료', en: 'Aesthetic Dentistry', hero: img('11062b_503d65c8245a423aa3cd4ff6ef2fbe7b~mv2_d_1347_1998_s_2.jpg', 1440, 540),
+        intro: '치아 색상과 형태를 개선해 밝고 세련된 인상을 완성하며, 자연스러운 미소를 되찾도록 돕는 맞춤 심미 진료입니다.',
+        groups: [
+          { title: '치아미백', sub: '변색된 치아를 하얗고 건강하게, 첫 인상까지 환하게 밝혀드립니다.', items: L(['커피, 와인, 흡연 등으로 치아의 착색', '선천적으로 치아가 누런 경우', '밝고 환한 미소를 가지고 싶은 경우', '누렇게 변한 치아가 고민인 경우']) },
+          { title: '라미네이트', sub: '잘 다듬어진 인조손톱을 손톱 위에 붙이듯 세라믹 박편을 치아 위에 붙이는 시술입니다.', items: L(['치아가 깨지거나 벌어진 경우', '앞니 사이에 충치가 생겼을 경우', '치아 배열이 고르지 못한 경우', '치아가 변색 또는 손상이 생긴 경우']) }
+        ] },
+      { n: '02', name: '임플란트', en: 'Dental Implants', hero: img('11062b_a8b7e88d5406490ebc1cc15b4da927f5~mv2.jpg', 1440, 540),
+        intro: '인공 치근을 턱뼈에 심고 그 위에 보철물을 올려 치아를 대체하는 치료입니다. 자연치아 기능과 심미를 회복합니다.',
+        groups: [
+          { title: '임플란트, 이런 분들께 필요합니다', sub: '치아 상실로 씹는 힘과 발음, 외모 자신감이 걱정될 때 고려할 수 있습니다.', items: L(['치아가 빠져 불편을 겪고 있는 분', '틀니 사용이 불편해 만족스럽지 않은 분', '인접 치아 손상없이 대체를 원하는 분', '건강한 잇몸과 충분한 턱뼈를 가진 분']) },
+          { title: '임플란트 종류', sub: '구강 상태에 맞춰 다양한 임플란트로 치료합니다.', items: L(['스트라우만', '오스템 임플란트', '메가젠 임플란트', '마이큐 임플란트']) },
+          { title: '진료 과정', sub: '정밀 진단으로 계획을 세운 후 식립부터 보철까지 안전하게 진행합니다.', items: L(['정밀 진단 및 상담', '임플란트 식립 수술', '회복 (2~6개월)', '보철물 장착 및 유지 관리']) }
+        ] },
+      { n: '03', name: '치아교정', en: 'Orthodontics', hero: img('11062b_5eb00fdb52ff42c49e2fb53f0855d67c~mv2.jpg', 1440, 540),
+        intro: '불규칙한 치열과 교합을 바로잡아 기능적 안정과 심미적 균형을 동시에 개선하는 체계적인 교정 치료입니다.',
+        groups: [
+          { title: '인비절라인 교정', sub: 'FDA와 식약처의 승인을 받은 안전한 투명 교정장치입니다.', items: L(['교정장치가 보이지 않길 원하시는 분', '해외 거주 등으로 자주 내원하기 어려운 분', '금속 교정장치 착용에 불편감이 있는 분', '교정 중 구강관리가 염려되는 분']) },
+          { title: '클리피씨 교정', sub: '고정용 철사를 사용하지 않는 교정 방법입니다.', items: L(['와이어의 마찰로 인한 불편하신 분', '빠른 기간 내에 교정을 마치고 싶으신 분', '교정장치가 눈에 덜 띄게 하고 싶으신 분', '치과 방문 횟수를 줄이고 싶으신 분']) }
+        ] },
+      { n: '04', name: '일반진료', en: 'General Dentistry', hero: img('11062b_c7e47918a7e841a2992a20353f85372bf000.jpg', 1440, 540),
+        intro: '충치·잇몸질환 등 구강 전반의 문제를 진단하고 치료하며, 정기검진을 통해 건강한 치아를 오래 유지하도록 돕습니다.',
+        groups: [
+          { title: '사랑니 발치', sub: '구강 건강을 지키고 통증을 예방하는 길입니다.', items: L(['썩어 통증이 심한 사랑니', '잇몸에 일부만 나와 염증을 일으킨 사랑니', '옆으로 누워 자라서 손상주는 사랑니', '낭종 생겨 위험한 사랑니']) },
+          { title: '충치치료', sub: '염증이 생긴 충치는 자연스럽게 낫지 않아 반드시 치료가 필요합니다.', items: L(['자연치아 보존을 위해 필요하신 분', '심한 통증 예방이 필요하신 분', '주변 치아 보호가 필요하신 분', '치아 수명 연장이 필요하신 분']) }
+        ] }
+    ];
+    const pi = this.state.pop;
+    const pop = pi >= 0 ? POPS[pi] : POPS[0];
+    const n = 4, tr = this.state.tr || 0;
+    return {
+      goTop: () => this.goTo('smp-top') || (window.__anScEl ? window.__anScEl.scrollTo({ top: 0, behavior: 'smooth' }) : window.scrollTo({ top: 0, behavior: 'smooth' })),
+      goAbout: () => this.goTo('smp-about'),
+      goTreat: () => this.goTo('smp-treat'),
+      goGallery: () => this.goTo('smp-gallery'),
+      goCheck: () => this.goTo('smp-check'),
+      goLoc: () => this.goTo('smp-loc'),
+      trPrev: () => this.trGo(-1),
+      trNext: () => this.trGo(1),
+      trNo: String(tr + 1).padStart(2, '0'),
+      trBar: 'transform: translateX(' + (tr * 100) + '%)',
+      qbCls: this.state.qb ? 'smp-qb is-on' : 'smp-qb',
+      hours,
+      hoursShort: [
+        { d: '월 · 수 · 금', t: '10:00 – 18:30' },
+        { d: '화', t: '10:00 – 20:00', note: '야간진료' },
+        { d: '목', t: '14:00 – 18:30', note: '2·4째 주 휴진' },
+        { d: '토', t: '10:00 – 13:00' },
+        { d: '휴진', t: '일요일 · 공휴일' }
+      ].map((h) => ({ ...h, note: h.note || '', hasNote: !!h.note })),
+      marquee: ['Soo Dental Clinic', '연희수(秀)치과의원', 'Soo Dental Clinic', '연희수(秀)치과의원', 'Soo Dental Clinic', '연희수(秀)치과의원', 'Soo Dental Clinic', '연희수(秀)치과의원'].map((t) => ({ t })),
+      dirLines: dirMsgText.split('\n').map((ln) => ({ ws: ln ? ln.split(' ').map((t) => ({ t: t + ' ' })) : [] })),
+      aboutWords: lead.split(' ').map((t) => ({ t: t + ' ' })),
+      dirMsg: dirMsgText,
+      treats: [
+        { n: '01', name: '심미치료', head: '치아 미백으로 밝은 미소를 되찾으세요', desc: '치아미백, 라미네이트, 레진 치료 등 자연스러운 치아 색상과 라인을 회복하는 심미 중심 진료', id: '41232c_a942d9d9418f451daed24553cd201d10~mv2.png' },
+        { n: '02', name: '임플란트', head: '임플란트로 치아 기능을 회복하세요', desc: '상실된 치아를 대체하는 치료로 자연 치아와 유사한 기능과 안정감을 돕는 임플란트 진료', id: '41232c_ceab5d046b8c4461bbb9b3c6d1316768~mv2.png' },
+        { n: '03', name: '치아교정', head: '치아교정으로 바른 치열을 만들어보세요', desc: '어린이부터 성인까지 가능한 맞춤형 교정. 투명교정, 부분교정, 설측교정 등 다양한 교정 치료', id: '41232c_2f56d6ec69e44627b964ab60712dd7bc~mv2.png' },
+        { n: '04', name: '일반진료', head: '기본 진료로 구강 건강을 관리하세요', desc: '충치치료, 스케일링, 잇몸치료 등 구강 질환을 예방하고 관리하는 기본 치과 진료', id: '41232c_33e5a82835b64abb8a8e1c9dee27a1e8~mv2.png' }
+      ].map((t, i) => ({ ...t, img: 'https://static.wixstatic.com/media/' + t.id, open: () => this.popOpen(i), aria: t.name + ' 자세히 보기' })),
+      map,
+      impTypes: [
+        { name: '스트라우만', desc: '세계 점유율 1위 스위스 스트라우만 임플란트는 70년 임상 데이터로 품질과 안정성이 입증된 프리미엄 임플란트입니다.', id: '41232c_d12aa85f5e004415a54691acaac442d3~mv2.png' },
+        { name: '오스템 임플란트', desc: '국내 브랜드로 전 세계에 임플란트를 공급하는 기업으로 초기 고정력과 안정성, 합리적 가격이 강점인 대표 임플란트입니다.', id: '41232c_842d26aa8e99429dbf48dcc274de51be~mv2.png' },
+        { name: '메가젠 임플란트', desc: '칼슘 이온 표면 기술로 초기 고정력과 장기 안정성이 뛰어난 블루다이아몬드 임플란트를 개발한 국내 브랜드입니다.', id: '41232c_f2ad331012fc4d29ad032b9b09e2dae9~mv2.png' },
+        { name: '마이큐 임플란트', desc: '무절개 디지털 임플란트로 치료 부담을 줄이고 빠른 시술이 가능한 일체형 임플란트로 FDA 승인을 받았습니다.', id: '41232c_9c8353b43ad6492eb01ae23744deeb09~mv2.png' }
+      ].map((b, i) => ({ ...b, n: String(i + 1).padStart(2, '0'), img: img(b.id, 640, 640) })),
+      impSteps: [
+        { t: '정밀 진단 및 상담', d: '3D CT 촬영과 구강 검사를 통해 턱뼈와 잇몸 상태를 분석합니다. 환자의 니즈를 반영하여 맞춤 치료 계획을 수립합니다.' },
+        { t: '임플란트 식립 수술', d: '인공 치근(임플란트)을 턱뼈에 식립하는 시술을 정밀하게 진행합니다. 최소 침습 기술을 활용해 절개 범위를 줄여 환자의 통증과 불편함을 최소화합니다.' },
+        { t: '회복', d: '식립 후, 임플란트가 뼈와 결합될 수 있도록 2~6개월의 회복 기간을 둡니다. 이 기간 동안 보철물을 사용할 수 있도록 임시 치아를 제공합니다.' },
+        { t: '보철물 장착 및 유지 관리', d: '뿌리와 결합된 임플란트 위에 맞춤 제작한 보철물을 장착합니다. 정기적인 점검과 관리를 통해 임플란트를 오래 유지할 수 있도록 돕습니다.' }
+      ].map((x, i) => ({ ...x, n: String(i + 1).padStart(2, '0') })),
+      mnOn: !!this.state.mn,
+      mnOpen: () => this.mnOpen(),
+      mnClose: () => this.mnClose(),
+      mnItems: [
+        { t: '의원소개', en: 'About', id: 'smp-about' },
+        { t: '진료과목', en: 'Treatments', id: 'smp-treat' },
+        { t: '갤러리', en: 'Gallery', id: 'smp-gallery' },
+        { t: '체크사항', en: 'Before Your Visit', id: 'smp-check' },
+        { t: '오시는 길', en: 'Location', id: 'smp-loc' }
+      ].map((m) => ({ ...m, go: () => this.mnClose(m.id) })),
+      tagLines: (() => { let k = 0; return ['품격 있는 미소,', '그 이상의 가치.'].map((t) => ({ cs: Array.from(t).map((ch) => ({ ch, st: '--d: ' + (300 + (k++) * 40) + 'ms' })) })); })(),
+      faqs: [
+        { q: '진료 예약은 어떻게 하나요?', a: '네이버 예약, 카카오 예약 또는 전화(032-421-2828)로 예약하실 수 있습니다. 예약 후 방문하시면 기다리는 시간을 줄일 수 있습니다.' },
+        { q: '야간진료도 하나요?', a: '매주 화요일은 오후 8시까지 진료합니다. 퇴근 후에도 편하게 방문하실 수 있습니다.' },
+        { q: '진료시간과 휴진일이 어떻게 되나요?', a: '월·수·금 10:00–18:30, 화 10:00–20:00, 목 14:00–18:30, 토 10:00–13:00입니다. 일요일과 공휴일, 2·4째 주 목요일은 휴진합니다.' },
+        { q: '임플란트 치료는 얼마나 걸리나요?', a: '식립 후 임플란트가 뼈와 결합하는 회복 기간이 보통 2~6개월 필요합니다. 정밀 진단 후 개인 상태에 맞춰 기간을 안내해 드리며, 이 기간에는 임시 치아를 사용할 수 있습니다.' },
+        { q: '투명 교정도 가능한가요?', a: '인비절라인 투명 교정과 클리피씨 교정을 진행합니다. 상담을 통해 치열 상태에 맞는 방법을 안내해 드립니다.' },
+        { q: '처음 방문할 때 무엇을 준비하면 좋을까요?', a: '복용 중인 약과 기존 질환, 최근 치과 치료 이력을 알려주시면 정확한 진단에 도움이 됩니다. 궁금한 점을 미리 메모해 오시면 충분히 상담해 드립니다.' }
+      ].map((f, i) => { const open = this.state.fq === i; return { ...f, n: 'Q' + String(i + 1).padStart(2, '0'), open, exp: open ? 'true' : 'false', hid: open ? 'false' : 'true', aid: 'smp-fq-a' + i, cls: open ? 'smp-fq-item is-open' : 'smp-fq-item', toggle: () => this.setState({ fq: this.state.fq === i ? -1 : i }) }; }),
+      popOn: pi >= 0,
+      pop,
+      popClose: () => this.popClose(),
+      checks: [
+        { t: '현재 증상 정리하기', d: '통증 부위, 시작 시점, 지속 여부 등을 미리 정리하면 보다 정확한 진단에 도움이 됩니다.' },
+        { t: '복용 중인 약 및 병력 확인', d: '고혈압, 당뇨, 골다공증 약 등 복용 중인 약과 기존 질환은 치료 방법에 영향을 줄 수 있습니다.' },
+        { t: '최근 치과 치료 이력 준비', d: '최근 받은 치료나 수술 이력이 있다면 상담과 진료에 중요한 참고 자료가 됩니다.' },
+        { t: '궁금한 점 미리 메모하기', d: '치료 과정, 기간, 통증, 비용 등 궁금한 사항을 미리 정리하면 충분한 상담이 가능합니다.' },
+        { t: '금연 및 음주 조절', d: '흡연과 음주는 임플란트 고정과 회복에 영향을 줄 수 있으므로 시술 전 일정 기간 동안 삼가는 것이 좋습니다.' },
+        { t: '편안한 복장으로 방문', d: '장시간 진료가 필요한 경우를 대비해 몸을 조이지 않는 편안한 복장이 좋습니다.' }
+      ].map((c, i) => ({ ...c, n: String(i + 1).padStart(2, '0') })),
+      galAll: g.concat(g),
+      galA: a.concat(a),
+      galB: b.concat(b)
+    };
+  }
+}
+window.__dcRun(Component, document.getElementById('tpl'), document.getElementById('app'));
+</script>
+</body>
+</html>
