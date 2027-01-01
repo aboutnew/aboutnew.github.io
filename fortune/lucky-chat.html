@@ -191,7 +191,7 @@ form{display:flex;gap:8px}
 <img class="bg" src="images/fortuneteller.jpg" alt="">
 <div class="shade"></div>
 <div class="top"><span class="name">오늘의 행운<small>테스트</small></span>
-<button type="button" class="rbtn" id="reset" aria-label="처음부터 다시"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg></button></div>
+<button type="button" class="rbtn" id="reset" aria-label="모두 새로 뽑기" title="모두 새로 뽑기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg></button></div>
 <div id="log" aria-live="polite"></div>
 <div class="dock" id="dock"><div id="chips"></div>
 <form id="f" autocomplete="off"><input id="in" type="text" placeholder="하고 싶은 말을 적어 주세요" aria-label="메시지"><button id="send" type="submit">보내기</button></form>
@@ -206,6 +206,7 @@ form{display:flex;gap:8px}
   /* 하루 횟수: 한국 날짜 기준, 이 브라우저에만 보관 */
   var KEY='sl_lucky_chat_v1';
   function today(){ var d=new Date(Date.now()+9*3600000); return d.toISOString().slice(0,10); }
+  /* 기존 오늘의 행운과 같게: 뽑은 기록은 오늘 하루 이 브라우저에 기억하고, 오른쪽 위 ↻ 버튼을 누르면 모두 지워 다시 뽑을 수 있습니다 */
   function load(){ try{ var s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s&&s.date===today()) return s; }catch(e){} return {date:today()}; }
   var st=load(); function keep(){ try{ localStorage.setItem(KEY,JSON.stringify(st)); }catch(e){} }
   function rand(n){ return Math.floor(Math.random()*n); }
@@ -233,7 +234,7 @@ form{display:flex;gap:8px}
 
   /* 1. 포춘쿠키: 하루 한 번 */
   function slip(c){ var m=L.COOKIE_MORE[c.i]; return '<div class="card"><p class="muted">FORTUNE</p><div class="big" style="font-size:20px">'+esc(L.COOKIE[c.i])+'</div><p>'+esc(m[0])+'</p><p class="tip">오늘 해 보면 좋은 일 · '+esc(m[1])+'</p><div class="lk"><span>행운 숫자 '+c.n+'</span><span>행운 컬러 '+esc(L.COLORS[c.c])+'</span></div></div>'; }
-  function cookie(){ if(st.cookie){ bot(['오늘은 이미 쿠키를 열었어요. 오늘의 쪽지를 다시 보여 드릴게요.', function(b){ b.innerHTML='<div class="lx">'+paper(st.cookie)+'</div>'; }, '포춘쿠키는 하루에 한 번 열 수 있어요. 내일 다시 찾아와 주세요.'], more); return; }
+  function cookie(){ if(st.cookie){ bot(['쿠키는 이미 열었어요. 쪽지를 다시 보여 드릴게요.', function(b){ b.innerHTML='<div class="lx">'+paper(st.cookie)+'</div>'; }, '새 쿠키를 열고 싶으면 오른쪽 위 ↻ 버튼을 눌러 주세요.'], more); return; }
     bot(['오늘의 포춘쿠키예요. 쿠키를 눌러 쪽지를 꺼내 보세요.', function(b){ b.innerHTML='<div class="lx">'+ckHtml('ck')+'</div>'; $('ck').addEventListener('click',function(){ if(!busy) send('__ck','쿠키 열기'); }); }], function(){ setChips([['쿠키 열기','__ck'],['다음에 할게요','__home']]); }); }
   function paper(c){ var m=L.COOKIE_MORE[c.i]; return '<div class="slip show"><span class="sl-h">FORTUNE</span><b class="sl-msg">'+esc(L.COOKIE[c.i])+'</b><p class="sl-p">'+esc(m[0])+'</p><div class="sl-do"><span>오늘 해 보면 좋은 일</span>'+esc(m[1])+'</div><p class="sl-p" style="margin:12px 0 0;text-align:center">행운 숫자 <b>'+c.n+'</b> · 행운 컬러 <b>'+esc(L.COLORS[c.c])+'</b></p></div>'; }
   function openCookie(){ var b=$('ck'); st.cookie={i:rand(L.COOKIE.length),n:1+rand(45),c:rand(L.COLORS.length)}; keep(); setChips([]); busy=true;
@@ -244,7 +245,7 @@ form{display:flex;gap:8px}
   /* 2. 운세 제비뽑기: 하루 한 번 */
   function grade(){ var r=rand(100),a=0; for(var i=0;i<L.GRADES.length;i++){ a+=L.GRADES[i][1]; if(r<a) return L.GRADES[i][0]; } return '중길'; }
   function omiCard(o){ var d=L.OMI[o.g]; return '<div class="card"><p class="muted">제 '+o.no+'번 제비</p><div class="grade">'+o.g+'</div><p>'+d[0]+'</p><ul class="ul">'+L.CAT.map(function(c,i){return '<li><b>'+c+'</b><span>'+d[1][i]+'</span></li>';}).join('')+'</ul><p class="tip">오늘의 조언 · '+d[2]+'</p></div>'; }
-  function omi(){ if(st.omi){ bot(['오늘의 제비는 이미 뽑았어요. 다시 보여 드릴게요.', omiCard(st.omi), '제비는 하루에 한 번 뽑을 수 있어요.'], more); return; }
+  function omi(){ if(st.omi){ bot(['제비는 이미 뽑았어요. 다시 보여 드릴게요.', omiCard(st.omi), '새로 뽑고 싶으면 오른쪽 위 ↻ 버튼을 눌러 주세요.'], more); return; }
     bot(['제비 통을 흔들어 오늘의 제비를 하나 뽑아 볼까요?', function(b){ b.innerHTML='<div class="lx"><div class="omibox" id="omb" role="img" aria-label="운세 제비 통">'+OMI_ART+'</div><p class="lx-hint">통을 누르거나 아래 버튼을 눌러 주세요.</p></div>'; $('omb').addEventListener('click',function(){ if(!busy&&!st.omi) send('__omi','흔들어서 뽑기'); }); }], function(){ setChips([['흔들어서 뽑기','__omi'],['다음에 할게요','__home']]); }); }
   function doOmi(){ var box=$('omb'); st.omi={g:grade(),no:1+rand(100)}; keep(); setChips([]); busy=true;
     if(box){ box.removeAttribute('id'); box.classList.add('shake'); }
@@ -253,11 +254,11 @@ form{display:flex;gap:8px}
 
   /* 3. 동전 점: 하루 세 번 */
   function coinLeft(){ return 3-(st.coin||[]).length; }
-  function coin(){ if(coinLeft()<=0){ bot(['오늘은 동전을 세 번 모두 던졌어요. 내일 다시 던져 주세요.'], more); return; }
-    bot(['예, 아니오로 답할 수 있는 질문을 적어 주세요.','질문 없이 던지려면 \'그냥 던지기\'를 눌러 주세요. (오늘 '+coinLeft()+'번 남음)', function(b){ b.innerHTML='<div class="lx"><div class="coin" id="cn">?</div></div>'; }], function(){ mode='coin'; setPh('예: 오늘 먼저 연락해도 될까?'); setChips([['그냥 던지기','__coin'],['다음에 할게요','__home']]); }); }
+  function coin(){ if(coinLeft()<=0){ bot(['동전을 세 번 모두 던졌어요. 오른쪽 위 ↻ 버튼을 누르면 다시 던질 수 있어요.'], more); return; }
+    bot(['예, 아니오로 답할 수 있는 질문을 적어 주세요.','질문 없이 던지려면 \'그냥 던지기\'를 눌러 주세요. ('+coinLeft()+'번 남음)', function(b){ b.innerHTML='<div class="lx"><div class="coin" id="cn">?</div></div>'; }], function(){ mode='coin'; setPh('예: 오늘 먼저 연락해도 될까?'); setChips([['그냥 던지기','__coin'],['다음에 할게요','__home']]); }); }
   function toss(q){ mode=''; setPh(); var yes=rand(2)===0, r={q:q||'',a:yes?'예':'아니오',t:(yes?L.YES:L.NO)[rand(6)]}; st.coin=(st.coin||[]).concat([r]); keep();
     var cn=$('cn'); function flip(el){ el.textContent=''; el.classList.remove('flip'); void el.offsetWidth; el.classList.add('flip'); setTimeout(function(){ el.textContent=r.a; },1000); }
-    var steps=['<div class="card"><p class="muted">'+(yes?'앞면':'뒷면')+'이 나왔어요'+(q?' · “'+esc(q)+'”':'')+'</p><div class="grade">'+r.a+'</div><p>'+esc(r.t)+'</p></div>', '오늘 '+coinLeft()+'번 더 던질 수 있어요.'];
+    var steps=['<div class="card"><p class="muted">'+(yes?'앞면':'뒷면')+'이 나왔어요'+(q?' · “'+esc(q)+'”':'')+'</p><div class="grade">'+r.a+'</div><p>'+esc(r.t)+'</p></div>', coinLeft()+'번 더 던질 수 있어요.'];
     pop('<div class="coin">?</div>', flip, 1150, '<p>'+(yes?'앞면':'뒷면')+'이 나왔어요'+(q?'<br>“'+esc(q)+'”':'')+'</p><div class="grade">'+r.a+'</div><p>'+esc(r.t)+'</p>');
     if(cn){ cn.removeAttribute('id'); setChips([]); busy=true; flip(cn); setTimeout(function(){ busy=false; after(); },1250); } else { steps.unshift(function(b){ b.innerHTML='<div class="lx"><div class="coin">?</div></div>'; flip(b.querySelector('.coin')); return 1000; }); after(); }
     function after(){ bot(steps, function(){ if(coinLeft()>0) setChips([['한 번 더 던지기','coin'],['다른 행운 보기','__more'],['처음으로','__home']]); else more(); }); } }
@@ -277,24 +278,24 @@ form{display:flex;gap:8px}
   /* 5. 행운 번호: 하루 다섯 번 */
   function numLeft(){ return 5-(st.num||[]).length; }
   function cls(n){ return n<=10?'c1':n<=20?'c2':n<=30?'c3':n<=40?'c4':'c5'; }
-  function num(){ if(numLeft()<=0){ bot(['오늘은 행운 번호를 다섯 번 모두 뽑았어요. 오늘 뽑은 번호예요.',function(b){ b.innerHTML='<div class="lx">'+(st.num||[]).map(function(a,i){return '<p class="muted" style="margin:8px 0 0">'+(i+1)+'번째</p><div class="num-balls">'+a.map(function(n){return '<span class="ball '+cls(n)+'">'+n+'</span>';}).join('')+'</div>';}).join('')+'</div>'; }], more); return; }
-    bot(['어디에 쓸 번호인가요? (오늘 '+numLeft()+'번 남음)'], function(){ setChips([['로또 번호','__n:lotto'],['비밀번호·기념일','__n:pw'],['그냥 궁금해요','__n:any'],['다음에 할게요','__home']]); }); }
+  function num(){ if(numLeft()<=0){ bot(['행운 번호를 다섯 번 모두 뽑았어요. 지금까지 뽑은 번호예요. 오른쪽 위 ↻ 버튼을 누르면 다시 뽑을 수 있어요.',function(b){ b.innerHTML='<div class="lx">'+(st.num||[]).map(function(a,i){return '<p class="muted" style="margin:8px 0 0">'+(i+1)+'번째</p><div class="num-balls">'+a.map(function(n){return '<span class="ball '+cls(n)+'">'+n+'</span>';}).join('')+'</div>';}).join('')+'</div>'; }], more); return; }
+    bot(['어디에 쓸 번호인가요? ('+numLeft()+'번 남음)'], function(){ setChips([['로또 번호','__n:lotto'],['비밀번호·기념일','__n:pw'],['그냥 궁금해요','__n:any'],['다음에 할게요','__home']]); }); }
   function doNum(k){ var pool=[],r=[]; for(var i=1;i<=45;i++) pool.push(i); for(var j=0;j<6;j++) r.push(pool.splice(rand(pool.length),1)[0]); r.sort(function(a,b){return a-b;}); st.num=(st.num||[]).concat([r]); keep();
     var lead={lotto:'오늘의 행운 번호 6개를 뽑았어요. 재미로만 봐 주세요.',pw:'기억하기 좋은 행운의 숫자 6개예요. 이 중 마음에 드는 숫자를 골라 써 보세요.',any:'오늘 나를 따라다닐 행운의 숫자 6개예요.'}[k];
     var balls='<div class="num-balls">'+r.map(function(n,i){return '<span class="ball '+cls(n)+' pop" style="animation-delay:'+(i*.28)+'s">'+n+'</span>';}).join('')+'</div>';
     pop(balls, null, 1900, '<p>'+lead+'</p>');
-    bot([function(b){ b.innerHTML='<div class="lx"><div class="num-balls">'+r.map(function(n,i){return '<span class="ball '+cls(n)+' pop" style="animation-delay:'+(i*.28)+'s">'+n+'</span>';}).join('')+'</div></div>'; return 1700; }, lead+' 오늘 '+numLeft()+'번 더 뽑을 수 있어요.'], function(){ if(numLeft()>0) setChips([['한 번 더 뽑기','num'],['다른 행운 보기','__more'],['처음으로','__home']]); else more(); }); }
+    bot([function(b){ b.innerHTML='<div class="lx"><div class="num-balls">'+r.map(function(n,i){return '<span class="ball '+cls(n)+' pop" style="animation-delay:'+(i*.28)+'s">'+n+'</span>';}).join('')+'</div></div>'; return 1700; }, lead+' '+numLeft()+'번 더 뽑을 수 있어요.'], function(){ if(numLeft()>0) setChips([['한 번 더 뽑기','num'],['다른 행운 보기','__more'],['처음으로','__home']]); else more(); }); }
 
   /* 6. 주사위: 하루 세 번 */
   var PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
   function die(n,roll){ var p=PIPS[n], h='<div class="die'+(n===1?' one':'')+(roll?' roll':'')+'" role="img" aria-label="주사위 '+n+'">'; for(var i=0;i<9;i++) h+='<i'+(p.indexOf(i)>=0?' class="on"':'')+'></i>'; return h+'</div>'; }
   function diceLeft(){ return 3-(st.dice||[]).length; }
-  function dice(){ if(diceLeft()<=0){ bot(['오늘은 주사위를 세 번 모두 던졌어요. 내일 다시 던져 주세요.'], more); return; }
-    bot(['주사위 두 개를 던져서 나온 눈의 합으로 오늘의 행운을 봐요. (오늘 '+diceLeft()+'번 남음)', function(b){ b.innerHTML='<div class="lx"><div class="dice-wrap" id="dw">'+die(6)+die(6)+'</div></div>'; $('dw').addEventListener('click',function(){ if(!busy) send('__dice','주사위 던지기'); }); }], function(){ setChips([['주사위 던지기','__dice'],['다음에 할게요','__home']]); }); }
+  function dice(){ if(diceLeft()<=0){ bot(['주사위를 세 번 모두 던졌어요. 오른쪽 위 ↻ 버튼을 누르면 다시 던질 수 있어요.'], more); return; }
+    bot(['주사위 두 개를 던져서 나온 눈의 합으로 오늘의 행운을 봐요. ('+diceLeft()+'번 남음)', function(b){ b.innerHTML='<div class="lx"><div class="dice-wrap" id="dw">'+die(6)+die(6)+'</div></div>'; $('dw').addEventListener('click',function(){ if(!busy) send('__dice','주사위 던지기'); }); }], function(){ setChips([['주사위 던지기','__dice'],['다음에 할게요','__home']]); }); }
   function roll(){ var r=[rand(6)+1,rand(6)+1], s2=r[0]+r[1], dbl=r[0]===r[1]; st.dice=(st.dice||[]).concat([r]); keep();
     function run(box){ box.removeAttribute('id'); box.innerHTML=die(rand(6)+1,1)+die(rand(6)+1,1); var n=0, iv=setInterval(function(){ n++; var d=box.querySelectorAll('.die'); for(var j=0;j<d.length;j++){ var t=document.createElement('div'); t.innerHTML=die(rand(6)+1); d[j].innerHTML=t.firstChild.innerHTML; } if(n>=9) clearInterval(iv); },95);
       setTimeout(function(){ clearInterval(iv); box.innerHTML=die(r[0])+die(r[1]); },1150); }
-    var fin=function(){ bot(['<div class="card" style="text-align:center"><div class="grade">합계 '+s2+'</div>'+(dbl?'<p class="tag" style="display:inline-block;margin:0 0 6px">더블! 행운이 두 배</p>':'')+'<p>'+L.DICE_MSG[s2]+(dbl?' 같은 눈이 나온 만큼 좋은 기운도 두 배예요.':'')+'</p></div>', '오늘 '+diceLeft()+'번 더 던질 수 있어요.'], function(){ if(diceLeft()>0) setChips([['한 번 더 던지기','dice'],['다른 행운 보기','__more'],['처음으로','__home']]); else more(); }); };
+    var fin=function(){ bot(['<div class="card" style="text-align:center"><div class="grade">합계 '+s2+'</div>'+(dbl?'<p class="tag" style="display:inline-block;margin:0 0 6px">더블! 행운이 두 배</p>':'')+'<p>'+L.DICE_MSG[s2]+(dbl?' 같은 눈이 나온 만큼 좋은 기운도 두 배예요.':'')+'</p></div>', diceLeft()+'번 더 던질 수 있어요.'], function(){ if(diceLeft()>0) setChips([['한 번 더 던지기','dice'],['다른 행운 보기','__more'],['처음으로','__home']]); else more(); }); };
     pop('<div class="dice-wrap">'+die(6)+die(6)+'</div>', run, 1400, '<div class="grade">합계 '+s2+'</div>'+(dbl?'<p>더블! 행운이 두 배</p>':'')+'<p>'+L.DICE_MSG[s2]+'</p>');
     var box=$('dw'); setChips([]); if(box){ busy=true; run(box); setTimeout(function(){ busy=false; fin(); },1350); } else bot([function(b){ b.innerHTML='<div class="lx"><div class="dice-wrap"></div></div>'; run(b.querySelector('.dice-wrap')); return 1200; }], fin); }
 
@@ -347,7 +348,7 @@ form{display:flex;gap:8px}
     bot(['무엇을 볼지 아래에서 골라 주세요.'], function(){ menu(true); }); }
   chips.addEventListener('click',function(e){ var b=e.target.closest('button'); if(b) send(b.getAttribute('data-v'), b.textContent); });
   $('f').addEventListener('submit',function(e){ e.preventDefault(); var v=inp.value.trim(); if(!v||busy) return; inp.value=''; send(v); });
-  $('reset').addEventListener('click',function(){ if(busy) return; $('ov').hidden=true; mode=''; setPh(); if(L) start(); });
+  $('reset').addEventListener('click',function(){ if(busy) return; $('ov').hidden=true; $('ov').innerHTML=''; mode=''; setPh(); st={date:today()}; keep(); wheel=[]; if(L) start(); });
   busy=true; var t=bubble('bot','<span class="dots"><i></i><i></i><i></i></span>');
   fetch('lucky.json?v='+Date.now()).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(d){ L=d; busy=false; start(); })
     .catch(function(){ t.querySelector('.b').innerHTML='행운 정보를 불러오지 못했어요. 잠시 후 새로고침해 주세요.'; busy=false; });
