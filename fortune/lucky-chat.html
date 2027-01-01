@@ -184,6 +184,22 @@ form{display:flex;gap:8px}
 .lx .arw:disabled{cursor:default}
 @media (prefers-reduced-motion:reduce){.lx .arw .arw-needle{transition-duration:1s}.lx .whl .whl-rot{transition-duration:1.2s}}
 @media (prefers-reduced-motion:reduce){.lx .die.roll,.lx .ball.pop{animation:none}}
+
+/* 원판 항목 편집 (말풍선 안) */
+.wed{width:100%}
+.wprev{width:min(220px,60vw);margin:2px auto 10px}
+.wprev .spin{width:100%;margin:0}
+.wh{display:flex;justify-content:space-between;align-items:baseline;margin:4px 0 8px;font-weight:700}
+.wh small{font-weight:400;opacity:.7;font-size:14px}
+.wrow{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.wrow i{flex:0 0 14px;height:14px;border-radius:50%}
+.wrow input{flex:1;min-width:0;height:48px;border:1px solid rgba(255,255,255,.35);border-radius:12px;padding:0 14px;font-size:17px;font-family:inherit;background:rgba(0,0,0,.35);color:#fff;-webkit-appearance:none;appearance:none}
+.wrow input::placeholder{color:rgba(255,255,255,.5)}
+.wdel{flex:0 0 46px;height:46px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-size:20px;cursor:pointer}
+.wdel:disabled{opacity:.3}
+.wtools{display:flex;gap:8px;margin-top:4px}
+.wtools button{flex:1;height:46px;border-radius:12px;border:1px dashed rgba(255,255,255,.55);background:transparent;color:#fff;font-size:15px;font-weight:600;cursor:pointer}
+.wtools button:disabled{opacity:.35}
 </style>
 </head>
 <body>
@@ -306,13 +322,28 @@ form{display:flex;gap:8px}
     items.forEach(function(t,i){ var a0=i*seg,a1=(i+1)*seg,mid=a0+seg/2,rt=mid<=180?mid-90:mid+90,tx=mid<=180?150+R*.6:150-R*.6, txt=t.length>mx?t.slice(0,mx)+'…':t;
       h+='<path d="M150 150 L'+pt(a0,R)+' A'+R+' '+R+' 0 '+(seg>180?1:0)+' 1 '+pt(a1,R)+' Z" fill="'+L.WHL_COL[i%12]+'" stroke="#111" stroke-width="2"/><text x="'+tx.toFixed(1)+'" y="150" transform="rotate('+rt.toFixed(1)+' 150 150)" text-anchor="middle" dominant-baseline="middle" font-size="'+fs+'" font-weight="800" fill="#111">'+esc(txt)+'</text>'; });
     return '<svg class="spin" viewBox="-4 -26 308 330"><circle cx="150" cy="150" r="149" fill="#111" stroke="#fff" stroke-width="2"/><g class="rot" id="'+id+'">'+h+'</g><circle cx="150" cy="150" r="20" fill="#111" stroke="#fff" stroke-width="2"/><path d="M150 24 L136 -8 L164 -8 Z" fill="#ff5a6e" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></svg>'; }
-  function wheelStart(){ wheel=[]; bot(['원판에 넣을 항목을 하나씩 적어 주세요.','예를 들어 점심 메뉴라면 \'짜장면\'을 보내고, 이어서 \'짬뽕\'을 보내면 돼요. 2개부터 12개까지 넣을 수 있어요.'], function(){ mode='wheel'; setPh('원판에 넣을 항목'); wheelChips(); }); }
-  function wheelChips(){ var c=[]; if(wheel.length>=2) c.push(['원판 돌리기 ('+wheel.length+'개)','__spin']); if(!wheel.length) c.push(['예시: 점심 메뉴로 하기','__wdef']); if(wheel.length) c.push(['처음부터 다시 적기','wheel']); c.push(['다음에 할게요','__home']); setChips(c); }
-  function addItem(t){ t=t.slice(0,15); if(wheel.length>=12){ bot(['항목은 12개까지 넣을 수 있어요. 이제 돌려 볼까요?'], wheelChips); return; } wheel.push(t);
-    bot(['<b>'+esc(t)+'</b> 넣었어요. 지금 원판에는 '+wheel.length+'개가 있어요.<p class="muted" style="margin:6px 0 0">'+wheel.map(esc).join(' · ')+'</p>'+(wheel.length<2?'<p class="muted" style="margin:4px 0 0">하나 더 적어 주세요.</p>':'<p class="muted" style="margin:4px 0 0">더 적거나 \'원판 돌리기\'를 눌러 주세요.</p>')], wheelChips); }
-  function spinWheel(){ mode=''; setPh(); var items=wheel.slice(), n=items.length, seg=360/n, k=rand(n), id='w'+Date.now(), want=k*seg+seg*(.2+rand(60)/100), ang=360*6+(360-want);
+  /* 원판 항목: 기존 화면처럼 칸에 직접 적고, 이 브라우저에 기억합니다 */
+  var WKEY='sl_luck_wheel_v1';
+  function wload(){ try{ var v=JSON.parse(localStorage.getItem(WKEY)||'null'); if(v&&v.length>=2) return v.slice(0,12); }catch(e){} return L.WHL_DEF.slice(); }
+  function wsave(){ try{ localStorage.setItem(WKEY,JSON.stringify(wheel)); }catch(e){} }
+  function wlabels(){ return wheel.map(function(t,i){ t=String(t||'').trim(); return t||String(i+1); }); }
+  function wheelStart(){ wheel=wload(); mode=''; setPh();
+    bot(['원판에 넣을 항목을 칸에 적어 주세요. 2개부터 12개까지 넣을 수 있어요.', function(b){ b.innerHTML='<div class="wed" id="wed"></div>'; wdraw(); }], wheelChips); }
+  function wdraw(){ var box=$('wed'); if(!box) return;
+    var h='<div class="wprev" id="wprev">'+wheelSvg(wlabels(),'wpv')+'</div><div class="wh"><span>원판 항목</span><small>'+wheel.length+' / 12개</small></div>';
+    wheel.forEach(function(t,i){ h+='<div class="wrow"><i style="background:'+L.WHL_COL[i%12]+'"></i><input type="text" maxlength="15" value="'+esc(t)+'" data-i="'+i+'" placeholder="'+(i+1)+'번째 항목" aria-label="'+(i+1)+'번째 항목"><button type="button" class="wdel" data-i="'+i+'" aria-label="'+(i+1)+'번째 항목 지우기"'+(wheel.length<=2?' disabled':'')+'>×</button></div>'; });
+    h+='<div class="wtools"><button type="button" id="wadd"'+(wheel.length>=12?' disabled':'')+'>+ 항목 추가</button><button type="button" id="wdef">처음 항목으로</button></div>';
+    box.innerHTML=h;
+    box.oninput=function(e){ var t=e.target; if(t.tagName!=='INPUT') return; wheel[+t.getAttribute('data-i')]=t.value; wsave(); $('wprev').innerHTML=wheelSvg(wlabels(),'wpv'); };
+    box.onclick=function(e){ var d=e.target.closest('.wdel'); if(d&&wheel.length>2){ wheel.splice(+d.getAttribute('data-i'),1); wsave(); wdraw(); wheelChips(); return; }
+      if(e.target.id==='wadd'&&wheel.length<12){ wheel.push(''); wsave(); wdraw(); wheelChips(); var ins=box.querySelectorAll('input'); ins[ins.length-1].focus(); return; }
+      if(e.target.id==='wdef'){ wheel=L.WHL_DEF.slice(); wsave(); wdraw(); wheelChips(); } };
+    scroll(); }
+  function wheelChips(){ setChips([['원판 돌리기 ('+wheel.length+'개)','__spin'],['다음에 할게요','__home']]); }
+
+  function spinWheel(){ mode=''; setPh(); var ed=$('wed'); if(ed){ ed.removeAttribute('id'); ed.querySelectorAll('input,button').forEach(function(x){ x.disabled=true; }); var pv=ed.querySelector('#wprev'); if(pv) pv.removeAttribute('id'); } var items=wlabels(), n=items.length, seg=360/n, k=rand(n), id='w'+Date.now(), want=k*seg+seg*(.2+rand(60)/100), ang=360*6+(360-want);
     pop(wheelSvg(items,'p'+id), function(el){ var g=el.querySelector('.rot'); requestAnimationFrame(function(){ g.style.transform='rotate('+ang+'deg)'; }); }, 3900, '<p>원판이 멈췄어요!</p><div class="grade">'+esc(items[k])+'</div>');
-    bot([function(b){ b.innerHTML=wheelSvg(items,id); var g=document.getElementById(id); requestAnimationFrame(function(){ requestAnimationFrame(function(){ g.style.transform='rotate('+ang+'deg)'; }); }); }], function(){ busy=true; setTimeout(function(){ busy=false; bot(['원판이 멈췄어요!', '<div class="card"><p class="muted">결과</p><div class="big">'+esc(items[k])+'</div></div>'], function(){ setChips([['같은 항목으로 한 번 더','__spin'],['새 항목으로 하기','wheel'],['다른 행운 보기','__more'],['처음으로','__home']]); }); }, 3800); }); }
+    bot([function(b){ b.innerHTML=wheelSvg(items,id); var g=document.getElementById(id); requestAnimationFrame(function(){ requestAnimationFrame(function(){ g.style.transform='rotate('+ang+'deg)'; }); }); }], function(){ busy=true; setTimeout(function(){ busy=false; bot(['원판이 멈췄어요!', '<div class="card"><p class="muted">결과</p><div class="big">'+esc(items[k])+'</div></div>'], function(){ setChips([['한 번 더 돌리기','__spin'],['항목 고치기','wheel'],['다른 행운 보기','__more'],['처음으로','__home']]); }); }, 3800); }); }
 
   /* 8. 화살표 돌리기: 크게 보기 화면 */
   var ARW='<svg class="spin" viewBox="0 0 300 300"><circle cx="150" cy="150" r="146" fill="#14112a" stroke="rgba(255,255,255,.6)" stroke-width="2"/><g class="rot" id="ARWID"><path d="M150 40 L170 96 L158 92 L158 196 L142 196 L142 92 L130 96 Z" fill="#ff6b7d" stroke="#fff" stroke-width="1.5"/><path d="M142 196 L142 236 L150 250 L158 236 L158 196 Z" fill="#fff"/></g><circle cx="150" cy="150" r="16" fill="#14112a" stroke="#fff" stroke-width="2"/></svg>';
@@ -335,14 +366,12 @@ form{display:flex;gap:8px}
     if(v==='__book'){ bubble('me',esc(label)); openBook(''); return; }
     if(v.indexOf('__n:')===0){ bubble('me',esc(label)); doNum(v.slice(4)); return; }
     if(v==='__dice'){ bubble('me',esc(label)); roll(); return; }
-    if(v==='__wdef'){ bubble('me',esc(label)); wheel=L.WHL_DEF.slice(); bot(['점심 메뉴 '+wheel.length+'개를 넣었어요.<p class="muted" style="margin:6px 0 0">'+wheel.map(esc).join(' · ')+'</p>'], wheelChips); return; }
     if(v==='__spin'){ bubble('me',esc(label)); spinWheel(); return; }
     if(v==='__arw'){ bubble('me',esc(label)); openArrow(); return; }
     /* 직접 입력한 글 */
     bubble('me',esc(v));
     if(mode==='coin'){ toss(v); return; }
     if(mode==='book'){ openBook(v); return; }
-    if(mode==='wheel'){ addItem(v); return; }
     var map=[['쿠키','cookie'],['포춘','cookie'],['제비','omi'],['오미쿠지','omi'],['동전','coin'],['책','book'],['해답','book'],['번호','num'],['로또','num'],['주사위','dice'],['원판','wheel'],['룰렛','wheel'],['화살표','arrow']];
     for(var i=0;i<map.length;i++) if(v.indexOf(map[i][0])!==-1){ RUN[map[i][1]](); return; }
     bot(['무엇을 볼지 아래에서 골라 주세요.'], function(){ menu(true); }); }
