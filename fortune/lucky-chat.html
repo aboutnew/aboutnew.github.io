@@ -68,7 +68,16 @@ form{display:flex;gap:8px}
 .big{font-size:26px;font-weight:800;margin:2px 0}
 .spin{display:block;width:min(240px,62vw);height:auto;margin:6px auto 2px}
 .spin .rot{transform-origin:150px 150px;transition:transform 3.6s cubic-bezier(.12,.72,.1,1)}
-.ov{position:absolute;inset:0;z-index:9;background:rgba(6,5,12,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px}
+.ov{position:absolute;inset:0;z-index:9;background:rgba(6,5,12,.9);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:70px 18px 24px;overflow-y:auto}
+.ov .lx{width:100%}
+.popres{width:100%;text-align:center;animation:pop .35s ease both}
+.popres .grade{font-size:40px}
+.popres p{font-size:18px;line-height:1.6;margin:6px 0 0}
+.popres .go{margin-top:18px}
+.ov .lx .coin{width:180px;height:180px;font-size:36px}
+.ov .lx .die{width:110px;height:110px}
+.ov .lx .omibox{width:200px;height:300px}
+.ov .lx .num-balls .ball{width:48px;height:48px;flex-basis:48px}
 .ov[hidden]{display:none}
 .ov .spin{width:min(340px,86vw)}
 .ov p{margin:0;font-size:18px;text-align:center;word-break:keep-all}
@@ -213,14 +222,24 @@ form{display:flex;gap:8px}
   function more(){ bot(['다른 행운도 볼까요?'], function(){ menu(false); }); }
   function start(){ log.innerHTML=''; bot(['안녕하세요. 오늘의 행운을 봐 드릴게요.','무엇을 볼까요? 아래에서 골라 주세요.'], function(){ menu(true); }); }
 
+  /* 팝업: 같은 애니메이션을 크게 한 번 더 보여 주고, 끝나면 결과와 '확인' 버튼 */
+  function pop(html, run, dur, res){ var ov=$('ov'); ov.innerHTML='<button type="button" class="rbtn close" id="ovx" aria-label="닫기">✕</button><div class="lx">'+html.replace(/ id="[^"]*"/g,'')+'</div><div class="popres" id="popres"></div>'; ov.hidden=false;
+    var el=ov.querySelector('.lx').firstElementChild; function close(){ ov.hidden=true; ov.innerHTML=''; }
+    $('ovx').addEventListener('click',close);
+    requestAnimationFrame(function(){ if(run) run(el); });
+    setTimeout(function(){ var pr=$('popres'); if(!pr) return; pr.innerHTML=(res||'')+'<br><button type="button" class="go" id="ovok">확인</button>'; $('ovok').addEventListener('click',close); }, dur); }
+  function ckHtml(id){ return '<div class="ck-stage"><button type="button" class="cookie"'+(id?' id="'+id+'"':'')+' aria-label="포춘쿠키 열기"><span class="ck-move"><span class="shadow"></span><span class="ly-wrap">'+CK_BACK+'<span class="strip-wrap"><span class="strip"><span>오늘의 포춘쿠키</span><b>행운이 도착했습니다!!</b></span></span>'+CK_FRONT+'</span></span></button></div>'; }
+  function ckRun(b){ b=b.classList.contains('cookie')?b:b.querySelector('.cookie'); b.disabled=true; b.classList.add('crack'); setTimeout(function(){ b.classList.add('open'); },380); }
+
   /* 1. 포춘쿠키: 하루 한 번 */
   function slip(c){ var m=L.COOKIE_MORE[c.i]; return '<div class="card"><p class="muted">FORTUNE</p><div class="big" style="font-size:20px">'+esc(L.COOKIE[c.i])+'</div><p>'+esc(m[0])+'</p><p class="tip">오늘 해 보면 좋은 일 · '+esc(m[1])+'</p><div class="lk"><span>행운 숫자 '+c.n+'</span><span>행운 컬러 '+esc(L.COLORS[c.c])+'</span></div></div>'; }
   function cookie(){ if(st.cookie){ bot(['오늘은 이미 쿠키를 열었어요. 오늘의 쪽지를 다시 보여 드릴게요.', function(b){ b.innerHTML='<div class="lx">'+paper(st.cookie)+'</div>'; }, '포춘쿠키는 하루에 한 번 열 수 있어요. 내일 다시 찾아와 주세요.'], more); return; }
-    bot(['오늘의 포춘쿠키예요. 쿠키를 눌러 쪽지를 꺼내 보세요.', function(b){ b.innerHTML='<div class="lx"><div class="ck-stage"><button type="button" class="cookie" id="ck" aria-label="포춘쿠키 열기"><span class="ck-move"><span class="shadow"></span><span class="ly-wrap">'+CK_BACK+'<span class="strip-wrap"><span class="strip"><span>오늘의 포춘쿠키</span><b>행운이 도착했습니다!!</b></span></span>'+CK_FRONT+'</span></span></button></div></div>'; $('ck').addEventListener('click',function(){ if(!busy) send('__ck','쿠키 열기'); }); }], function(){ setChips([['쿠키 열기','__ck'],['다음에 할게요','__home']]); }); }
+    bot(['오늘의 포춘쿠키예요. 쿠키를 눌러 쪽지를 꺼내 보세요.', function(b){ b.innerHTML='<div class="lx">'+ckHtml('ck')+'</div>'; $('ck').addEventListener('click',function(){ if(!busy) send('__ck','쿠키 열기'); }); }], function(){ setChips([['쿠키 열기','__ck'],['다음에 할게요','__home']]); }); }
   function paper(c){ var m=L.COOKIE_MORE[c.i]; return '<div class="slip show"><span class="sl-h">FORTUNE</span><b class="sl-msg">'+esc(L.COOKIE[c.i])+'</b><p class="sl-p">'+esc(m[0])+'</p><div class="sl-do"><span>오늘 해 보면 좋은 일</span>'+esc(m[1])+'</div><p class="sl-p" style="margin:12px 0 0;text-align:center">행운 숫자 <b>'+c.n+'</b> · 행운 컬러 <b>'+esc(L.COLORS[c.c])+'</b></p></div>'; }
   function openCookie(){ var b=$('ck'); st.cookie={i:rand(L.COOKIE.length),n:1+rand(45),c:rand(L.COLORS.length)}; keep(); setChips([]); busy=true;
-    if(b){ b.removeAttribute('id'); b.disabled=true; b.classList.add('crack'); setTimeout(function(){ b.classList.add('open'); },380); }
-    setTimeout(function(){ busy=false; bot([function(bb){ bb.innerHTML='<div class="lx">'+paper(st.cookie)+'</div>'; }], more); }, b?1500:0); }
+    if(b){ b.removeAttribute('id'); ckRun(b); }
+    pop(ckHtml(), ckRun, 1500, '<div class="lx" style="text-align:left">'+paper(st.cookie)+'</div>');
+    setTimeout(function(){ busy=false; bot([function(bb){ bb.innerHTML='<div class="lx">'+(b?'':ckHtml())+paper(st.cookie)+'</div>'; }], more); }, b?1500:0); }
 
   /* 2. 운세 제비뽑기: 하루 한 번 */
   function grade(){ var r=rand(100),a=0; for(var i=0;i<L.GRADES.length;i++){ a+=L.GRADES[i][1]; if(r<a) return L.GRADES[i][0]; } return '중길'; }
@@ -229,6 +248,7 @@ form{display:flex;gap:8px}
     bot(['제비 통을 흔들어 오늘의 제비를 하나 뽑아 볼까요?', function(b){ b.innerHTML='<div class="lx"><div class="omibox" id="omb" role="img" aria-label="운세 제비 통">'+OMI_ART+'</div><p class="lx-hint">통을 누르거나 아래 버튼을 눌러 주세요.</p></div>'; $('omb').addEventListener('click',function(){ if(!busy&&!st.omi) send('__omi','흔들어서 뽑기'); }); }], function(){ setChips([['흔들어서 뽑기','__omi'],['다음에 할게요','__home']]); }); }
   function doOmi(){ var box=$('omb'); st.omi={g:grade(),no:1+rand(100)}; keep(); setChips([]); busy=true;
     if(box){ box.removeAttribute('id'); box.classList.add('shake'); }
+    pop('<div class="omibox">'+OMI_ART+'</div>', function(el){ el.classList.add('shake'); }, 1550, '<p>제 '+st.omi.no+'번 제비</p><div class="grade">'+st.omi.g+'</div><p>'+L.OMI[st.omi.g][2]+'</p>');
     setTimeout(function(){ busy=false; bot([omiCard(st.omi)], more); }, box?1550:0); }
 
   /* 3. 동전 점: 하루 세 번 */
@@ -238,6 +258,7 @@ form{display:flex;gap:8px}
   function toss(q){ mode=''; setPh(); var yes=rand(2)===0, r={q:q||'',a:yes?'예':'아니오',t:(yes?L.YES:L.NO)[rand(6)]}; st.coin=(st.coin||[]).concat([r]); keep();
     var cn=$('cn'); function flip(el){ el.textContent=''; el.classList.remove('flip'); void el.offsetWidth; el.classList.add('flip'); setTimeout(function(){ el.textContent=r.a; },1000); }
     var steps=['<div class="card"><p class="muted">'+(yes?'앞면':'뒷면')+'이 나왔어요'+(q?' · “'+esc(q)+'”':'')+'</p><div class="grade">'+r.a+'</div><p>'+esc(r.t)+'</p></div>', '오늘 '+coinLeft()+'번 더 던질 수 있어요.'];
+    pop('<div class="coin">?</div>', flip, 1150, '<p>'+(yes?'앞면':'뒷면')+'이 나왔어요'+(q?'<br>“'+esc(q)+'”':'')+'</p><div class="grade">'+r.a+'</div><p>'+esc(r.t)+'</p>');
     if(cn){ cn.removeAttribute('id'); setChips([]); busy=true; flip(cn); setTimeout(function(){ busy=false; after(); },1250); } else { steps.unshift(function(b){ b.innerHTML='<div class="lx"><div class="coin">?</div></div>'; flip(b.querySelector('.coin')); return 1000; }); after(); }
     function after(){ bot(steps, function(){ if(coinLeft()>0) setChips([['한 번 더 던지기','coin'],['다른 행운 보기','__more'],['처음으로','__home']]); else more(); }); } }
 
@@ -250,6 +271,7 @@ form{display:flex;gap:8px}
       function tick(t){ if(t0===null)t0=t; var k=Math.min(1,(t-t0)/1300), e=1-Math.pow(1-k,3); no.textContent='— '+Math.max(1,Math.round(p*e))+' —'; if(k<1) requestAnimationFrame(tick); }
       setTimeout(function(){ requestAnimationFrame(tick); },300); setTimeout(function(){ el.classList.add('done'); },1450); }
     var fin=function(){ bot(['<div class="card"><p class="muted">'+p+'쪽에 적힌 답'+(q?' · “'+esc(q)+'”':'')+'</p><div class="big">'+esc(L.BOOK[i])+'</div></div>'], function(){ setChips([['다른 고민 물어보기','book'],['다른 행운 보기','__more'],['처음으로','__home']]); }); };
+    pop(bookHtml().replace('<div class="lx">','').replace(/<\/div>$/,''), run, 1750, '<p>'+p+'쪽에 적힌 답'+(q?'<br>“'+esc(q)+'”':'')+'</p><div class="grade" style="font-size:26px">'+esc(L.BOOK[i])+'</div>');
     setChips([]); if(bk){ busy=true; run(bk); setTimeout(function(){ busy=false; fin(); },1700); } else bot([function(b){ b.innerHTML=bookHtml(); run(b.querySelector('.bk')); return 1700; }], fin); }
 
   /* 5. 행운 번호: 하루 다섯 번 */
@@ -259,6 +281,8 @@ form{display:flex;gap:8px}
     bot(['어디에 쓸 번호인가요? (오늘 '+numLeft()+'번 남음)'], function(){ setChips([['로또 번호','__n:lotto'],['비밀번호·기념일','__n:pw'],['그냥 궁금해요','__n:any'],['다음에 할게요','__home']]); }); }
   function doNum(k){ var pool=[],r=[]; for(var i=1;i<=45;i++) pool.push(i); for(var j=0;j<6;j++) r.push(pool.splice(rand(pool.length),1)[0]); r.sort(function(a,b){return a-b;}); st.num=(st.num||[]).concat([r]); keep();
     var lead={lotto:'오늘의 행운 번호 6개를 뽑았어요. 재미로만 봐 주세요.',pw:'기억하기 좋은 행운의 숫자 6개예요. 이 중 마음에 드는 숫자를 골라 써 보세요.',any:'오늘 나를 따라다닐 행운의 숫자 6개예요.'}[k];
+    var balls='<div class="num-balls">'+r.map(function(n,i){return '<span class="ball '+cls(n)+' pop" style="animation-delay:'+(i*.28)+'s">'+n+'</span>';}).join('')+'</div>';
+    pop(balls, null, 1900, '<p>'+lead+'</p>');
     bot([function(b){ b.innerHTML='<div class="lx"><div class="num-balls">'+r.map(function(n,i){return '<span class="ball '+cls(n)+' pop" style="animation-delay:'+(i*.28)+'s">'+n+'</span>';}).join('')+'</div></div>'; return 1700; }, lead+' 오늘 '+numLeft()+'번 더 뽑을 수 있어요.'], function(){ if(numLeft()>0) setChips([['한 번 더 뽑기','num'],['다른 행운 보기','__more'],['처음으로','__home']]); else more(); }); }
 
   /* 6. 주사위: 하루 세 번 */
@@ -271,6 +295,7 @@ form{display:flex;gap:8px}
     function run(box){ box.removeAttribute('id'); box.innerHTML=die(rand(6)+1,1)+die(rand(6)+1,1); var n=0, iv=setInterval(function(){ n++; var d=box.querySelectorAll('.die'); for(var j=0;j<d.length;j++){ var t=document.createElement('div'); t.innerHTML=die(rand(6)+1); d[j].innerHTML=t.firstChild.innerHTML; } if(n>=9) clearInterval(iv); },95);
       setTimeout(function(){ clearInterval(iv); box.innerHTML=die(r[0])+die(r[1]); },1150); }
     var fin=function(){ bot(['<div class="card" style="text-align:center"><div class="grade">합계 '+s2+'</div>'+(dbl?'<p class="tag" style="display:inline-block;margin:0 0 6px">더블! 행운이 두 배</p>':'')+'<p>'+L.DICE_MSG[s2]+(dbl?' 같은 눈이 나온 만큼 좋은 기운도 두 배예요.':'')+'</p></div>', '오늘 '+diceLeft()+'번 더 던질 수 있어요.'], function(){ if(diceLeft()>0) setChips([['한 번 더 던지기','dice'],['다른 행운 보기','__more'],['처음으로','__home']]); else more(); }); };
+    pop('<div class="dice-wrap">'+die(6)+die(6)+'</div>', run, 1400, '<div class="grade">합계 '+s2+'</div>'+(dbl?'<p>더블! 행운이 두 배</p>':'')+'<p>'+L.DICE_MSG[s2]+'</p>');
     var box=$('dw'); setChips([]); if(box){ busy=true; run(box); setTimeout(function(){ busy=false; fin(); },1350); } else bot([function(b){ b.innerHTML='<div class="lx"><div class="dice-wrap"></div></div>'; run(b.querySelector('.dice-wrap')); return 1200; }], fin); }
 
   /* 7. 원판 돌리기: 항목을 채팅으로 하나씩 받기 */
@@ -285,16 +310,18 @@ form{display:flex;gap:8px}
   function addItem(t){ t=t.slice(0,15); if(wheel.length>=12){ bot(['항목은 12개까지 넣을 수 있어요. 이제 돌려 볼까요?'], wheelChips); return; } wheel.push(t);
     bot(['<b>'+esc(t)+'</b> 넣었어요. 지금 원판에는 '+wheel.length+'개가 있어요.<p class="muted" style="margin:6px 0 0">'+wheel.map(esc).join(' · ')+'</p>'+(wheel.length<2?'<p class="muted" style="margin:4px 0 0">하나 더 적어 주세요.</p>':'<p class="muted" style="margin:4px 0 0">더 적거나 \'원판 돌리기\'를 눌러 주세요.</p>')], wheelChips); }
   function spinWheel(){ mode=''; setPh(); var items=wheel.slice(), n=items.length, seg=360/n, k=rand(n), id='w'+Date.now(), want=k*seg+seg*(.2+rand(60)/100), ang=360*6+(360-want);
+    pop(wheelSvg(items,'p'+id), function(el){ var g=el.querySelector('.rot'); requestAnimationFrame(function(){ g.style.transform='rotate('+ang+'deg)'; }); }, 3900, '<p>원판이 멈췄어요!</p><div class="grade">'+esc(items[k])+'</div>');
     bot([function(b){ b.innerHTML=wheelSvg(items,id); var g=document.getElementById(id); requestAnimationFrame(function(){ requestAnimationFrame(function(){ g.style.transform='rotate('+ang+'deg)'; }); }); }], function(){ busy=true; setTimeout(function(){ busy=false; bot(['원판이 멈췄어요!', '<div class="card"><p class="muted">결과</p><div class="big">'+esc(items[k])+'</div></div>'], function(){ setChips([['같은 항목으로 한 번 더','__spin'],['새 항목으로 하기','wheel'],['다른 행운 보기','__more'],['처음으로','__home']]); }); }, 3800); }); }
 
   /* 8. 화살표 돌리기: 크게 보기 화면 */
   var ARW='<svg class="spin" viewBox="0 0 300 300"><circle cx="150" cy="150" r="146" fill="#14112a" stroke="rgba(255,255,255,.6)" stroke-width="2"/><g class="rot" id="ARWID"><path d="M150 40 L170 96 L158 92 L158 196 L142 196 L142 92 L130 96 Z" fill="#ff6b7d" stroke="#fff" stroke-width="1.5"/><path d="M142 196 L142 236 L150 250 L158 236 L158 196 Z" fill="#fff"/></g><circle cx="150" cy="150" r="16" fill="#14112a" stroke="#fff" stroke-width="2"/></svg>';
   var arwAng=0;
   function arrow(){ bot(['휴대폰을 가운데에 놓고 둘러앉아 주세요.','화살표를 돌리면, 빨간 화살표 끝이 가리키는 사람이 당첨이에요. 화면을 크게 열어 드릴게요.'], function(){ setChips([['화살표 크게 열기','__arw'],['다음에 할게요','__home']]); }); }
-  function openArrow(){ var ov=$('ov'); ov.innerHTML='<button type="button" class="rbtn close" id="ovx" aria-label="닫기">✕</button><div class="lx" style="width:100%"><div class="arw" id="ovpad">'+ARW_SVG+'</div></div><p id="ovmsg">버튼이나 화살표를 눌러 돌려 보세요.</p><button type="button" class="go" id="ovgo">돌리기</button>'; ov.hidden=false;
-    var spinning=false; function spin(){ if(spinning) return; spinning=true; $('ovmsg').textContent='돌아가는 중…'; arwAng+=360*5+rand(360); $('slc-needle').style.transform='rotate('+arwAng+'deg)'; setTimeout(function(){ spinning=false; $('ovmsg').textContent='빨간 화살표 끝에 있는 사람이 당첨이에요!'; $('ovgo').textContent='한 번 더 돌리기'; }, 3700); }
+  function openArrow(){ var cb=bubble('bot','<div class="lx"><div class="arw">'+ARW_SVG+'</div></div>'); cb.querySelector('.b').classList.add('wide'); var chatNeedle=cb.querySelector('.arw-needle'); var ov=$('ov'); ov.innerHTML='<button type="button" class="rbtn close" id="ovx" aria-label="닫기">✕</button><div class="lx" style="width:100%"><div class="arw" id="ovpad">'+ARW_SVG+'</div></div><p id="ovmsg">버튼이나 화살표를 눌러 돌려 보세요.</p><button type="button" class="go" id="ovgo">돌리기</button>'; ov.hidden=false;
+    var spinning=false; function spin(){ if(spinning) return; spinning=true; $('ovmsg').textContent='돌아가는 중…'; arwAng+=360*5+rand(360); ov.querySelector('.arw-needle').style.transform='rotate('+arwAng+'deg)'; chatNeedle.style.transform='rotate('+arwAng+'deg)'; setTimeout(function(){ spinning=false; $('ovmsg').textContent='빨간 화살표 끝에 있는 사람이 당첨이에요!'; $('ovgo').textContent='한 번 더 돌리기'; }, 3700); }
     $('ovgo').addEventListener('click',spin); $('ovpad').addEventListener('click',spin);
-    $('ovx').addEventListener('click',function(){ ov.hidden=true; ov.innerHTML=''; more(); }); }
+    $('ovx').addEventListener('click',function(){ ov.hidden=true; ov.innerHTML=''; bot([spun?'화살표는 위의 모습에서 멈췄어요.':'다음에 또 돌려 주세요.'], function(){ setChips([['화살표 다시 크게 열기','__arw'],['다른 행운 보기','__more'],['처음으로','__home']]); }); });
+    var spun=false; $('ovgo').addEventListener('click',function(){ spun=true; }); $('ovpad').addEventListener('click',function(){ spun=true; }); }
 
   var RUN={cookie:cookie,omi:omi,coin:coin,book:book,num:num,dice:dice,wheel:wheelStart,arrow:arrow};
   function send(v,label){ if(busy) return;
