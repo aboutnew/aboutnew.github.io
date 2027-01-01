@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>MBTI 연애 운세 채팅 (테스트)</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0b0a10}
+body{font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:17px;line-height:1.6;color:#fff}
+/* 화면 전체: 점술가 이미지를 배경으로 깔고 그 위에 대화를 올립니다 */
+.stage{position:relative;height:100vh;height:100dvh;max-width:480px;margin:0 auto;overflow:hidden;background:#15121f}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%;z-index:0}
+.shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,0) 10%,rgba(0,0,0,0) 18%,rgba(8,6,14,.55) 44%,rgba(8,6,14,.88) 100%)}
+@media (min-width:520px){.stage{height:calc(100dvh - 40px);margin:20px auto;border-radius:28px;border:1px solid rgba(255,255,255,.18)}}
+.top{position:absolute;top:14px;left:14px;right:14px;z-index:4;display:flex;justify-content:space-between;align-items:flex-start}
+.name{padding:7px 14px;border-radius:999px;background:rgba(0,0,0,.42);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:15px;font-weight:700;letter-spacing:.02em}
+.name small{font-weight:400;opacity:.75;margin-left:6px}
+.rbtn{width:46px;height:46px;border-radius:50%;border:0;background:rgba(0,0,0,.42);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.rbtn svg{width:22px;height:22px}
+/* 대화: 화면 아래쪽에서 위로 쌓이고, 위쪽은 흐려지며 사라짐 */
+#log{position:absolute;left:0;right:0;bottom:var(--dock,150px);top:20%;z-index:3;overflow-y:auto;padding:40px 14px 10px;scrollbar-width:none;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 70px);mask-image:linear-gradient(180deg,transparent 0,#000 70px)}
+#log::-webkit-scrollbar{display:none}
+#log{display:flex;flex-direction:column}
+#log::before{content:"";flex:1 0 auto}
+.row{display:flex;margin:0 0 10px}
+.row.me{justify-content:flex-end}
+.b{max-width:82%;padding:12px 15px;word-break:keep-all}
+.bot .b{background:rgba(22,20,30,.74);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:4px 18px 18px 18px;color:#fff}
+.me .b{background:#fff;color:#1a1a1a;border-radius:18px 4px 18px 18px}
+.av{display:none}
+.card .ct{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.card .ct b{font-size:18px}
+.tag{flex:0 0 auto;border:1px solid rgba(255,255,255,.7);border-radius:999px;padding:1px 10px;font-size:14px;font-weight:700}
+.card p{margin:0 0 6px}
+.card .tip{margin:8px 0 0;padding-top:8px;border-top:1px solid rgba(255,255,255,.22);font-size:15px;opacity:.85}
+.dots{display:inline-flex;gap:5px;padding:4px 0}
+.dots i{width:7px;height:7px;border-radius:50%;background:#fff;opacity:.3;animation:d 1s infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes d{50%{opacity:1}}
+/* 아래쪽: 답 버튼 + 입력칸 */
+.dock{position:absolute;left:0;right:0;bottom:0;z-index:4;padding:8px 12px calc(14px + env(safe-area-inset-bottom))}
+#chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+#chips::-webkit-scrollbar{display:none}
+#chips:empty{display:none}
+#chips button{flex:0 0 auto;border:1px solid rgba(255,255,255,.75);background:rgba(0,0,0,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;border-radius:999px;padding:10px 16px;font-size:15px;white-space:nowrap;cursor:pointer}
+#chips button:active{background:#fff;color:#111}
+form{display:flex;gap:8px}
+#in{flex:1;min-width:0;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:13px 18px;font-size:17px;font-family:inherit;background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;-webkit-appearance:none;appearance:none}
+#in::placeholder{color:rgba(255,255,255,.6)}
+#send{flex:0 0 auto;border:0;background:#fff;color:#111;border-radius:999px;padding:0 20px;font-size:16px;font-weight:700;cursor:pointer}
+.note{margin:6px 0 0;font-size:12px;color:rgba(255,255,255,.55);text-align:center}
+
+/* 오늘의 행운 전용 */
+.grade{font-size:34px;font-weight:800;letter-spacing:.04em;margin:2px 0 4px}
+.muted{opacity:.75;font-size:15px}
+.lk{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.lk span{border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:3px 12px;font-size:15px}
+.ul{margin:8px 0 0;padding:0;list-style:none}
+.ul li{display:flex;gap:10px;padding:7px 0;border-top:1px solid rgba(255,255,255,.18)}
+.ul b{flex:0 0 66px}
+.balls{display:flex;gap:7px;flex-wrap:wrap;margin:6px 0 2px}
+.ball{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;color:#111;animation:pop .35s ease both}
+.ball.c1{background:#ffd34d}.ball.c2{background:#6fb7ff}.ball.c3{background:#ff7b7b}.ball.c4{background:#c9c9c9}.ball.c5{background:#7fd88a}
+@keyframes pop{from{transform:scale(.2);opacity:0}to{transform:none;opacity:1}}
+.dice{font-size:64px;line-height:1;letter-spacing:6px;margin:2px 0}
+.big{font-size:26px;font-weight:800;margin:2px 0}
+.spin{display:block;width:min(240px,62vw);height:auto;margin:6px auto 2px}
+.spin .rot{transform-origin:150px 150px;transition:transform 3.6s cubic-bezier(.12,.72,.1,1)}
+.ov{position:absolute;inset:0;z-index:9;background:rgba(6,5,12,.9);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:70px 18px 24px;overflow-y:auto}
+.ov .lx{width:100%}
+.popres{width:100%;text-align:center;animation:pop .35s ease both}
+.popres .grade{font-size:40px}
+.popres p{font-size:18px;line-height:1.6;margin:6px 0 0}
+.popres .go{margin-top:18px}
+.ov .lx .coin{width:180px;height:180px;font-size:36px}
+.ov .lx .die{width:110px;height:110px}
+.ov .lx .omibox{width:200px;height:300px}
+.ov .lx .num-balls .ball{width:48px;height:48px;flex-basis:48px}
+.ov[hidden]{display:none}
+.ov .spin{width:min(340px,86vw)}
+.ov p{margin:0;font-size:18px;text-align:center;word-break:keep-all}
+.ov .close{position:absolute;top:14px;right:14px}
+.ov .go{border:0;background:#fff;color:#111;border-radius:999px;padding:14px 34px;font-size:18px;font-weight:800}
+
+
+/* 연애운 */
+.score{display:flex;align-items:baseline;gap:6px;margin:2px 0 6px}
+.score b{font-size:44px;font-weight:800;line-height:1}
+.score small{opacity:.7}
+.score .bd{margin-left:auto;border:1px solid rgba(255,255,255,.6);border-radius:999px;padding:2px 12px;font-size:14px;font-weight:700}
+.gauge{height:10px;border-radius:99px;background:rgba(255,255,255,.15);overflow:hidden;margin:0 0 10px}
+.gauge span{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#ff8fb1,#ff5a8a);transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.gauge.money span{background:linear-gradient(90deg,#ffe08a,#f5b800)}
+#chips.grid{flex-wrap:wrap;overflow:visible}
+#chips.grid button{flex:0 0 calc(25% - 6px);padding:10px 0;text-align:center}
+</style>
+</head>
+<body>
+<div class="stage">
+<img class="bg" src="images/fortuneteller.jpg" alt="">
+<div class="shade"></div>
+<div class="top"><span class="name">MBTI 연애 운세<small>테스트</small></span>
+<button type="button" class="rbtn" id="reset" aria-label="정보 지우고 처음부터" title="정보 지우고 처음부터"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg></button></div>
+<div id="log" aria-live="polite"></div>
+<div class="dock" id="dock"><div id="chips"></div>
+<form id="f" autocomplete="off"><input id="in" type="text" placeholder="하고 싶은 말을 적어 주세요" aria-label="메시지" autocomplete="off"><button id="send" type="submit">보내기</button></form>
+<p class="note">재미로 보는 콘텐츠입니다. 입력한 정보는 서버로 보내지 않습니다.</p></div>
+</div>
+<script src="slx-engine.js"></script>
+<script>
+(function(){
+  var X=SLX, ME_KEY='sl_love_me_v1', PARTNER_KEY='sl_love_partner_v1';
+  var $=function(id){return document.getElementById(id);}, log=$('log'), chips=$('chips'), inp=$('in'), busy=false, step='', draft={};
+  var t=X.todayKST(), tdp=X.dayPillar(t), WD=['일','월','화','수','목','금','토'];
+  var LOVE_TXT={'관성':['마음이 끌리는 사람을 만나기 좋은 날입니다. 먼저 다가가도 자연스럽게 받아들여집니다.','진지한 이야기를 꺼내기 좋은 날입니다. 관계의 방향을 정리해 보세요.'],
+    '재성':['적극적으로 표현할수록 좋은 반응이 돌아옵니다. 데이트 신청에 좋은 날입니다.','상대를 챙기는 마음이 잘 전해지는 날입니다. 작은 선물이나 배려가 효과적입니다.'],
+    '식상':['말과 표정에 매력이 묻어나는 날입니다. 대화가 즐겁게 이어집니다.','재치 있는 말이 호감을 삽니다. 다만 농담이 지나치지 않게 조절하세요.'],
+    '인성':['상대의 이야기를 들어 주는 것만으로 호감이 커지는 날입니다.','서두르지 말고 천천히 알아 가는 것이 좋은 날입니다. 안부 연락 정도가 알맞습니다.'],
+    '비겁':['친구 모임이나 여럿이 함께하는 자리에서 인연이 생기기 쉬운 날입니다.','자존심 대결은 피하는 것이 좋습니다. 한 걸음 양보하면 분위기가 부드러워집니다.']};
+  var MONEY_TXT={'재성':'돈이 들어오는 흐름이 좋은 날입니다. 미뤄 둔 정산이나 받을 돈을 챙겨 보세요.','식상':'아이디어와 노력이 수입으로 이어지기 좋은 날입니다. 부업이나 제안을 검토해 보세요.',
+    '관성':'고정 수입과 계획된 지출을 정리하기 좋은 날입니다. 큰 결제는 계획대로만 하세요.','인성':'계약서나 문서를 꼼꼼히 보면 이득이 되는 날입니다. 충동구매는 하루 미루세요.','비겁':'함께 쓰는 돈이 늘기 쉬운 날입니다. 더치페이와 빌려주는 돈은 신중하게 정하세요.'};
+  var MBTI_TIP={ISTJ:'약속 시간을 정확히 지키는 모습이 오늘 가장 큰 매력입니다.',ISFJ:'상대가 지나가듯 한 말을 기억해 두었다가 챙겨 주세요.',INFJ:'마음속 생각을 한 가지만 솔직하게 꺼내 보세요.',INTJ:'계획을 먼저 제안하면 상대가 믿음을 느낍니다.',
+    ISTP:'말보다 함께 무언가를 해 보는 시간이 가까워지는 지름길입니다.',ISFP:'좋아하는 음악이나 장소를 공유해 보세요. 취향이 마음을 엽니다.',INFP:'짧은 손편지나 메시지 한 줄이 큰 울림을 줍니다.',INTP:'궁금한 것을 질문해 보세요. 호기심이 대화를 살립니다.',
+    ESTP:'즉흥 데이트 제안이 잘 통하는 날입니다. 단, 상대 일정을 먼저 물어보세요.',ESFP:'밝은 에너지가 분위기를 띄웁니다. 상대 이야기도 충분히 들어 주세요.',ENFP:'칭찬은 구체적으로 할수록 진심으로 들립니다.',ENTP:'논쟁보다 공감 한마디가 오늘은 더 멋있어 보입니다.',
+    ESTJ:'결정을 이끌되 상대의 의견을 한 번 더 물어보세요.',ESFJ:'챙겨 주는 만큼 내 마음도 말로 표현해 보세요.',ENFJ:'상대의 속도에 맞춰 주면 관계가 깊어집니다.',ENTJ:'목표보다 오늘의 감정에 집중하면 더 가까워집니다.'};
+  function grp(tg){ return X.TG_GROUP[tg]; }
+  function luck(p, s){
+    var P=X.pillars(p.solar,p.hour), ds=X.dayScore(P,s), g=grp(ds.tg);
+    var lb=(p.gender==='F'?(g==='관성'?9:g==='재성'?3:0):(g==='재성'?9:g==='관성'?3:0))+(g==='식상'?4:0)+(g==='비겁'?-3:0);
+    var mb=(g==='재성'?10:g==='식상'?5:g==='관성'?2:g==='비겁'?-8:0);
+    return {g:g, ds:ds, love:X.clamp(ds.score+lb,40,98), money:X.clamp(ds.score+mb-4,40,98)};
+  }
+  function band(v){ return v>=85?'아주 좋음':v>=72?'좋음':v>=60?'보통':'조심'; }
+
+  var MBTIS=['ISTJ','ISFJ','INFJ','INTJ','ISTP','ISFP','INFP','INTP','ESTP','ESFP','ENFP','ENTP','ESTJ','ESFJ','ENFJ','ENTJ'];
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function fit(){ document.querySelector('.stage').style.setProperty('--dock',$('dock').offsetHeight+'px'); }
+  function scroll(){ fit(); requestAnimationFrame(function(){ log.scrollTop=log.scrollHeight; }); }
+  window.addEventListener('resize',fit);
+  function bubble(who,html){ var d=document.createElement('div'); d.className='row '+who; d.innerHTML='<div class="b">'+html+'</div>'; log.appendChild(d); scroll(); return d; }
+  function setChips(list,grid){ chips.classList.toggle('grid',!!grid); setTimeout(scroll,0); chips.innerHTML=list.map(function(c){return '<button type="button" data-v="'+esc(c[1]||c[0])+'">'+esc(c[0])+'</button>';}).join(''); }
+  function setPh(p){ inp.placeholder=p||'하고 싶은 말을 적어 주세요'; }
+  var gen=0;
+  function bot(msgs,then){ busy=true; setChips([]); var i=0, my=gen; (function next(){ if(my!==gen) return; if(i>=msgs.length){ busy=false; if(then) then(); return; } var m=msgs[i++], tb=bubble('bot','<span class="dots"><i></i><i></i><i></i></span>'); setTimeout(function(){ if(my!==gen) return; var extra=0, bb=tb.querySelector('.b'); if(typeof m==='function'){ extra=m(bb)||0; } else bb.innerHTML=m; scroll(); setTimeout(next,250+extra); },650); })(); }
+
+  /* ===== 정보 묻기: 이름 → 생년월일 → 양력·음력 → 태어난 시간 → 성별 → MBTI ===== */
+  function askName(){ step='name'; draft={}; bot(['먼저 이름이나 닉네임을 알려 주세요.'], function(){ setPh('예: 셀렉'); setChips([['건너뛰기','__skip']]); }); }
+  function askBirth(){ step='birth'; bot(['생년월일을 숫자 8자리로 알려 주세요.<br><span class="muted">예: 19900305 또는 1990.3.5</span>'], function(){ setPh('예: 19900305'); inp.setAttribute('inputmode','numeric'); setChips([]); }); }
+  function askCal(){ step='cal'; bot(['양력인가요, 음력인가요?'], function(){ setPh(); setChips([['양력','__c:solar'],['음력','__c:lunar'],['음력 (윤달)','__c:leap']]); }); }
+  function askHour(){ step='hour'; bot(['태어난 시간을 알고 계세요?<br><span class="muted">모르면 \'모름\'을 눌러 주세요. 14:30처럼 적어도 돼요.</span>'], function(){ setPh('예: 14:30'); setChips([['모름','__h:-1']].concat(X.HOURS.slice(1).map(function(h,i){ return [h,'__h:'+i]; }))); }); }
+  function askGender(){ step='gender'; bot(['성별을 골라 주세요.'], function(){ setPh(); setChips([['여성','__g:F'],['남성','__g:M']]); }); }
+  function askMbti(){ step='mbti'; bot(['MBTI를 알려 주세요. 모르면 \'모름\'을 눌러 주세요.'], function(){ setPh('예: ENFP'); setChips(MBTIS.map(function(m){return [m,'__m:'+m];}).concat([['모름','__m:']]),true); }); }
+  function parseBirth(v){ var y,m,dd, parts=v.match(/\d+/g)||[];
+    if(parts.length>=3){ y=+parts[0]; m=+parts[1]; dd=+parts[2]; if(y<100) y+= y>(t.y%100)?1900:2000; }
+    else { var d=parts.join(''); if(d.length===6) d=(+d.slice(0,2)>(t.y%100)?'19':'20')+d; if(d.length!==8) return null; y=+d.slice(0,4); m=+d.slice(4,6); dd=+d.slice(6,8); }
+    if(y<1920||y>t.y||m<1||m>12||dd<1||dd>31) return null; return {y:y,m:m,d:dd}; }
+  function parseHour(v){ var m=v.match(/(\d{1,2})\s*(?:[:시]\s*(\d{1,2}))?/); if(!m) return null; var h=+m[1], mi=+(m[2]||0); if(/오후|pm/i.test(v)&&h<12) h+=12; if(h>23||mi>59) return null; return Math.floor(((h*60+mi+30)%1440)/120); }
+  function finish(){ var sol=X.toSolar(draft.y,draft.m,draft.d,draft.cal==='lunar',draft.leap);
+    if(!sol){ bot([draft.cal==='lunar'?'없는 음력 날짜예요. 윤달인지 다시 확인해 주세요.':'없는 날짜예요. 다시 확인해 주세요.'], askBirth); return; }
+    var p={name:draft.name||'',cal:draft.cal,leap:!!draft.leap,y:draft.y,m:draft.m,d:draft.d,hour:draft.hour,gender:draft.gender,mbti:draft.mbti||'',solar:sol};
+    X.save(ME_KEY,p); step=''; show(p); }
+
+  /* ===== 결과: 점수가 올라가는 애니메이션 ===== */
+  function scoreCard(title,v,txt,money){ return '<div class="card"><p class="muted">'+title+'</p><div class="score"><b data-to="'+v+'">0</b><small>/100</small><span class="bd">'+band(v)+'</span></div><div class="gauge'+(money?' money':'')+'"><span data-w="'+v+'"></span></div><p>'+txt+'</p></div>'; }
+  function animate(b){ var n=b.querySelector('[data-to]'), g=b.querySelector('[data-w]'), to=+n.getAttribute('data-to'), t0=null;
+    setTimeout(function(){ g.style.width=g.getAttribute('data-w')+'%'; },60);
+    t0=Date.now(); var iv=setInterval(function(){ var k=Math.min(1,(Date.now()-t0)/1100); n.textContent=Math.round(to*(1-Math.pow(1-k,3))); if(k>=1){ clearInterval(iv); n.textContent=to; } },30); return 900; }
+  function show(p){ var L=luck(p,t), lt=LOVE_TXT[L.g][L.ds.rel==='충'?1:(t.d%2)];
+    if(L.ds.rel==='충') lt='감정이 엇갈리기 쉬운 날입니다. 중요한 고백이나 결정은 하루 미루고 가볍게 연락만 하세요.';
+    var who=p.name?esc(p.name)+'님':'당신';
+    bot(['<b>'+esc(X.summary(p))+'</b><br>이 정보로 봐 드릴게요.', '오늘은 '+t.y+'년 '+t.m+'월 '+t.d+'일 ('+WD[new Date(Date.UTC(t.y,t.m-1,t.d)).getUTCDay()]+') · '+X.ST[tdp[0]]+X.BR[tdp[1]]+'('+X.STH[tdp[0]]+X.BRH[tdp[1]]+')일이에요.',
+      function(b){ b.innerHTML=scoreCard(who+'의 오늘 연애운',L.love,lt); return animate(b); },
+      function(b){ b.innerHTML=scoreCard(who+'의 오늘 재물운',L.money,MONEY_TXT[L.g],true); return animate(b); },
+      p.mbti?'<div class="card"><p class="muted">'+p.mbti+'의 오늘 연애 팁</p><p>'+MBTI_TIP[p.mbti]+'</p></div>':'MBTI를 알려 주시면 나에게 맞는 연애 팁도 함께 볼 수 있어요.',
+      '더 자세히 볼까요?'], function(){ setChips([['만남 운세 (소개팅·썸)','__go:fortune-love-meet.html'],['커플 궁합','__go:fortune-love-dating.html'],['결혼·재물 궁합','__go:fortune-love-marry.html'],['MBTI 16유형 성격','__go:fortune-love-mbti.html'],['다른 사람으로 보기','__new']].concat(p.mbti?[]:[['MBTI 넣고 다시 보기','__addm']])); }); }
+
+  function start(){ log.innerHTML=''; step=''; setPh(); var saved=X.load(ME_KEY);
+    if(saved&&saved.solar&&saved.gender){ bot(['다시 오셨네요. 오늘의 연애운과 재물운을 봐 드릴게요.','<b>'+esc(X.summary(saved))+'</b><br>이 정보로 볼까요?'], function(){ setChips([['네, 이 정보로 볼게요','__use'],['다른 정보로 볼게요','__new']]); }); }
+    else bot(['안녕하세요. 오늘의 연애운과 재물운을 봐 드릴게요.','몇 가지만 물어볼게요. 입력한 정보는 운세를 보여 드리는 데에만 쓰고, 이 브라우저에만 보관돼요.'], askName); }
+
+  function send(v,label){ if(busy) return; inp.removeAttribute('inputmode');
+    var me=function(){ bubble('me',esc(label||v)); };
+    if(v==='__use'){ me(); show(X.load(ME_KEY)); return; }
+    if(v==='__new'){ me(); askName(); return; }
+    if(v==='__addm'){ me(); draft=X.load(ME_KEY)||{}; askMbti(); return; }
+    if(v.indexOf('__go:')===0){ me(); location.href=v.slice(5); return; }
+    if(v==='__skip'&&step==='name'){ me(); draft.name=''; askBirth(); return; }
+    if(v.indexOf('__c:')===0&&step==='cal'){ me(); var c=v.slice(4); draft.cal=c==='solar'?'solar':'lunar'; draft.leap=c==='leap'; if(!X.toSolar(draft.y,draft.m,draft.d,draft.cal==='lunar',draft.leap)){ bot([draft.cal==='lunar'?'없는 음력 날짜예요. 윤달인지 다시 확인해 주세요.':'없는 날짜예요. 다시 확인해 주세요.'], askBirth); return; } askHour(); return; }
+    if(v.indexOf('__h:')===0&&step==='hour'){ me(); draft.hour=+v.slice(4); askGender(); return; }
+    if(v.indexOf('__g:')===0&&step==='gender'){ me(); draft.gender=v.slice(4); askMbti(); return; }
+    if(v.indexOf('__m:')===0&&step==='mbti'){ me(); draft.mbti=v.slice(4); finish(); return; }
+    /* 직접 적은 글 */
+    bubble('me',esc(v));
+    if(step==='name'){ draft.name=v.slice(0,12); askBirth(); return; }
+    if(step==='birth'){ var b=parseBirth(v); if(!b){ bot(['날짜를 알아보지 못했어요. 19900305처럼 숫자 8자리로 적어 주세요.'], function(){ setPh('예: 19900305'); inp.setAttribute('inputmode','numeric'); }); return; } draft.y=b.y; draft.m=b.m; draft.d=b.d; askCal(); return; }
+    if(step==='hour'){ if(/모름|몰라/.test(v)){ draft.hour=-1; askGender(); return; } var h=parseHour(v); if(h===null){ bot(['시간을 알아보지 못했어요. 14:30처럼 적거나 아래에서 골라 주세요.'], function(){ setChips([['모름','__h:-1']].concat(X.HOURS.slice(1).map(function(h,i){ return [h,'__h:'+i]; }))); }); return; } draft.hour=h; askGender(); return; }
+    if(step==='gender'){ if(/여/.test(v)){ draft.gender='F'; askMbti(); return; } if(/남/.test(v)){ draft.gender='M'; askMbti(); return; } bot(['여성, 남성 중에서 골라 주세요.'], askGender); return; }
+    if(step==='mbti'){ var m=v.toUpperCase().replace(/[^A-Z]/g,''); if(MBTIS.indexOf(m)>=0){ draft.mbti=m; finish(); return; } if(/모름|몰라/.test(v)){ draft.mbti=''; finish(); return; } bot(['MBTI를 알아보지 못했어요. ENFP처럼 네 글자로 적거나 아래에서 골라 주세요.'], askMbti); return; }
+    bot(['아래 버튼에서 골라 주세요.'], function(){ start(); }); }
+  chips.addEventListener('click',function(e){ var b=e.target.closest('button'); if(b) send(b.getAttribute('data-v'), b.textContent); });
+  $('f').addEventListener('submit',function(e){ e.preventDefault(); var v=inp.value.trim(); if(!v||busy) return; inp.value=''; send(v); });
+  /* ↻: 기존 페이지처럼 저장한 정보를 지우고 처음부터 */
+  $('reset').addEventListener('click',function(){ gen++; busy=false; X.remove(ME_KEY); X.remove(PARTNER_KEY); draft={}; start(); });
+  start();
+})();
+</script>
+</body>
+</html>
