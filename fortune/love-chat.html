@@ -174,7 +174,7 @@ form{display:flex;gap:8px}
       function(b){ b.innerHTML=scoreCard(who+'의 오늘 연애운',L.love,lt); return animate(b); },
       function(b){ b.innerHTML=scoreCard(who+'의 오늘 재물운',L.money,MONEY_TXT[L.g],true); return animate(b); },
       p.mbti?'<div class="card"><p class="muted">'+p.mbti+'의 오늘 연애 팁</p><p>'+MBTI_TIP[p.mbti]+'</p></div>':'MBTI를 알려 주시면 나에게 맞는 연애 팁도 함께 볼 수 있어요.',
-      '더 자세히 볼까요?'], function(){ setChips([['만남 운세 (소개팅·썸)','__go:fortune-love-meet.html'],['커플 궁합','__go:fortune-love-dating.html'],['결혼·재물 궁합','__go:fortune-love-marry.html'],['MBTI 16유형 성격','__go:fortune-love-mbti.html'],['다른 사람으로 보기','__new']].concat(p.mbti?[]:[['MBTI 넣고 다시 보기','__addm']])); }); }
+      '더 자세히 볼까요?'], function(){ setChips([['만남 운세 (소개팅·썸)','__go:meet-chat.html'],['커플 궁합','__go:couple-chat.html'],['결혼·재물 궁합','__go:marry-chat.html'],['MBTI 16유형 성격','__go:mbti-chat.html'],['다른 사람으로 보기','__new']].concat(p.mbti?[]:[['MBTI 넣고 다시 보기','__addm']])); }); }
 
   function start(){ log.innerHTML=''; step=''; setPh(); var saved=X.load(ME_KEY);
     if(saved&&saved.solar&&saved.gender){ bot(['다시 오셨네요. 오늘의 연애운과 재물운을 봐 드릴게요.','<b>'+esc(X.summary(saved))+'</b><br>이 정보로 볼까요?'], function(){ setChips([['네, 이 정보로 볼게요','__use'],['다른 정보로 볼게요','__new']]); }); }

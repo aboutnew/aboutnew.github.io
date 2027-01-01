@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>MBTI 16유형 성격 (대화형 테스트)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Noto+Serif+KR:wght@500;700&display=swap">
+<style>
+html,body{background:#010205;overflow-x:hidden;margin:0}
+@supports (overflow:clip){html,body{overflow-x:clip}}
+/* ===== 셀렉링크 운세 공통 스타일 · 우주 테마 (모바일 우선) ===== */
+#slu{--bg:#010205;--card:rgba(12,12,16,.74);--card-solid:#121217;--field:rgba(255,255,255,.05);--line:rgba(216,184,120,.22);--line-strong:rgba(216,184,120,.48);
+  --gold:#e9cf98;--gold-dark:#c69a52;--gold-soft:rgba(216,184,120,.13);--on-gold:#1a1408;--bad:#ff8a7a;--text:#f7f0e2;--sub:#cfc8b8;--muted:#9a937f;
+  position:relative;isolation:isolate;font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  background:var(--bg);color:var(--text);
+  font-size:17px;line-height:1.65;word-break:keep-all;overflow-wrap:break-word;
+  width:100vw;max-width:100vw;min-height:100vh;margin:0 calc(50% - 50vw);border-radius:0;
+  padding:76px max(16px, calc(50vw - 380px)) 56px;box-sizing:border-box;overflow:hidden;overflow:clip}
+#slu *{box-sizing:border-box}
+#slu > :not(.space):not(.refresh):not(.back){position:relative;z-index:1}
+#slu button{margin:0;min-height:0;min-width:0;height:auto;line-height:1.3;letter-spacing:normal;text-transform:none;box-shadow:none;text-shadow:none;font-family:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:pointer}
+#slu p{margin:0}
+#slu label{font-weight:500;letter-spacing:normal;text-transform:none;margin:0}
+#slu input,#slu select{margin:0;box-shadow:none;font-family:inherit}
+#slu dl,#slu dd,#slu dt{margin:0;padding:0}
+#slu table{border-collapse:collapse;margin:0;width:100%;background:none}
+#slu h2{margin:0;font-family:"Noto Serif KR",serif;font-size:30px;font-weight:700;letter-spacing:-.01em;text-align:center;line-height:1.3;color:var(--text);
+  background:linear-gradient(180deg,#fff3d6 10%,#d8b878 90%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+#slu h3{margin:0 0 14px;font-family:"Noto Serif KR",serif;font-size:19px;font-weight:700;color:var(--text);line-height:1.35;letter-spacing:-.01em}
+#slu [hidden]{display:none!important}
+
+/* ===== 우주 배경 ===== */
+#slu .space{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;overflow:clip}
+#slu .space-in{position:sticky;top:0;height:100vh;overflow:hidden}
+#slu .space canvas{position:absolute;inset:0;width:100%;height:100%;display:block;background:radial-gradient(ellipse 75% 66% at 50% 137%,#0b0805 0 76%,#1f170b 77%,#3b3426 77.6%,#070503 80%,#010205 86%)}
+/* 셀렉링크 메인과 같은 모바일 별 레이어 */
+@media(max-width:620px){#slu .space-in::after{content:"";position:absolute;inset:-12px;pointer-events:none;background:center / 100% 100% no-repeat url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20420%20840%22%20preserveAspectRatio%3D%22none%22%3E%3Cg%20fill%3D%22%23fff3d6%22%3E%3Ccircle%20cx%3D%22341.1%22%20cy%3D%22543.5%22%20r%3D%221.15%22%20opacity%3D%220.78%22%2F%3E%3Ccircle%20cx%3D%22264.0%22%20cy%3D%22613.0%22%20r%3D%220.84%22%20opacity%3D%220.30%22%2F%3E%3Ccircle%20cx%3D%22317.5%22%20cy%3D%22444.7%22%20r%3D%220.57%22%20opacity%3D%220.33%22%2F%3E%3Ccircle%20cx%3D%22324.2%22%20cy%3D%2266.9%22%20r%3D%220.73%22%20opacity%3D%220.30%22%2F%3E%3Ccircle%20cx%3D%22383.1%22%20cy%3D%22276.0%22%20r%3D%220.56%22%20opacity%3D%220.32%22%2F%3E%3Ccircle%20cx%3D%22116.7%22%20cy%3D%22240.6%22%20r%3D%220.47%22%20opacity%3D%220.54%22%2F%3E%3Ccircle%20cx%3D%22362.4%22%20cy%3D%22337.1%22%20r%3D%220.85%22%20opacity%3D%220.28%22%2F%3E%3Ccircle%20cx%3D%22402.8%22%20cy%3D%22269.6%22%20r%3D%220.72%22%20opacity%3D%220.53%22%2F%3E%3Ccircle%20cx%3D%22314.3%22%20cy%3D%22234.5%22%20r%3D%220.52%22%20opacity%3D%220.32%22%2F%3E%3Ccircle%20cx%3D%2223.4%22%20cy%3D%22276.6%22%20r%3D%220.58%22%20opacity%3D%220.25%22%2F%3E%3Ccircle%20cx%3D%2225.4%22%20cy%3D%22429.2%22%20r%3D%220.43%22%20opacity%3D%220.36%22%2F%3E%3Ccircle%20cx%3D%22382.0%22%20cy%3D%22128.0%22%20r%3D%221.15%22%20opacity%3D%220.78%22%2F%3E%3Ccircle%20cx%3D%22400.7%22%20cy%3D%22200.3%22%20r%3D%220.77%22%20opacity%3D%220.49%22%2F%3E%3Ccircle%20cx%3D%22119.6%22%20cy%3D%22264.4%22%20r%3D%220.63%22%20opacity%3D%220.46%22%2F%3E%3Ccircle%20cx%3D%22374.7%22%20cy%3D%22341.7%22%20r%3D%220.83%22%20opacity%3D%220.37%22%2F%3E%3Ccircle%20cx%3D%22404.6%22%20cy%3D%22291.3%22%20r%3D%220.70%22%20opacity%3D%220.48%22%2F%3E%3Ccircle%20cx%3D%2296.5%22%20cy%3D%22245.9%22%20r%3D%220.82%22%20opacity%3D%220.58%22%2F%3E%3Ccircle%20cx%3D%22279.8%22%20cy%3D%22125.4%22%20r%3D%220.44%22%20opacity%3D%220.32%22%2F%3E%3Ccircle%20cx%3D%22382.9%22%20cy%3D%22518.6%22%20r%3D%220.74%22%20opacity%3D%220.32%22%2F%3E%3Ccircle%20cx%3D%2268.4%22%20cy%3D%22611.7%22%20r%3D%220.61%22%20opacity%3D%220.34%22%2F%3E%3Ccircle%20cx%3D%22304.5%22%20cy%3D%22543.9%22%20r%3D%220.55%22%20opacity%3D%220.28%22%2F%3E%3Ccircle%20cx%3D%22236.7%22%20cy%3D%22524.1%22%20r%3D%220.79%22%20opacity%3D%220.40%22%2F%3E%3Ccircle%20cx%3D%22392.6%22%20cy%3D%22138.7%22%20r%3D%221.15%22%20opacity%3D%220.78%22%2F%3E%3Ccircle%20cx%3D%22364.5%22%20cy%3D%22106.8%22%20r%3D%220.78%22%20opacity%3D%220.37%22%2F%3E%3Ccircle%20cx%3D%22292.6%22%20cy%3D%22326.2%22%20r%3D%220.78%22%20opacity%3D%220.25%22%2F%3E%3Ccircle%20cx%3D%22129.4%22%20cy%3D%2273.2%22%20r%3D%220.54%22%20opacity%3D%220.51%22%2F%3E%3Ccircle%20cx%3D%22232.3%22%20cy%3D%22243.4%22%20r%3D%220.49%22%20opacity%3D%220.57%22%2F%3E%3Ccircle%20cx%3D%22364.1%22%20cy%3D%22434.5%22%20r%3D%220.72%22%20opacity%3D%220.61%22%2F%3E%3Ccircle%20cx%3D%22330.4%22%20cy%3D%22193.2%22%20r%3D%220.47%22%20opacity%3D%220.44%22%2F%3E%3Ccircle%20cx%3D%22130.5%22%20cy%3D%22154.6%22%20r%3D%220.69%22%20opacity%3D%220.29%22%2F%3E%3Ccircle%20cx%3D%2258.4%22%20cy%3D%2241.5%22%20r%3D%220.70%22%20opacity%3D%220.61%22%2F%3E%3Ccircle%20cx%3D%2278.9%22%20cy%3D%22374.7%22%20r%3D%220.44%22%20opacity%3D%220.41%22%2F%3E%3Ccircle%20cx%3D%22321.3%22%20cy%3D%22302.8%22%20r%3D%220.78%22%20opacity%3D%220.43%22%2F%3E%3Ccircle%20cx%3D%22209.1%22%20cy%3D%22529.4%22%20r%3D%221.15%22%20opacity%3D%220.78%22%2F%3E%3Ccircle%20cx%3D%22121.2%22%20cy%3D%22417.0%22%20r%3D%220.71%22%20opacity%3D%220.49%22%2F%3E%3Ccircle%20cx%3D%22351.9%22%20cy%3D%22433.0%22%20r%3D%220.81%22%20opacity%3D%220.41%22%2F%3E%3Ccircle%20cx%3D%2297.9%22%20cy%3D%22310.9%22%20r%3D%220.53%22%20opacity%3D%220.44%22%2F%3E%3Ccircle%20cx%3D%2254.2%22%20cy%3D%22421.2%22%20r%3D%220.72%22%20opacity%3D%220.58%22%2F%3E%3Ccircle%20cx%3D%22407.6%22%20cy%3D%22606.3%22%20r%3D%220.52%22%20opacity%3D%220.33%22%2F%3E%3Ccircle%20cx%3D%22304.7%22%20cy%3D%22181.5%22%20r%3D%220.74%22%20opacity%3D%220.30%22%2F%3E%3Ccircle%20cx%3D%22317.1%22%20cy%3D%2235.9%22%20r%3D%220.49%22%20opacity%3D%220.62%22%2F%3E%3Ccircle%20cx%3D%22148.3%22%20cy%3D%22231.2%22%20r%3D%220.48%22%20opacity%3D%220.41%22%2F%3E%3Ccircle%20cx%3D%22406.1%22%20cy%3D%2223.3%22%20r%3D%220.71%22%20opacity%3D%220.37%22%2F%3E%3Ccircle%20cx%3D%2280.1%22%20cy%3D%2288.6%22%20r%3D%220.72%22%20opacity%3D%220.48%22%2F%3E%3Ccircle%20cx%3D%22360.2%22%20cy%3D%22200.3%22%20r%3D%221.15%22%20opacity%3D%220.78%22%2F%3E%3Ccircle%20cx%3D%22283.0%22%20cy%3D%22141.2%22%20r%3D%220.63%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%22133.0%22%20cy%3D%22182.8%22%20r%3D%220.52%22%20opacity%3D%220.26%22%2F%3E%3Ccircle%20cx%3D%22153.9%22%20cy%3D%22262.8%22%20r%3D%220.53%22%20opacity%3D%220.56%22%2F%3E%3Ccircle%20cx%3D%22395.9%22%20cy%3D%22136.1%22%20r%3D%220.69%22%20opacity%3D%220.57%22%2F%3E%3Ccircle%20cx%3D%22369.7%22%20cy%3D%22442.2%22%20r%3D%220.56%22%20opacity%3D%220.60%22%2F%3E%3Ccircle%20cx%3D%22316.9%22%20cy%3D%22322.1%22%20r%3D%220.76%22%20opacity%3D%220.51%22%2F%3E%3Ccircle%20cx%3D%2243.4%22%20cy%3D%22293.6%22%20r%3D%220.68%22%20opacity%3D%220.34%22%2F%3E%3Ccircle%20cx%3D%22269.9%22%20cy%3D%22211.2%22%20r%3D%220.58%22%20opacity%3D%220.50%22%2F%3E%3Ccircle%20cx%3D%22300.5%22%20cy%3D%22528.3%22%20r%3D%220.79%22%20opacity%3D%220.28%22%2F%3E%3Ccircle%20cx%3D%22382.2%22%20cy%3D%2229.7%22%20r%3D%220.44%22%20opacity%3D%220.26%22%2F%3E%3Ccircle%20cx%3D%22344.8%22%20cy%3D%22382.1%22%20r%3D%221.15%22%20opacity%3D%220.78%22%2F%3E%3Ccircle%20cx%3D%22258.5%22%20cy%3D%22379.8%22%20r%3D%220.71%22%20opacity%3D%220.25%22%2F%3E%3Ccircle%20cx%3D%22379.2%22%20cy%3D%22135.3%22%20r%3D%220.71%22%20opacity%3D%220.39%22%2F%3E%3Ccircle%20cx%3D%22225.7%22%20cy%3D%22245.7%22%20r%3D%220.81%22%20opacity%3D%220.30%22%2F%3E%3Ccircle%20cx%3D%2266.9%22%20cy%3D%22429.2%22%20r%3D%220.68%22%20opacity%3D%220.48%22%2F%3E%3Ccircle%20cx%3D%22377.3%22%20cy%3D%22286.1%22%20r%3D%220.66%22%20opacity%3D%220.44%22%2F%3E%3Ccircle%20cx%3D%22409.8%22%20cy%3D%22252.6%22%20r%3D%220.72%22%20opacity%3D%220.25%22%2F%3E%3Ccircle%20cx%3D%22276.0%22%20cy%3D%2266.5%22%20r%3D%220.54%22%20opacity%3D%220.29%22%2F%3E%3Ccircle%20cx%3D%2281.7%22%20cy%3D%22453.6%22%20r%3D%220.52%22%20opacity%3D%220.44%22%2F%3E%3Ccircle%20cx%3D%22220.3%22%20cy%3D%22520.9%22%20r%3D%220.49%22%20opacity%3D%220.54%22%2F%3E%3Ccircle%20cx%3D%22192.8%22%20cy%3D%22518.1%22%20r%3D%220.82%22%20opacity%3D%220.60%22%2F%3E%3Ccircle%20cx%3D%22255.4%22%20cy%3D%22324.1%22%20r%3D%221.15%22%20opacity%3D%220.78%22%2F%3E%3Ccircle%20cx%3D%2210.7%22%20cy%3D%22494.7%22%20r%3D%220.68%22%20opacity%3D%220.60%22%2F%3E%3Ccircle%20cx%3D%2268.3%22%20cy%3D%2274.0%22%20r%3D%220.53%22%20opacity%3D%220.36%22%2F%3E%3Ccircle%20cx%3D%22274.2%22%20cy%3D%2264.7%22%20r%3D%220.69%22%20opacity%3D%220.52%22%2F%3E%3Ccircle%20cx%3D%22257.3%22%20cy%3D%22294.8%22%20r%3D%220.51%22%20opacity%3D%220.62%22%2F%3E%3Ccircle%20cx%3D%2241.6%22%20cy%3D%2212.5%22%20r%3D%220.62%22%20opacity%3D%220.54%22%2F%3E%3Ccircle%20cx%3D%22125.0%22%20cy%3D%22317.3%22%20r%3D%220.43%22%20opacity%3D%220.25%22%2F%3E%3Ccircle%20cx%3D%2279.5%22%20cy%3D%22346.0%22%20r%3D%220.70%22%20opacity%3D%220.26%22%2F%3E%3Ccircle%20cx%3D%22329.9%22%20cy%3D%22294.5%22%20r%3D%220.84%22%20opacity%3D%220.61%22%2F%3E%3Ccircle%20cx%3D%22205.7%22%20cy%3D%22188.4%22%20r%3D%220.75%22%20opacity%3D%220.42%22%2F%3E%3Ccircle%20cx%3D%22338.8%22%20cy%3D%22492.9%22%20r%3D%220.46%22%20opacity%3D%220.53%22%2F%3E%3Ccircle%20cx%3D%22292.4%22%20cy%3D%22467.3%22%20r%3D%221.15%22%20opacity%3D%220.78%22%2F%3E%3Ccircle%20cx%3D%22306.1%22%20cy%3D%22329.8%22%20r%3D%220.51%22%20opacity%3D%220.26%22%2F%3E%3Ccircle%20cx%3D%22233.4%22%20cy%3D%2262.3%22%20r%3D%220.83%22%20opacity%3D%220.40%22%2F%3E%3Ccircle%20cx%3D%22325.6%22%20cy%3D%2211.4%22%20r%3D%220.85%22%20opacity%3D%220.44%22%2F%3E%3Ccircle%20cx%3D%22201.3%22%20cy%3D%22595.0%22%20r%3D%220.80%22%20opacity%3D%220.33%22%2F%3E%3Ccircle%20cx%3D%22215.0%22%20cy%3D%22438.5%22%20r%3D%220.46%22%20opacity%3D%220.29%22%2F%3E%3Ccircle%20cx%3D%22373.2%22%20cy%3D%22115.3%22%20r%3D%220.73%22%20opacity%3D%220.57%22%2F%3E%3Ccircle%20cx%3D%22149.7%22%20cy%3D%22178.2%22%20r%3D%220.82%22%20opacity%3D%220.33%22%2F%3E%3Ccircle%20cx%3D%2287.6%22%20cy%3D%22559.7%22%20r%3D%220.79%22%20opacity%3D%220.30%22%2F%3E%3Ccircle%20cx%3D%22142.8%22%20cy%3D%2257.8%22%20r%3D%220.82%22%20opacity%3D%220.55%22%2F%3E%3Ccircle%20cx%3D%22278.2%22%20cy%3D%22249.7%22%20r%3D%220.63%22%20opacity%3D%220.44%22%2F%3E%3Ccircle%20cx%3D%2274.0%22%20cy%3D%2287.2%22%20r%3D%221.15%22%20opacity%3D%220.78%22%2F%3E%3Ccircle%20cx%3D%22211.7%22%20cy%3D%22113.5%22%20r%3D%220.68%22%20opacity%3D%220.49%22%2F%3E%3Ccircle%20cx%3D%22398.4%22%20cy%3D%22449.6%22%20r%3D%220.67%22%20opacity%3D%220.28%22%2F%3E%3Ccircle%20cx%3D%22142.8%22%20cy%3D%22165.0%22%20r%3D%220.63%22%20opacity%3D%220.34%22%2F%3E%3Ccircle%20cx%3D%2222.9%22%20cy%3D%22102.4%22%20r%3D%220.47%22%20opacity%3D%220.39%22%2F%3E%3Ccircle%20cx%3D%2221.2%22%20cy%3D%22399.9%22%20r%3D%220.71%22%20opacity%3D%220.31%22%2F%3E%3Ccircle%20cx%3D%22299.8%22%20cy%3D%22526.9%22%20r%3D%220.43%22%20opacity%3D%220.33%22%2F%3E%3Ccircle%20cx%3D%22355.4%22%20cy%3D%22569.6%22%20r%3D%220.55%22%20opacity%3D%220.51%22%2F%3E%3Ccircle%20cx%3D%22100.0%22%20cy%3D%22583.6%22%20r%3D%220.70%22%20opacity%3D%220.60%22%2F%3E%3Ccircle%20cx%3D%2287.1%22%20cy%3D%22455.8%22%20r%3D%220.59%22%20opacity%3D%220.40%22%2F%3E%3Ccircle%20cx%3D%22209.7%22%20cy%3D%22436.5%22%20r%3D%220.44%22%20opacity%3D%220.27%22%2F%3E%3Ccircle%20cx%3D%22319.7%22%20cy%3D%22222.9%22%20r%3D%221.15%22%20opacity%3D%220.78%22%2F%3E%3Ccircle%20cx%3D%22267.0%22%20cy%3D%22119.4%22%20r%3D%220.72%22%20opacity%3D%220.30%22%2F%3E%3Ccircle%20cx%3D%22388.2%22%20cy%3D%22521.2%22%20r%3D%220.77%22%20opacity%3D%220.55%22%2F%3E%3Ccircle%20cx%3D%22409.5%22%20cy%3D%22187.2%22%20r%3D%220.59%22%20opacity%3D%220.33%22%2F%3E%3Ccircle%20cx%3D%2211.4%22%20cy%3D%22236.1%22%20r%3D%220.80%22%20opacity%3D%220.48%22%2F%3E%3Ccircle%20cx%3D%2214.3%22%20cy%3D%22386.7%22%20r%3D%220.72%22%20opacity%3D%220.47%22%2F%3E%3Ccircle%20cx%3D%22160.4%22%20cy%3D%22173.9%22%20r%3D%220.69%22%20opacity%3D%220.28%22%2F%3E%3Ccircle%20cx%3D%22114.1%22%20cy%3D%22507.9%22%20r%3D%220.44%22%20opacity%3D%220.55%22%2F%3E%3Ccircle%20cx%3D%22244.2%22%20cy%3D%2237.4%22%20r%3D%220.57%22%20opacity%3D%220.25%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");mask-image:linear-gradient(#000 55%,transparent 83%);-webkit-mask-image:linear-gradient(#000 55%,transparent 83%)}}
+@media(max-width:620px) and (prefers-reduced-motion:no-preference){#slu .space-in::after{animation:sl-mobile-star-drift 22s ease-in-out infinite alternate}}
+@keyframes sl-mobile-star-drift{to{transform:translate3d(-7px,9px,0)}}
+#slu .space video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75}
+
+/* 오른쪽 위 새로고침 */
+#slu .refresh{position:absolute;z-index:3;top:18px;right:max(16px, calc(50vw - 380px));width:48px;height:48px;border-radius:50%;border:1px solid var(--line-strong);background:rgba(255,255,255,.08);color:var(--text);font-size:23px;line-height:1;display:flex;align-items:center;justify-content:center;padding:0;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#slu .refresh:active{transform:rotate(-90deg)}
+
+#slu .back{position:absolute;z-index:3;top:18px;left:max(16px, calc(50vw - 380px));display:inline-flex;align-items:center;gap:6px;height:48px;padding:0 18px 0 14px;border-radius:999px;border:1px solid var(--line-strong);background:rgba(255,255,255,.08);color:var(--text)!important;font-size:16px;font-weight:600;text-decoration:none!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);-webkit-tap-highlight-color:transparent}
+#slu .back span{font-size:20px;line-height:1}
+/* 아래쪽 다른 운세 이동 */
+#slu .more-fortune{margin-top:120px;padding-top:32px;border-top:1px solid var(--line)}
+#slu .more-fortune h3{text-align:center}
+#slu .mf-links{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#slu .mf-links a{display:flex;align-items:center;justify-content:center;min-height:56px;padding:10px 12px;border-radius:16px;background:var(--card);border:1px solid var(--line);color:var(--text)!important;font-size:17px;font-weight:600;text-decoration:none!important;text-align:center;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+#slu .mf-links a.home{grid-column:1/-1;background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:var(--on-gold)!important;border-color:transparent}
+/* 머리글 */
+#slu .eyebrow{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--gold);font-family:"Cormorant Garamond",serif;font-size:15px;letter-spacing:.22em;white-space:nowrap;margin-bottom:8px;font-weight:600}
+#slu .eyebrow::before,#slu .eyebrow::after{content:"";flex:0 1 60px;min-width:14px;height:1px;background:linear-gradient(90deg,transparent,var(--gold-dark))}
+#slu .eyebrow::after{background:linear-gradient(90deg,var(--gold-dark),transparent)}
+#slu .lead{text-align:center;color:#d9d1bf;margin:12px 0 26px;font-size:17px}
+/* 유리 카드 */
+#slu .box{background:var(--card);border:1px solid var(--line-strong);border-radius:16px;padding:22px 18px;margin-bottom:16px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 14px 40px rgba(0,0,0,.45),inset 0 0 0 4px rgba(12,12,16,.74),inset 0 0 0 5px rgba(216,184,120,.16)}
+/* 입력 */
+#slu .f{display:block;font-size:15px;color:var(--sub);margin:18px 0 8px}
+#slu .f:first-child{margin-top:0}
+#slu .row{display:flex;gap:6px}
+#slu select,#slu input[type=text]{width:100%;height:auto;min-height:52px;font-size:17px;line-height:1.3;color:var(--text);background:var(--field);border:1px solid var(--line);border-radius:14px;padding:12px}
+#slu select option{background:#0d1226;color:#eef2ff}
+#slu .row select{flex:1 1 0;width:auto;min-width:0;padding:12px 8px}
+#slu select:focus,#slu input:focus{outline:2px solid var(--gold);outline-offset:1px}
+#slu input[type=checkbox]{width:20px;height:20px;min-height:0;accent-color:var(--gold)}
+#slu .seg{display:inline-flex;border:1px solid var(--line-strong);border-radius:999px;overflow:hidden;background:var(--field)}
+#slu .seg button{appearance:none;border:0;background:transparent;color:var(--text);font-size:16px;padding:12px 22px}
+#slu .seg button[aria-pressed="true"]{background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:var(--on-gold);font-weight:700}
+#slu .check{display:inline-flex;align-items:center;gap:8px;font-size:16px;color:var(--sub);margin-left:12px;vertical-align:middle}
+#slu .err{color:#ffa79b;font-size:15px;margin-top:6px;min-height:1em}
+#slu .free-badge{display:flex;justify-content:center;margin:2px 0 14px}
+#slu .free-badge span{display:inline-flex;align-items:center;gap:6px;padding:7px 16px;border-radius:999px;background:var(--gold-soft);border:1px solid var(--line-strong);color:var(--gold);font-size:15px;font-weight:700;letter-spacing:.01em}
+#slu .btn{appearance:none;border:0;background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:var(--on-gold);font-weight:700;font-size:18px;padding:16px 24px;border-radius:999px;width:100%;margin-top:22px}
+#slu .btn.ghost{background:rgba(255,255,255,.08);color:var(--text);border:1px solid var(--line-strong);font-weight:600;font-size:16px;padding:12px 16px;width:auto;margin:0}
+#slu .note{color:var(--muted);font-size:14px;margin-top:12px;text-align:center}
+#slu .disc{color:var(--muted);font-size:13px;text-align:center;margin-top:28px}
+/* 저장된 정보 한 줄 */
+#slu .who-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:16px;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+#slu .who-bar .who-label{font-size:13px;color:var(--muted);letter-spacing:.04em}
+#slu .who-bar .who-text{font-size:16px;font-weight:600}
+#slu .who-bar .btn.ghost{flex:none;padding:9px 14px;font-size:15px}
+/* 결과 고르는 버튼 */
+#slu .menu{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 22px}
+#slu .menu button{appearance:none;background:linear-gradient(135deg,var(--gold),var(--gold-dark));border:1px solid transparent;color:var(--on-gold);box-shadow:0 6px 18px rgba(0,0,0,.35);cursor:pointer;border-radius:12px;padding:16px 10px;font-size:17px;font-weight:600;text-align:center;line-height:1.3;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:border-color .2s,background .2s}
+#slu .menu button small{display:block;font-size:13px;font-weight:500;color:var(--on-gold);opacity:.75;margin-top:4px}
+#slu .menu button:hover{filter:brightness(1.06)}
+#slu .menu button[aria-pressed="true"]{outline:2px solid #fff;outline-offset:3px;filter:brightness(1.08);box-shadow:0 8px 28px rgba(216,184,120,.28)}
+#slu .menu button[aria-pressed="true"] small{color:var(--on-gold);opacity:.75}
+/* 결과 공통 */
+#slu .hello{text-align:center;margin-bottom:18px}
+#slu .hello .date{color:var(--gold);font-size:15px}
+#slu .hello .title{font-size:25px;font-weight:700;margin-top:4px;line-height:1.35;letter-spacing:-.02em}
+#slu .hello .tags{color:var(--sub);font-size:16px;margin-top:6px}
+#slu .demo{background:var(--gold-soft);border:1px dashed var(--line-strong);color:var(--gold);font-size:14px;border-radius:14px;padding:10px 12px;margin-bottom:16px;text-align:center}
+#slu .score-big{display:flex;align-items:baseline;gap:6px;margin-bottom:10px}
+#slu .score-big b{font-size:56px;line-height:1;font-weight:800;letter-spacing:-.03em;background:linear-gradient(135deg,#fff,var(--gold) 45%,var(--gold-dark));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+#slu .score-big span{color:var(--sub);font-size:16px}
+#slu .meta{color:var(--sub);font-size:15px;margin-bottom:10px}
+#slu p.t{font-size:17px;line-height:1.75}
+#slu p.t + p.t{margin-top:10px}
+#slu .kws{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+#slu .kw{font-size:15px;padding:6px 14px;border-radius:999px;background:var(--gold-soft);color:var(--gold);border:1px solid var(--line)}
+#slu .pill{display:inline-block;font-size:15px;padding:5px 12px;border-radius:999px;border:1px solid var(--line-strong);color:var(--gold);background:var(--gold-soft);margin:0 6px 8px 0}
+#slu .bars{display:grid;gap:16px}
+#slu .bar-head{display:flex;justify-content:space-between;font-size:17px;margin-bottom:6px}
+#slu .bar-head b{color:var(--gold)}
+#slu .bar{height:8px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
+#slu .bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--gold-dark),var(--gold));box-shadow:0 0 12px var(--gold-soft)}
+#slu .bar-text{font-size:16px;color:var(--sub);margin-top:6px;line-height:1.6}
+#slu .more{appearance:none;background:var(--gold-soft);border:1px solid var(--line-strong);color:var(--gold);font-weight:600;border-radius:999px;font-size:16px;padding:11px 16px;width:100%;margin-top:16px}
+#slu .detail{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);font-size:17px;line-height:1.75}
+#slu .detail p + p{margin-top:10px}
+#slu .detail b{color:var(--gold);font-weight:600}
+#slu dl.info{display:grid;grid-template-columns:1fr;font-size:17px}
+#slu dl.info dt{color:var(--muted);font-size:14px;margin-top:12px}
+#slu dl.info dt:first-child{margin-top:0}
+/* 가로 막대 목록 */
+#slu .hlist{display:grid;gap:9px}
+#slu .hrow{display:flex;align-items:center;gap:10px;font-size:16px}
+#slu .hrow .lab{flex:none;width:46px}
+#slu .hrow .lab.wide{width:auto;min-width:86px;font-size:15px}
+#slu .hrow .trk{flex:1 1 auto;height:12px;border-radius:999px;background:rgba(255,255,255,.06);overflow:hidden}
+#slu .hrow .trk i{display:block;height:100%;border-radius:999px;background:var(--gold);opacity:.45}
+#slu .hrow.best .trk i{background:linear-gradient(90deg,var(--gold-dark),var(--gold));opacity:1;box-shadow:0 0 12px var(--gold-soft)}
+#slu .hrow.bad .trk i{background:var(--bad);opacity:1}
+#slu .hrow .val{flex:none;width:30px;text-align:right}
+#slu .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:15px;color:var(--sub);margin-top:14px}
+#slu .legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+#slu .actions{display:flex;gap:8px;justify-content:center;margin-top:20px}
+#slu .actions .btn.ghost{flex:1 1 0}
+#slu .lucky{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+#slu .lucky .lt:nth-child(odd):last-child{grid-column:1/-1}
+@media (min-width:640px){#slu .lucky:has(.lt:nth-child(3)){grid-template-columns:repeat(3,1fr)}#slu .lucky .lt:nth-child(3):last-child{grid-column:auto}}
+#slu .lucky .lt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:18px 10px;border-radius:16px;background:var(--gold-soft);border:1px solid var(--line-strong)}
+#slu .lucky .ll{font-size:14px;font-weight:600;color:var(--gold);letter-spacing:.04em}
+#slu .lucky .lv-num{font-size:44px;line-height:1;font-weight:800;letter-spacing:-.02em;color:var(--text)}
+#slu .lucky .lv-text{font-size:24px;line-height:1.25;font-weight:800;color:var(--text);word-break:keep-all}
+#slu .lucky .sw{display:flex;gap:6px}
+#slu .lucky .sw i{display:block;width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.7);box-shadow:0 2px 8px rgba(0,0,0,.35)}
+#slu .lucky.paper .lt{background:rgba(205,181,122,.16);border-color:rgba(205,181,122,.55)}
+#slu .lucky.paper .ll{color:#8a7650}
+#slu .lucky.paper .lv-num,#slu .lucky.paper .lv-text{color:#2b2520}
+#slu .lucky.paper .sw i{border-color:#fff;box-shadow:0 1px 5px rgba(80,50,20,.35)}
+@media (min-width:640px){
+  #slu h2{font-size:36px}
+  #slu .box{padding:28px 28px}
+  #slu .menu{grid-template-columns:repeat(4,1fr)}
+}
+@media (prefers-reduced-motion:reduce){#slu *{transition:none!important;animation:none!important}}
+
+#slu .bns{display:grid;gap:14px}
+#slu .bn{position:relative;display:block;min-height:168px;border-radius:20px;overflow:hidden;text-decoration:none!important;color:#f7f0e2!important;border:1px solid rgba(216,184,120,.4);box-shadow:0 16px 40px rgba(0,0,0,.45);-webkit-tap-highlight-color:transparent;transition:transform .25s,box-shadow .25s}
+#slu .bn.love{background:radial-gradient(120% 140% at 100% 0%,rgba(255,0,128,.16),transparent 55%),linear-gradient(135deg,#3a0a2c,#0e0710 70%);border-color:rgba(255,0,128,.45)}
+#slu .bn.me{background:radial-gradient(120% 140% at 100% 0%,rgba(255,255,255,.07),transparent 55%),linear-gradient(135deg,#221a36,#0c0b12 70%)}
+#slu .bn.us{background:radial-gradient(120% 140% at 100% 0%,rgba(255,255,255,.07),transparent 55%),linear-gradient(135deg,#341522,#0d0a0d 70%)}
+#slu .bn.luck{background:radial-gradient(120% 140% at 100% 0%,rgba(255,255,255,.07),transparent 55%),linear-gradient(135deg,#132a52,#0a0c14 70%)}
+#slu .bn.all{background:radial-gradient(120% 140% at 100% 0%,rgba(233,207,152,.10),transparent 55%),linear-gradient(135deg,#3a2c12,#0e0b07 70%)}
+#slu .bn:hover,#slu .bn:focus-visible{transform:translateY(-3px);box-shadow:0 22px 50px rgba(0,0,0,.55),0 0 0 1px #e9cf98}
+#slu .bn-body{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:20px 20px 18px;max-width:64%}
+#slu .bn-eb{font-family:"Cormorant Garamond",serif;font-size:13px;letter-spacing:.24em;color:#e9cf98;font-weight:600}
+#slu .bn-t{font-family:"Noto Serif KR",serif;font-size:25px;font-weight:700;line-height:1.25;color:#fff3d6}
+#slu .bn-c{font-size:15px;line-height:1.55;color:#d9d1bf}
+#slu .bn-cta{margin-top:6px;display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;background:linear-gradient(135deg,#e9cf98,#c69a52);color:#1a1408;font-size:14px;font-weight:700}
+#slu .bn.love .bn-eb{color:#ff6fb5}
+#slu .bn.love .bn-t{color:#ffe3f1}
+#slu .bn.love .bn-cta{background:linear-gradient(135deg,#FF0080,#BA00FD);color:#fff}
+#slu .bn.love .bn-art{color:#ff5aa8}
+#slu .bn.love:hover,#slu .bn.love:focus-visible{box-shadow:0 22px 50px rgba(0,0,0,.55),0 0 0 1px #FF0080}
+#slu .bn-art{position:absolute;z-index:1;color:#e9cf98;pointer-events:none;filter:drop-shadow(0 8px 20px rgba(0,0,0,.6))}
+#slu .bn-art.one{right:-6px;top:50%;width:112px;height:auto;transform:translateY(-50%) rotate(10deg);opacity:.92}
+#slu .bn.us .bn-art.one{transform:translateY(-50%) rotate(-8deg)}
+#slu .bn-art.fan{right:-18px;top:50%;width:176px;height:auto;transform:translateY(-50%);opacity:.92}
+#slu .bn-art rect:first-child{fill:#121217}
+@media (min-width:640px){ #slu .bn{min-height:190px} #slu .bn-art.one{width:136px;right:24px} #slu .bn-art.fan{width:210px;right:8px} #slu .bn-t{font-size:28px} }
+@media (min-width:860px){ #slu .bn-wrap{max-width:760px;margin-left:auto;margin-right:auto} }
+
+#slu #slu-rv{opacity:0}
+#slu #slu-rv#slu-in{animation:slx-fade-up .7s cubic-bezier(.2,.7,.2,1) var(--slx-d,0ms) both}
+@keyframes slx-fade-up{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
+@media (prefers-reduced-motion:reduce){#slu #slu-rv{opacity:1}#slu #slu-rv#slu-in{animation:none}}
+
+/* 오늘의 행운 배너는 어느 페이지에서나 블루 (오늘의 행운 페이지 색) */
+#slu .bn.luck{border-color:rgba(120,165,255,.45)}
+#slu .bn.luck .bn-eb{color:#A8C8FF}
+#slu .bn.luck .bn-t{color:#eef4ff}
+#slu .bn.luck .bn-cta{background:linear-gradient(135deg,#A8C8FF,#5B8CFF);color:#0a1430}
+#slu .bn.luck .bn-art{color:#8fb4ff}
+#slu .bn.luck:hover,#slu .bn.luck:focus-visible{box-shadow:0 22px 50px rgba(0,0,0,.55),0 0 0 1px #5B8CFF}
+
+/* 개인정보 안내 */
+#slu .privacy{margin:16px 0 24px;padding:18px 20px;border-radius:16px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);text-align:left}
+#slu .privacy h3{font-size:16px!important;font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif!important;font-weight:700;color:#fff3d6;margin:0 0 8px;text-align:left}
+#slu .privacy ul{margin:0;padding:0 0 0 20px}
+#slu .privacy li{font-size:15px;line-height:1.7;color:#d6cfbf;margin:4px 0}
+
+#slu .dict-link{display:flex;align-items:center;justify-content:center;gap:6px;min-height:52px;margin:14px auto 18px;max-width:520px;padding:0 18px;border-radius:999px;border:1px solid var(--line-strong);background:rgba(255,255,255,.05);color:var(--gold)!important;font-size:17px;font-weight:700;text-decoration:none!important;text-align:center}
+
+/* 저장한 사람 (입력란 위) */
+#slu .ppl{margin:4px 0 6px;padding:14px 14px 6px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03)}
+#slu .ppl-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px}
+#slu .ppl-h span{font-size:16px;font-weight:700;color:var(--gold)}
+#slu .ppl-h small{font-size:14px;color:var(--muted)}
+#slu .ppl-list{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+#slu .ppl-item{flex:0 0 auto;display:flex;align-items:stretch;border:1px solid var(--line-strong);border-radius:12px;background:var(--field);overflow:hidden}
+#slu .ppl-pick{appearance:none;border:0;background:transparent;color:var(--text);text-align:left;padding:10px 6px 10px 14px;min-height:56px;cursor:pointer;max-width:200px}
+#slu .ppl-pick b{display:block;font-size:17px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#slu .ppl-pick small{display:block;font-size:13px;color:var(--muted);margin-top:2px;white-space:nowrap}
+#slu .ppl-item:has(.ppl-pick[aria-pressed="true"]){border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+#slu .ppl-pick[aria-pressed="true"] b{color:var(--gold)}
+#slu .ppl-del{appearance:none;border:0;background:transparent;color:var(--muted);font-size:20px;width:40px;cursor:pointer}
+#slu .ppl-del:hover{color:var(--text)}
+
+/* 입력: 한 단계씩 · 시간을 몰라요 · 선택 항목 접기 */
+#slu .f-hint{margin:10px 0 0;font-size:15px;color:var(--muted)}
+#slu .f-rest{animation:slxRestIn .35s ease both}
+@keyframes slxRestIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+#slu .hrow{display:flex;gap:8px;align-items:stretch}
+#slu .hrow select{flex:1;min-width:0}
+#slu .hrow select.dim{opacity:.45}
+#slu .hunk{appearance:none;flex:0 0 96px;border-radius:12px;border:1px solid var(--line-strong);background:var(--field);color:var(--sub);font-size:15px;font-weight:600;line-height:1.3;padding:6px 8px;cursor:pointer}
+#slu .hunk[aria-pressed="true"]{background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:var(--on-gold);border-color:transparent;font-weight:700}
+#slu .f-opt{appearance:none;display:flex;align-items:center;justify-content:space-between;width:100%;margin:22px 0 0;padding:15px 16px;border-radius:12px;border:1px dashed var(--line-strong);background:transparent;color:var(--sub);font-size:16px;font-weight:600;text-align:left;cursor:pointer}
+#slu .f-opt small{font-size:14px;font-weight:400;color:var(--muted);margin-right:auto;margin-left:6px}
+#slu .f-opt::after{content:"+";font-size:22px;line-height:1;color:var(--gold)}
+#slu .f-opt.on{border-style:solid;color:var(--text)}
+#slu .f-opt.on::after{content:"−"}
+#slu .f-optbox>label.f:first-child{margin-top:14px}
+/* 양력·음력 / 여성·남성: 두 칸짜리 큰 선택 버튼 */
+#slu .seg.seg2{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;border:0;border-radius:0;background:none;overflow:visible}
+#slu .seg.seg2 button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:12px 10px;border-radius:12px;border:1.5px solid var(--line-strong);background:var(--field);color:var(--sub);font-size:17px;font-weight:600;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+#slu .seg.seg2 button::before{content:"";flex:0 0 20px;height:20px;border-radius:50%;border:2px solid var(--muted);box-sizing:border-box}
+#slu .seg.seg2 button[aria-pressed="true"]{background:linear-gradient(135deg,var(--gold),var(--gold-dark));border-color:transparent;color:var(--on-gold);font-weight:800;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+#slu .seg.seg2 button[aria-pressed="true"]::before{border:0;background:rgba(0,0,0,.28) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3.2L15 7' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+#slu .seg.seg2 button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#slu .seg.seg2+.check{display:inline-flex;margin-top:10px}
+
+/* 입력칸이 브라우저 자동 완성·기본 스타일 때문에 흰 바탕으로 바뀌지 않게 */
+#slu{color-scheme:dark}
+#slu input[type=text]{-webkit-appearance:none;appearance:none;background-color:var(--field);color:var(--text);-webkit-text-fill-color:var(--text)}
+#slu input[type=text]::placeholder{color:var(--muted);-webkit-text-fill-color:var(--muted);opacity:1}
+#slu input[type=text]:-webkit-autofill,#slu input[type=text]:-webkit-autofill:hover,#slu input[type=text]:-webkit-autofill:focus,#slu input[type=text]:autofill{-webkit-box-shadow:0 0 0 1000px #17161b inset!important;box-shadow:0 0 0 1000px #17161b inset!important;-webkit-text-fill-color:var(--text)!important;caret-color:var(--text);transition:background-color 99999s ease 0s}
+
+#slu .q-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 10px}
+@media(min-width:560px){#slu .q-grid{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:760px){#slu .q-grid{grid-template-columns:repeat(6,1fr)}}
+#slu .qt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:132px;padding:12px 6px;border-radius:16px;border:1.5px solid var(--line-strong);background:rgba(255,255,255,.04);text-decoration:none!important;color:var(--text)!important;text-align:center}
+#slu .qt b{font-size:17px;line-height:1.3;word-break:keep-all}
+#slu .qt small{font-size:13px;color:var(--muted);line-height:1.35;word-break:keep-all}
+#slu .qt .gl{font-size:38px;line-height:1;color:var(--gold)}
+#slu .qt .ty{font-family:"Cormorant Garamond",serif;font-size:30px;font-weight:600;letter-spacing:.04em;line-height:1}
+#slu .qg-h{margin:22px 0 10px;font-size:17px;color:var(--gold);font-weight:700}
+#slu .qg-h small{display:block;font-size:14px;color:var(--muted);font-weight:400;margin-top:2px}
+#slu .qd-hero{text-align:center;margin:6px 0 16px}
+#slu .qd-hero .gl{display:inline-flex;align-items:center;justify-content:center;width:96px;height:96px;border-radius:50%;border:2px solid var(--gold);font-size:52px;color:var(--gold);background:var(--gold-soft)}
+#slu .qd-hero .ty{display:inline-block;padding:10px 22px;border-radius:18px;border:2px solid var(--gold);background:var(--gold-soft);font-family:"Cormorant Garamond",serif;font-size:46px;font-weight:600;letter-spacing:.06em;color:var(--gold);line-height:1.1}
+#slu .qd-n{font-size:28px!important;line-height:1.3;margin:12px 0 4px;color:var(--text)}
+#slu .qd-sub{font-size:16px;color:var(--sub);margin:0}
+#slu .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:12px 0 0}
+#slu .chips span{font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--line-strong);color:var(--sub)}
+#slu .chips span b{color:var(--text);font-weight:700;margin-left:4px}
+#slu .qd h4{font-size:18px;margin:0 0 10px;color:var(--gold)}
+#slu .qd .t{font-size:16px;line-height:1.8;margin:0 0 10px;word-break:keep-all}
+#slu .sw{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+#slu .sw div{padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+#slu .sw span{display:block;font-size:13px;font-weight:700;color:var(--gold);margin-bottom:2px}
+#slu .sw p{margin:0;font-size:15px;line-height:1.55;word-break:keep-all}
+#slu .mt{margin-top:10px}
+#slu .mt span.l{display:block;font-size:13px;font-weight:700;color:var(--gold);margin:10px 0 6px}
+#slu .mt a{display:inline-flex;align-items:center;min-height:42px;margin:0 6px 6px 0;padding:0 14px;border-radius:999px;border:1px solid var(--line-strong);background:rgba(255,255,255,.05);color:var(--text)!important;text-decoration:none!important;font-size:15px;font-weight:600}
+#slu .mt.bad a{color:var(--sub)!important}
+#slu .lt{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;margin:0}
+#slu .lt dt{font-family:"Cormorant Garamond",serif;font-size:24px;font-weight:600;color:var(--gold);line-height:1.2}
+#slu .lt dd{margin:0;font-size:15px;line-height:1.6;word-break:keep-all}
+#slu .lt dd b{display:block;font-size:15px}
+#slu .qd-adv{margin:0;padding:14px 16px;border-radius:14px;background:var(--gold-soft);border:1px solid var(--line-strong);font-size:17px;line-height:1.7;text-align:center;word-break:keep-all}
+#slu .qd-nav{display:flex;justify-content:space-between;gap:10px;margin:16px 0 12px}
+#slu .qd-nav a{flex:1 1 0;display:flex;align-items:center;justify-content:center;min-height:52px;padding:6px 10px;border-radius:14px;border:1px solid var(--line-strong);color:var(--text)!important;text-decoration:none!important;font-size:15px;font-weight:600;text-align:center;word-break:keep-all}
+#slu .qd-go{display:flex;align-items:center;justify-content:center;min-height:58px;border-radius:999px;background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:var(--on-gold)!important;font-size:18px;font-weight:800;text-decoration:none!important;margin:6px 0 10px;text-align:center;padding:0 16px}
+#slu .qd-back{appearance:none;display:block;width:100%;min-height:52px;border-radius:999px;border:1px solid var(--line-strong);background:rgba(255,255,255,.06);color:var(--text);font-size:17px;font-weight:700;cursor:pointer}
+#slu .q-faq{margin-top:28px}
+#slu.is-detail .lead,#slu.is-detail .free-badge{display:none}
+#slu .q-grid.two{grid-template-columns:repeat(2,1fr)}
+@media(min-width:560px){#slu .q-grid.two{grid-template-columns:repeat(4,1fr)}}
+#slu .q-faq details{border-top:1px solid var(--line)}
+#slu .q-faq details:first-of-type{border-top:0}
+#slu .q-faq summary{cursor:pointer;list-style:none;padding:14px 28px 14px 0;font-size:16px;font-weight:700;position:relative;line-height:1.5}
+#slu .q-faq summary::-webkit-details-marker{display:none}
+#slu .q-faq summary::after{content:"+";position:absolute;right:2px;top:12px;font-size:20px;color:var(--gold)}
+#slu .q-faq details[open] summary::after{content:"−"}
+#slu .q-faq details p{margin:0 0 14px;font-size:15px;line-height:1.7;color:var(--sub);word-break:keep-all}
+</style>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0b0a10;overflow:hidden}
+body{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:17px;line-height:1.6;color:#fff}
+.cx-stage{position:relative;height:100vh;height:100dvh;max-width:480px;margin:0 auto;overflow:hidden;background:#15121f}
+.cx-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%;z-index:0}
+.cx-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,0) 10%,rgba(0,0,0,0) 18%,rgba(8,6,14,.55) 44%,rgba(8,6,14,.88) 100%)}
+@media (min-width:520px){.cx-stage{height:calc(100dvh - 40px);margin:20px auto;border-radius:28px;border:1px solid rgba(255,255,255,.18)}}
+.cx-top{position:absolute;top:14px;left:14px;right:14px;z-index:4;display:flex;justify-content:space-between;align-items:flex-start}
+.cx-name{padding:7px 14px;border-radius:999px;background:rgba(0,0,0,.42);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:15px;font-weight:700;letter-spacing:.02em;color:#fff;text-decoration:none}
+.cx-name small{font-weight:400;opacity:.75;margin-left:6px}
+.cx-rbtn{width:46px;height:46px;border-radius:50%;border:0;background:rgba(0,0,0,.42);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.cx-rbtn svg{width:22px;height:22px}
+/* 기존 운세 영역을 그대로 대화창으로 씁니다 */
+#slu.cx-log{position:absolute;left:0;right:0;top:20%;bottom:var(--dock,150px);z-index:3;width:auto;max-width:none;min-height:0;margin:0;border-radius:0;padding:40px 12px 10px;background:transparent;overflow-x:hidden;overflow-y:auto;display:flex;flex-direction:column;scrollbar-width:none;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 70px);mask-image:linear-gradient(180deg,transparent 0,#000 70px);font-size:17px}
+#slu.cx-log::-webkit-scrollbar{display:none}
+#slu.cx-log::before{content:"";flex:1 0 auto}
+#slu .cx-orig{display:none!important}
+#slu .cx-row{display:flex;margin:0 0 10px;flex:0 0 auto}
+#slu .cx-row.me{justify-content:flex-end}
+#slu .cx-b{max-width:82%;padding:12px 15px;word-break:keep-all;overflow-wrap:break-word}
+#slu .bot .cx-b{background:rgba(22,20,30,.74);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:4px 18px 18px 18px;color:#fff}
+#slu .me .cx-b{background:#fff;color:#1a1a1a;border-radius:18px 4px 18px 18px}
+#slu .bot .cx-b.wide{max-width:100%;width:100%;padding:10px;background:rgba(10,9,16,.66)}
+#slu .cx-b.wide > *:last-child,#slu .cx-b.wide .box:last-child{margin-bottom:0}
+#slu .cx-b .box{margin-bottom:10px}
+#slu .cx-b .qd-back,#slu .cx-b .back,#slu .cx-b .refresh{display:none!important}
+#slu .cx-priv{margin:10px 2px 2px;font-size:14px;color:rgba(255,255,255,.75)}
+#slu .cx-priv summary{cursor:pointer;padding:4px 0}
+#slu .cx-priv .privacy{margin:8px 0 0}
+#slu .cx-dots{display:inline-flex;gap:5px;padding:4px 0}
+#slu .cx-dots i{width:7px;height:7px;border-radius:50%;background:#fff;opacity:.3;animation:chd 1s infinite}
+#slu .cx-dots i:nth-child(2){animation-delay:.15s}#slu .cx-dots i:nth-child(3){animation-delay:.3s}
+@keyframes chd{50%{opacity:1}}
+.cx-dock{position:absolute;left:0;right:0;bottom:0;z-index:4;padding:8px 12px calc(14px + env(safe-area-inset-bottom))}
+#cx-chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+#cx-chips::-webkit-scrollbar{display:none}
+#cx-chips:empty{display:none}
+#cx-chips button{flex:0 0 auto;border:1px solid rgba(255,255,255,.75);background:rgba(0,0,0,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;border-radius:999px;padding:10px 16px;font-size:15px;font-family:inherit;white-space:nowrap;cursor:pointer}
+#cx-chips button:active{background:#fff;color:#111}
+#cx-f{display:flex;gap:8px;margin:0}
+#cx-in{flex:1;min-width:0;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:13px 18px;font-size:17px;font-family:inherit;background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;-webkit-appearance:none;appearance:none}
+#cx-in::placeholder{color:rgba(255,255,255,.6)}
+#cx-send{flex:0 0 auto;border:0;background:#fff;color:#111;border-radius:999px;padding:0 20px;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer}
+.cx-note{margin:6px 0 0;font-size:12px;color:rgba(255,255,255,.55);text-align:center}
+</style>
+</head>
+<body>
+<script>window.SL_CHAT=1;</script>
+<div class="cx-stage">
+<img class="cx-bg" src="images/fortuneteller.jpg" alt="">
+<div class="cx-shade"></div>
+<div class="cx-top"><a class="cx-name" href="home-chat.html">MBTI 16유형<small>테스트</small></a>
+<button type="button" class="cx-rbtn" id="cx-reset" aria-label="처음부터 다시" title="처음부터 다시"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg></button></div>
+<section class="slx" id="slu" aria-labelledby="slu-title">
+  <a class="back" href="/fortune/love/" aria-label="이전 페이지(MBTI 연애 운세)로"><span aria-hidden="true">←</span>이전</a>
+  <div class="eyebrow">16 MBTI TYPES</div>
+  <h2 id="slu-title">MBTI 16유형 성격 총정리</h2>
+  <p class="free-badge"><span>✓ 모두 무료 · 회원가입 없이</span></p>
+  <p class="lead">16가지 MBTI 유형의 성격, 연애와 궁합, 일과 돈 스타일을 모았습니다. 궁금한 유형을 눌러 보세요.</p>
+  <div id="slu-list"><p class="qg-h">탐구형<small>논리와 전략으로 세상을 이해하는 유형</small></p><div class="q-grid two"><a class="qt" href="#t=INTJ"><span class="ty">INTJ</span><small>멀리 보는 전략가</small></a><a class="qt" href="#t=INTP"><span class="ty">INTP</span><small>호기심 많은 사색가</small></a><a class="qt" href="#t=ENTP"><span class="ty">ENTP</span><small>질문하는 발명가</small></a><a class="qt" href="#t=ENTJ"><span class="ty">ENTJ</span><small>큰 판을 짜는 리더</small></a></div><p class="qg-h">이상형<small>의미와 사람의 마음을 중요하게 여기는 유형</small></p><div class="q-grid two"><a class="qt" href="#t=INFJ"><span class="ty">INFJ</span><small>깊이 보는 조언자</small></a><a class="qt" href="#t=INFP"><span class="ty">INFP</span><small>마음을 지키는 이상주의자</small></a><a class="qt" href="#t=ENFP"><span class="ty">ENFP</span><small>가능성을 찾는 활동가</small></a><a class="qt" href="#t=ENFJ"><span class="ty">ENFJ</span><small>사람을 이끄는 선도자</small></a></div><p class="qg-h">수호형<small>책임과 질서로 주변을 지키는 유형</small></p><div class="q-grid two"><a class="qt" href="#t=ISTJ"><span class="ty">ISTJ</span><small>원칙을 지키는 관리자</small></a><a class="qt" href="#t=ISFJ"><span class="ty">ISFJ</span><small>곁을 지키는 수호자</small></a><a class="qt" href="#t=ESTJ"><span class="ty">ESTJ</span><small>일을 이끄는 지휘관</small></a><a class="qt" href="#t=ESFJ"><span class="ty">ESFJ</span><small>모두를 챙기는 사교가</small></a></div><p class="qg-h">모험형<small>지금 이 순간을 경험하며 움직이는 유형</small></p><div class="q-grid two"><a class="qt" href="#t=ISTP"><span class="ty">ISTP</span><small>손으로 해결하는 장인</small></a><a class="qt" href="#t=ISFP"><span class="ty">ISFP</span><small>감성을 그리는 예술가</small></a><a class="qt" href="#t=ESTP"><span class="ty">ESTP</span><small>지금을 즐기는 해결사</small></a><a class="qt" href="#t=ESFP"><span class="ty">ESFP</span><small>무대를 밝히는 분위기 메이커</small></a></div><div class="box q-faq"><h4>자주 묻는 질문</h4><details><summary>MBTI 네 글자는 무엇을 뜻하나요?</summary><p>MBTI는 에너지 방향(외향 E·내향 I), 정보를 받아들이는 방식(감각 S·직관 N), 판단 기준(사고 T·감정 F), 생활 방식(판단 J·인식 P) 네 가지를 조합한 16가지 성격 유형입니다.</p></details><details><summary>MBTI 궁합은 어떻게 보나요?</summary><p>셀렉 운세는 네 글자의 같고 다름과 서로 끌리는 조합을 함께 보고 궁합을 풀이합니다. 궁합이 낮게 나와도 서로의 차이를 알면 오히려 배울 점이 많은 사이가 될 수 있습니다.</p></details><details><summary>MBTI는 바뀔 수도 있나요?</summary><p>상황과 나이, 환경에 따라 검사 결과가 달라지기도 합니다. 유형은 나를 이해하는 참고로 보고, 한 사람을 네 글자로 단정하지 않는 것이 좋습니다.</p></details><details><summary>셀렉 운세 MBTI 연애 운세는 무료인가요?</summary><p>네. 만남, 연애, 결혼까지 MBTI 연애 운세와 MBTI 궁합을 모두 무료로, 회원가입 없이 볼 수 있습니다.</p></details></div></div>
+  <article class="qd" id="slu-ISTJ" hidden data-title="ISTJ 성격·연애·궁합 총정리 | 셀렉 운세"><div class="qd-hero"><span class="ty">ISTJ</span><h3 class="qd-n">원칙을 지키는 관리자</h3><p class="qd-sub">수호형 · 책임과 질서로 주변을 지키는 유형</p></div><div class="box"><h4>ISTJ 네 글자의 뜻</h4><dl class="lt"><dt>I</dt><dd><b>내향</b>혼자만의 시간으로 에너지를 채웁니다</dd><dt>S</dt><dd><b>감각</b>지금 눈앞의 사실과 경험을 중요하게 봅니다</dd><dt>T</dt><dd><b>사고</b>논리와 원칙으로 판단합니다</dd><dt>J</dt><dd><b>판단</b>계획을 세우고 정리된 것을 좋아합니다</dd></dl></div><div class="box"><h4>ISTJ 성격</h4><p class="t">약속과 규칙을 소중히 여기는 믿음직한 사람입니다. 맡은 일은 끝까지 책임지고, 경험에서 얻은 검증된 방법을 신뢰합니다. 말보다 행동으로 신뢰를 쌓습니다.</p><div class="sw"><div><span>강점</span><p>책임감 · 꼼꼼함 · 성실함</p></div><div><span>약점</span><p>융통성 부족 · 감정 표현이 서툶</p></div></div></div><div class="box"><h4>연애 스타일과 궁합</h4><p class="t">천천히 신중하게 마음을 열지만, 한번 정한 사람에게는 변함없이 충실합니다. 기념일과 약속을 잘 챙기는 것으로 사랑을 표현합니다. 감정을 말로 표현하는 연습을 하면 상대가 더 큰 안정감을 느낍니다.</p><div class="mt"><span class="l">잘 맞는 유형</span><a href="#t=ESFP">ESFP · 무대를 밝히는 분위기 메이커</a><a href="#t=ESTP">ESTP · 지금을 즐기는 해결사</a><a href="#t=ESFJ">ESFJ · 모두를 챙기는 사교가</a></div><div class="mt bad"><span class="l">노력이 필요한 유형</span><a href="#t=INTJ">INTJ · 멀리 보는 전략가</a><a href="#t=INTP">INTP · 호기심 많은 사색가</a></div></div><div class="box"><h4>일과 돈 스타일</h4><p class="t">체계와 기준이 분명한 일에서 뛰어난 성과를 냅니다. 정확성과 신뢰가 중요한 자리에 잘 맞습니다.</p><p class="t">계획적으로 저축하고 꼭 필요한 곳에만 씁니다. 가끔은 나를 위한 작은 보상도 괜찮습니다.</p><div class="chips" style="justify-content:flex-start"><span>어울리는 일<b>회계 · 공무원 · 법무 · 품질 관리</b></span></div></div><div class="box"><h4>ISTJ에게 주는 한마디</h4><p class="qd-adv">정해진 길 밖에서도 새로운 답을 찾아볼 여유를 가져 보세요.</p></div><div class="qd-nav"><a href="#t=ENTJ">← ENTJ</a><a href="#t=ISFJ">ISFJ →</a></div><a class="qd-go" href="/fortune/love/">무료로 MBTI 연애 운세 보기 →</a><button type="button" class="qd-back">MBTI 목록으로</button></article><article class="qd" id="slu-ISFJ" hidden data-title="ISFJ 성격·연애·궁합 총정리 | 셀렉 운세"><div class="qd-hero"><span class="ty">ISFJ</span><h3 class="qd-n">곁을 지키는 수호자</h3><p class="qd-sub">수호형 · 책임과 질서로 주변을 지키는 유형</p></div><div class="box"><h4>ISFJ 네 글자의 뜻</h4><dl class="lt"><dt>I</dt><dd><b>내향</b>혼자만의 시간으로 에너지를 채웁니다</dd><dt>S</dt><dd><b>감각</b>지금 눈앞의 사실과 경험을 중요하게 봅니다</dd><dt>F</dt><dd><b>감정</b>사람의 마음과 관계를 먼저 생각합니다</dd><dt>J</dt><dd><b>판단</b>계획을 세우고 정리된 것을 좋아합니다</dd></dl></div><div class="box"><h4>ISFJ 성격</h4><p class="t">조용히 주변을 챙기는 따뜻한 사람입니다. 다른 사람의 필요를 먼저 알아차리고 묵묵히 돕습니다. 익숙한 사람과 환경에서 편안함을 느낍니다.</p><div class="sw"><div><span>강점</span><p>배려 · 성실함 · 기억력</p></div><div><span>약점</span><p>거절을 못 함 · 혼자 참음</p></div></div></div><div class="box"><h4>연애 스타일과 궁합</h4><p class="t">상대를 세심하게 돌보며 헌신적으로 사랑합니다. 작은 것까지 기억해 챙겨 주는 다정함이 큰 매력입니다. 혼자 참지 말고 원하는 것을 말해야 오래 행복합니다.</p><div class="mt"><span class="l">잘 맞는 유형</span><a href="#t=ESTP">ESTP · 지금을 즐기는 해결사</a><a href="#t=ESFP">ESFP · 무대를 밝히는 분위기 메이커</a><a href="#t=ESTJ">ESTJ · 일을 이끄는 지휘관</a></div><div class="mt bad"><span class="l">노력이 필요한 유형</span><a href="#t=INFJ">INFJ · 깊이 보는 조언자</a><a href="#t=INFP">INFP · 마음을 지키는 이상주의자</a></div></div><div class="box"><h4>일과 돈 스타일</h4><p class="t">사람을 돕고 돌보는 일, 꼼꼼함이 필요한 실무에서 신뢰를 얻습니다. 조용히 팀을 받쳐 주는 핵심 인물입니다.</p><p class="t">알뜰하게 관리하지만 가족과 지인을 위해서는 아낌없이 씁니다. 나를 위한 예산도 따로 정해 두세요.</p><div class="chips" style="justify-content:flex-start"><span>어울리는 일<b>간호 · 교육 · 사무 행정 · 사회복지</b></span></div></div><div class="box"><h4>ISFJ에게 주는 한마디</h4><p class="qd-adv">남을 챙기는 마음만큼 나 자신에게도 다정해지세요.</p></div><div class="qd-nav"><a href="#t=ISTJ">← ISTJ</a><a href="#t=INFJ">INFJ →</a></div><a class="qd-go" href="/fortune/love/">무료로 MBTI 연애 운세 보기 →</a><button type="button" class="qd-back">MBTI 목록으로</button></article><article class="qd" id="slu-INFJ" hidden data-title="INFJ 성격·연애·궁합 총정리 | 셀렉 운세"><div class="qd-hero"><span class="ty">INFJ</span><h3 class="qd-n">깊이 보는 조언자</h3><p class="qd-sub">이상형 · 의미와 사람의 마음을 중요하게 여기는 유형</p></div><div class="box"><h4>INFJ 네 글자의 뜻</h4><dl class="lt"><dt>I</dt><dd><b>내향</b>혼자만의 시간으로 에너지를 채웁니다</dd><dt>N</dt><dd><b>직관</b>가능성과 숨은 의미를 먼저 봅니다</dd><dt>F</dt><dd><b>감정</b>사람의 마음과 관계를 먼저 생각합니다</dd><dt>J</dt><dd><b>판단</b>계획을 세우고 정리된 것을 좋아합니다</dd></dl></div><div class="box"><h4>INFJ 성격</h4><p class="t">사람의 마음을 깊이 이해하는 통찰력 있는 사람입니다. 조용하지만 분명한 가치관과 이상을 품고 있습니다. 의미 있는 일과 진정성 있는 관계를 중요하게 여깁니다.</p><div class="sw"><div><span>강점</span><p>통찰력 · 공감 · 신념</p></div><div><span>약점</span><p>지나친 완벽주의 · 혼자 끌어안음</p></div></div></div><div class="box"><h4>연애 스타일과 궁합</h4><p class="t">깊은 대화를 나눌 수 있는 사람에게 끌리며, 영혼이 통하는 관계를 꿈꿉니다. 상대를 깊이 이해하고 성장을 돕는 연인입니다. 혼자 결론 내리기보다 마음을 나누는 대화가 필요합니다.</p><div class="mt"><span class="l">잘 맞는 유형</span><a href="#t=ENTP">ENTP · 질문하는 발명가</a><a href="#t=ENFP">ENFP · 가능성을 찾는 활동가</a><a href="#t=ENTJ">ENTJ · 큰 판을 짜는 리더</a></div><div class="mt bad"><span class="l">노력이 필요한 유형</span><a href="#t=ISFJ">ISFJ · 곁을 지키는 수호자</a><a href="#t=ISFP">ISFP · 감성을 그리는 예술가</a></div></div><div class="box"><h4>일과 돈 스타일</h4><p class="t">사람을 돕고 의미를 만드는 일에서 큰 힘을 냅니다. 큰 그림을 보는 기획력과 글솜씨가 뛰어납니다.</p><p class="t">가치 있다고 느끼는 곳에 돈을 씁니다. 감정이 지칠 때 충동적으로 쓰지 않도록 조심하세요.</p><div class="chips" style="justify-content:flex-start"><span>어울리는 일<b>상담 · 작가 · 교육 · 기획</b></span></div></div><div class="box"><h4>INFJ에게 주는 한마디</h4><p class="qd-adv">모든 것을 혼자 짊어지지 말고 믿는 사람에게 기대어 보세요.</p></div><div class="qd-nav"><a href="#t=ISFJ">← ISFJ</a><a href="#t=INTJ">INTJ →</a></div><a class="qd-go" href="/fortune/love/">무료로 MBTI 연애 운세 보기 →</a><button type="button" class="qd-back">MBTI 목록으로</button></article><article class="qd" id="slu-INTJ" hidden data-title="INTJ 성격·연애·궁합 총정리 | 셀렉 운세"><div class="qd-hero"><span class="ty">INTJ</span><h3 class="qd-n">멀리 보는 전략가</h3><p class="qd-sub">탐구형 · 논리와 전략으로 세상을 이해하는 유형</p></div><div class="box"><h4>INTJ 네 글자의 뜻</h4><dl class="lt"><dt>I</dt><dd><b>내향</b>혼자만의 시간으로 에너지를 채웁니다</dd><dt>N</dt><dd><b>직관</b>가능성과 숨은 의미를 먼저 봅니다</dd><dt>T</dt><dd><b>사고</b>논리와 원칙으로 판단합니다</dd><dt>J</dt><dd><b>판단</b>계획을 세우고 정리된 것을 좋아합니다</dd></dl></div><div class="box"><h4>INTJ 성격</h4><p class="t">목표를 세우고 치밀하게 계획하는 사람입니다. 독립적이고 논리적이며, 더 나은 방법을 끊임없이 고민합니다. 지식과 실력을 쌓는 것에서 자신감을 얻습니다.</p><div class="sw"><div><span>강점</span><p>전략적 사고 · 독립성 · 결단력</p></div><div><span>약점</span><p>냉정해 보임 · 고집</p></div></div></div><div class="box"><h4>연애 스타일과 궁합</h4><p class="t">쉽게 마음을 열지 않지만, 한번 선택한 사람과는 진지하고 깊은 관계를 만듭니다. 지적인 대화가 통하는 상대에게 끌립니다. 마음을 말로 자주 표현하면 오해가 줄어듭니다.</p><div class="mt"><span class="l">잘 맞는 유형</span><a href="#t=ENFP">ENFP · 가능성을 찾는 활동가</a><a href="#t=ENTP">ENTP · 질문하는 발명가</a><a href="#t=ENFJ">ENFJ · 사람을 이끄는 선도자</a></div><div class="mt bad"><span class="l">노력이 필요한 유형</span><a href="#t=ISTJ">ISTJ · 원칙을 지키는 관리자</a><a href="#t=ISTP">ISTP · 손으로 해결하는 장인</a></div></div><div class="box"><h4>일과 돈 스타일</h4><p class="t">복잡한 문제를 분석하고 장기 전략을 세우는 일에 강합니다. 스스로 판단하고 움직일 수 있는 환경이 잘 맞습니다.</p><p class="t">장기 계획에 따라 체계적으로 관리합니다. 계산만큼 삶의 즐거움에도 투자해 보세요.</p><div class="chips" style="justify-content:flex-start"><span>어울리는 일<b>연구 · 개발 · 전략 기획 · 투자</b></span></div></div><div class="box"><h4>INTJ에게 주는 한마디</h4><p class="qd-adv">완벽한 계획보다 함께 가는 사람의 마음도 살펴 보세요.</p></div><div class="qd-nav"><a href="#t=INFJ">← INFJ</a><a href="#t=ISTP">ISTP →</a></div><a class="qd-go" href="/fortune/love/">무료로 MBTI 연애 운세 보기 →</a><button type="button" class="qd-back">MBTI 목록으로</button></article><article class="qd" id="slu-ISTP" hidden data-title="ISTP 성격·연애·궁합 총정리 | 셀렉 운세"><div class="qd-hero"><span class="ty">ISTP</span><h3 class="qd-n">손으로 해결하는 장인</h3><p class="qd-sub">모험형 · 지금 이 순간을 경험하며 움직이는 유형</p></div><div class="box"><h4>ISTP 네 글자의 뜻</h4><dl class="lt"><dt>I</dt><dd><b>내향</b>혼자만의 시간으로 에너지를 채웁니다</dd><dt>S</dt><dd><b>감각</b>지금 눈앞의 사실과 경험을 중요하게 봅니다</dd><dt>T</dt><dd><b>사고</b>논리와 원칙으로 판단합니다</dd><dt>P</dt><dd><b>인식</b>상황에 맞춰 유연하게 움직입니다</dd></dl></div><div class="box"><h4>ISTP 성격</h4><p class="t">조용하지만 문제가 생기면 누구보다 빠르게 해결하는 사람입니다. 직접 만지고 해 보며 원리를 익힙니다. 자유롭고 담백한 성격입니다.</p><div class="sw"><div><span>강점</span><p>침착함 · 문제 해결력 · 실용성</p></div><div><span>약점</span><p>무심해 보임 · 계획을 싫어함</p></div></div></div><div class="box"><h4>연애 스타일과 궁합</h4><p class="t">말보다 행동으로 마음을 보여 줍니다. 서로의 시간과 공간을 존중하는 편안한 관계를 좋아합니다. 무심해 보이지 않도록 가끔은 마음을 말로 전해 주세요.</p><div class="mt"><span class="l">잘 맞는 유형</span><a href="#t=ESFJ">ESFJ · 모두를 챙기는 사교가</a><a href="#t=ESTJ">ESTJ · 일을 이끄는 지휘관</a><a href="#t=ESFP">ESFP · 무대를 밝히는 분위기 메이커</a></div><div class="mt bad"><span class="l">노력이 필요한 유형</span><a href="#t=INTP">INTP · 호기심 많은 사색가</a><a href="#t=INTJ">INTJ · 멀리 보는 전략가</a></div></div><div class="box"><h4>일과 돈 스타일</h4><p class="t">기술, 도구, 현장처럼 직접 손으로 해결하는 일에서 실력이 빛납니다. 위기 상황에 강합니다.</p><p class="t">필요한 것에는 과감하게, 그 외에는 아낍니다. 취미 장비 지출을 미리 정해 두세요.</p><div class="chips" style="justify-content:flex-start"><span>어울리는 일<b>엔지니어 · 정비 · 개발 · 운동</b></span></div></div><div class="box"><h4>ISTP에게 주는 한마디</h4><p class="qd-adv">혼자 해결하는 능력에 함께 나누는 즐거움을 더해 보세요.</p></div><div class="qd-nav"><a href="#t=INTJ">← INTJ</a><a href="#t=ISFP">ISFP →</a></div><a class="qd-go" href="/fortune/love/">무료로 MBTI 연애 운세 보기 →</a><button type="button" class="qd-back">MBTI 목록으로</button></article><article class="qd" id="slu-ISFP" hidden data-title="ISFP 성격·연애·궁합 총정리 | 셀렉 운세"><div class="qd-hero"><span class="ty">ISFP</span><h3 class="qd-n">감성을 그리는 예술가</h3><p class="qd-sub">모험형 · 지금 이 순간을 경험하며 움직이는 유형</p></div><div class="box"><h4>ISFP 네 글자의 뜻</h4><dl class="lt"><dt>I</dt><dd><b>내향</b>혼자만의 시간으로 에너지를 채웁니다</dd><dt>S</dt><dd><b>감각</b>지금 눈앞의 사실과 경험을 중요하게 봅니다</dd><dt>F</dt><dd><b>감정</b>사람의 마음과 관계를 먼저 생각합니다</dd><dt>P</dt><dd><b>인식</b>상황에 맞춰 유연하게 움직입니다</dd></dl></div><div class="box"><h4>ISFP 성격</h4><p class="t">부드럽고 따뜻한 감성을 가진 사람입니다. 지금 이 순간의 아름다움을 잘 느끼고, 자기만의 취향이 뚜렷합니다. 다투기보다 조화를 원합니다.</p><div class="sw"><div><span>강점</span><p>감수성 · 따뜻함 · 유연함</p></div><div><span>약점</span><p>결정을 미룸 · 갈등 회피</p></div></div></div><div class="box"><h4>연애 스타일과 궁합</h4><p class="t">조용히 다정하게 사랑을 표현합니다. 함께 좋은 것을 보고 느끼는 소소한 시간을 소중히 여깁니다. 서운함을 피하지 말고 부드럽게 꺼내야 관계가 깊어집니다.</p><div class="mt"><span class="l">잘 맞는 유형</span><a href="#t=ESTJ">ESTJ · 일을 이끄는 지휘관</a><a href="#t=ESFJ">ESFJ · 모두를 챙기는 사교가</a><a href="#t=ESTP">ESTP · 지금을 즐기는 해결사</a></div><div class="mt bad"><span class="l">노력이 필요한 유형</span><a href="#t=INFP">INFP · 마음을 지키는 이상주의자</a><a href="#t=INFJ">INFJ · 깊이 보는 조언자</a></div></div><div class="box"><h4>일과 돈 스타일</h4><p class="t">감각과 손재주를 살리는 일에서 빛납니다. 자유롭고 압박이 적은 환경에서 창의력이 살아납니다.</p><p class="t">마음에 드는 것에는 망설임 없이 씁니다. 고정 저축을 먼저 떼어 두면 편합니다.</p><div class="chips" style="justify-content:flex-start"><span>어울리는 일<b>디자인 · 사진 · 요리 · 수의 간호</b></span></div></div><div class="box"><h4>ISFP에게 주는 한마디</h4><p class="qd-adv">내 감성을 믿고 작은 결정 하나를 오늘 내려 보세요.</p></div><div class="qd-nav"><a href="#t=ISTP">← ISTP</a><a href="#t=INFP">INFP →</a></div><a class="qd-go" href="/fortune/love/">무료로 MBTI 연애 운세 보기 →</a><button type="button" class="qd-back">MBTI 목록으로</button></article><article class="qd" id="slu-INFP" hidden data-title="INFP 성격·연애·궁합 총정리 | 셀렉 운세"><div class="qd-hero"><span class="ty">INFP</span><h3 class="qd-n">마음을 지키는 이상주의자</h3><p class="qd-sub">이상형 · 의미와 사람의 마음을 중요하게 여기는 유형</p></div><div class="box"><h4>INFP 네 글자의 뜻</h4><dl class="lt"><dt>I</dt><dd><b>내향</b>혼자만의 시간으로 에너지를 채웁니다</dd><dt>N</dt><dd><b>직관</b>가능성과 숨은 의미를 먼저 봅니다</dd><dt>F</dt><dd><b>감정</b>사람의 마음과 관계를 먼저 생각합니다</dd><dt>P</dt><dd><b>인식</b>상황에 맞춰 유연하게 움직입니다</dd></dl></div><div class="box"><h4>INFP 성격</h4><p class="t">따뜻한 마음과 깊은 상상력을 가진 사람입니다. 나만의 가치와 신념을 소중히 여기고, 진심이 담긴 일에 마음을 다합니다. 조용하지만 속은 열정으로 가득합니다.</p><div class="sw"><div><span>강점</span><p>공감 · 창의력 · 진정성</p></div><div><span>약점</span><p>현실 회피 · 상처를 잘 받음</p></div></div></div><div class="box"><h4>연애 스타일과 궁합</h4><p class="t">운명 같은 사랑을 꿈꾸는 낭만파입니다. 상대의 내면을 깊이 이해하고 진심으로 아낍니다. 상상 속 기대보다 지금 곁의 사람을 있는 그대로 보는 것이 중요합니다.</p><div class="mt"><span class="l">잘 맞는 유형</span><a href="#t=ENTJ">ENTJ · 큰 판을 짜는 리더</a><a href="#t=ENFJ">ENFJ · 사람을 이끄는 선도자</a><a href="#t=ENTP">ENTP · 질문하는 발명가</a></div><div class="mt bad"><span class="l">노력이 필요한 유형</span><a href="#t=ISFP">ISFP · 감성을 그리는 예술가</a><a href="#t=ISFJ">ISFJ · 곁을 지키는 수호자</a></div></div><div class="box"><h4>일과 돈 스타일</h4><p class="t">글, 예술, 사람을 돕는 일처럼 의미를 느끼는 일에서 큰 힘을 냅니다. 가치관이 맞는 곳에서 오래 갑니다.</p><p class="t">기분과 의미에 따라 소비합니다. 한 달 예산을 정해 두면 마음이 편해집니다.</p><div class="chips" style="justify-content:flex-start"><span>어울리는 일<b>작가 · 상담 · 디자인 · 비영리</b></span></div></div><div class="box"><h4>INFP에게 주는 한마디</h4><p class="qd-adv">꿈을 현실로 옮길 아주 작은 계획부터 시작해 보세요.</p></div><div class="qd-nav"><a href="#t=ISFP">← ISFP</a><a href="#t=INTP">INTP →</a></div><a class="qd-go" href="/fortune/love/">무료로 MBTI 연애 운세 보기 →</a><button type="button" class="qd-back">MBTI 목록으로</button></article><article class="qd" id="slu-INTP" hidden data-title="INTP 성격·연애·궁합 총정리 | 셀렉 운세"><div class="qd-hero"><span class="ty">INTP</span><h3 class="qd-n">호기심 많은 사색가</h3><p class="qd-sub">탐구형 · 논리와 전략으로 세상을 이해하는 유형</p></div><div class="box"><h4>INTP 네 글자의 뜻</h4><dl class="lt"><dt>I</dt><dd><b>내향</b>혼자만의 시간으로 에너지를 채웁니다</dd><dt>N</dt><dd><b>직관</b>가능성과 숨은 의미를 먼저 봅니다</dd><dt>T</dt><dd><b>사고</b>논리와 원칙으로 판단합니다</dd><dt>P</dt><dd><b>인식</b>상황에 맞춰 유연하게 움직입니다</dd></dl></div><div class="box"><h4>INTP 성격</h4><p class="t">세상의 원리를 궁금해하는 논리적인 사람입니다. 아이디어가 많고 생각의 깊이가 남다릅니다. 혼자 몰두하는 시간을 좋아합니다.</p><div class="sw"><div><span>강점</span><p>분석력 · 창의적 사고 · 객관성</p></div><div><span>약점</span><p>실행이 늦음 · 무심해 보임</p></div></div></div><div class="box"><h4>연애 스타일과 궁합</h4><p class="t">지적인 대화가 통하는 사람에게 끌립니다. 서툴지만 진심으로 상대를 이해하려 노력합니다. 생각만 하지 말고 마음을 표현하는 작은 행동이 필요합니다.</p><div class="mt"><span class="l">잘 맞는 유형</span><a href="#t=ENTJ">ENTJ · 큰 판을 짜는 리더</a><a href="#t=ENFJ">ENFJ · 사람을 이끄는 선도자</a><a href="#t=ENFP">ENFP · 가능성을 찾는 활동가</a></div><div class="mt bad"><span class="l">노력이 필요한 유형</span><a href="#t=ISTP">ISTP · 손으로 해결하는 장인</a><a href="#t=ISTJ">ISTJ · 원칙을 지키는 관리자</a></div></div><div class="box"><h4>일과 돈 스타일</h4><p class="t">복잡한 문제를 분석하고 새로운 방법을 찾는 일에 강합니다. 자율성이 보장될 때 최고의 성과를 냅니다.</p><p class="t">관심 있는 분야에는 아낌없이 씁니다. 잊기 쉬운 자동 결제를 점검하세요.</p><div class="chips" style="justify-content:flex-start"><span>어울리는 일<b>연구 · 개발 · 데이터 분석 · 교수</b></span></div></div><div class="box"><h4>INTP에게 주는 한마디</h4><p class="qd-adv">생각을 하나 골라 오늘 바로 실행해 보세요.</p></div><div class="qd-nav"><a href="#t=INFP">← INFP</a><a href="#t=ESTP">ESTP →</a></div><a class="qd-go" href="/fortune/love/">무료로 MBTI 연애 운세 보기 →</a><button type="button" class="qd-back">MBTI 목록으로</button></article><article class="qd" id="slu-ESTP" hidden data-title="ESTP 성격·연애·궁합 총정리 | 셀렉 운세"><div class="qd-hero"><span class="ty">ESTP</span><h3 class="qd-n">지금을 즐기는 해결사</h3><p class="qd-sub">모험형 · 지금 이 순간을 경험하며 움직이는 유형</p></div><div class="box"><h4>ESTP 네 글자의 뜻</h4><dl class="lt"><dt>E</dt><dd><b>외향</b>사람들과 어울리며 에너지를 얻습니다</dd><dt>S</dt><dd><b>감각</b>지금 눈앞의 사실과 경험을 중요하게 봅니다</dd><dt>T</dt><dd><b>사고</b>논리와 원칙으로 판단합니다</dd><dt>P</dt><dd><b>인식</b>상황에 맞춰 유연하게 움직입니다</dd></dl></div><div class="box"><h4>ESTP 성격</h4><p class="t">활동적이고 순발력이 뛰어난 사람입니다. 지금 이 순간을 즐기고, 문제가 생기면 바로 뛰어들어 해결합니다. 사람들과 어울리는 것을 좋아합니다.</p><div class="sw"><div><span>강점</span><p>순발력 · 행동력 · 사교성</p></div><div><span>약점</span><p>충동적 · 인내심 부족</p></div></div></div><div class="box"><h4>연애 스타일과 궁합</h4><p class="t">즐겁고 활기찬 연애를 좋아합니다. 함께 새로운 경험을 하며 가까워지고, 솔직하게 다가갑니다. 관계가 깊어질수록 진지한 대화에도 시간을 내 주세요.</p><div class="mt"><span class="l">잘 맞는 유형</span><a href="#t=ISFJ">ISFJ · 곁을 지키는 수호자</a><a href="#t=ISTJ">ISTJ · 원칙을 지키는 관리자</a><a href="#t=ISFP">ISFP · 감성을 그리는 예술가</a></div><div class="mt bad"><span class="l">노력이 필요한 유형</span><a href="#t=ENTP">ENTP · 질문하는 발명가</a><a href="#t=ENTJ">ENTJ · 큰 판을 짜는 리더</a></div></div><div class="box"><h4>일과 돈 스타일</h4><p class="t">현장에서 빠르게 판단하고 움직이는 일에서 빛납니다. 협상과 영업에도 강합니다.</p><p class="t">기회를 보면 과감하게 씁니다. 큰돈은 하루 생각한 뒤 결정하는 습관을 들이세요.</p><div class="chips" style="justify-content:flex-start"><span>어울리는 일<b>영업 · 스포츠 · 창업 · 경찰·소방</b></span></div></div><div class="box"><h4>ESTP에게 주는 한마디</h4><p class="qd-adv">지금의 즐거움에 앞으로의 계획 하나를 더해 보세요.</p></div><div class="qd-nav"><a href="#t=INTP">← INTP</a><a href="#t=ESFP">ESFP →</a></div><a class="qd-go" href="/fortune/love/">무료로 MBTI 연애 운세 보기 →</a><button type="button" class="qd-back">MBTI 목록으로</button></article><article class="qd" id="slu-ESFP" hidden data-title="ESFP 성격·연애·궁합 총정리 | 셀렉 운세"><div class="qd-hero"><span class="ty">ESFP</span><h3 class="qd-n">무대를 밝히는 분위기 메이커</h3><p class="qd-sub">모험형 · 지금 이 순간을 경험하며 움직이는 유형</p></div><div class="box"><h4>ESFP 네 글자의 뜻</h4><dl class="lt"><dt>E</dt><dd><b>외향</b>사람들과 어울리며 에너지를 얻습니다</dd><dt>S</dt><dd><b>감각</b>지금 눈앞의 사실과 경험을 중요하게 봅니다</dd><dt>F</dt><dd><b>감정</b>사람의 마음과 관계를 먼저 생각합니다</dd><dt>P</dt><dd><b>인식</b>상황에 맞춰 유연하게 움직입니다</dd></dl></div><div class="box"><h4>ESFP 성격</h4><p class="t">밝고 다정해 어디서든 분위기를 살리는 사람입니다. 사람을 좋아하고 지금 이 순간을 즐길 줄 압니다. 다른 사람을 기쁘게 하는 데서 행복을 느낍니다.</p><div class="sw"><div><span>강점</span><p>친화력 · 긍정 에너지 · 센스</p></div><div><span>약점</span><p>계획 부족 · 지루함을 못 참음</p></div></div></div><div class="box"><h4>연애 스타일과 궁합</h4><p class="t">표현이 풍부하고 함께 있으면 즐거운 연인입니다. 데이트와 이벤트로 설렘을 만들어 줍니다. 즐거움만큼 서로의 미래 이야기도 나눠 보세요.</p><div class="mt"><span class="l">잘 맞는 유형</span><a href="#t=ISTJ">ISTJ · 원칙을 지키는 관리자</a><a href="#t=ISFJ">ISFJ · 곁을 지키는 수호자</a><a href="#t=ISTP">ISTP · 손으로 해결하는 장인</a></div><div class="mt bad"><span class="l">노력이 필요한 유형</span><a href="#t=ENFP">ENFP · 가능성을 찾는 활동가</a><a href="#t=ENFJ">ENFJ · 사람을 이끄는 선도자</a></div></div><div class="box"><h4>일과 돈 스타일</h4><p class="t">사람을 만나고 즐거움을 주는 일에서 능력이 빛납니다. 현장감 있는 일에 잘 맞습니다.</p><p class="t">즐거움에 쓰는 돈이 많습니다. 저축을 자동이체로 먼저 빼 두세요.</p><div class="chips" style="justify-content:flex-start"><span>어울리는 일<b>서비스 · 이벤트 · 방송 · 판매</b></span></div></div><div class="box"><h4>ESFP에게 주는 한마디</h4><p class="qd-adv">즐거운 오늘에 작은 저축 하나를 더해 보세요.</p></div><div class="qd-nav"><a href="#t=ESTP">← ESTP</a><a href="#t=ENFP">ENFP →</a></div><a class="qd-go" href="/fortune/love/">무료로 MBTI 연애 운세 보기 →</a><button type="button" class="qd-back">MBTI 목록으로</button></article><article class="qd" id="slu-ENFP" hidden data-title="ENFP 성격·연애·궁합 총정리 | 셀렉 운세"><div class="qd-hero"><span class="ty">ENFP</span><h3 class="qd-n">가능성을 찾는 활동가</h3><p class="qd-sub">이상형 · 의미와 사람의 마음을 중요하게 여기는 유형</p></div><div class="box"><h4>ENFP 네 글자의 뜻</h4><dl class="lt"><dt>E</dt><dd><b>외향</b>사람들과 어울리며 에너지를 얻습니다</dd><dt>N</dt><dd><b>직관</b>가능성과 숨은 의미를 먼저 봅니다</dd><dt>F</dt><dd><b>감정</b>사람의 마음과 관계를 먼저 생각합니다</dd><dt>P</dt><dd><b>인식</b>상황에 맞춰 유연하게 움직입니다</dd></dl></div><div class="box"><h4>ENFP 성격</h4><p class="t">열정과 아이디어가 넘치는 사람입니다. 새로운 가능성을 보면 가슴이 뛰고, 사람들에게 따뜻한 에너지를 나눠 줍니다. 자유롭고 호기심이 많습니다.</p><div class="sw"><div><span>강점</span><p>열정 · 창의력 · 친화력</p></div><div><span>약점</span><p>산만함 · 마무리가 약함</p></div></div></div><div class="box"><h4>연애 스타일과 궁합</h4><p class="t">설렘과 깊은 대화를 모두 원하는 연애를 합니다. 상대의 장점을 발견하고 응원하는 연인입니다. 처음의 열정이 식지 않도록 작은 약속을 꾸준히 지켜 주세요.</p><div class="mt"><span class="l">잘 맞는 유형</span><a href="#t=INTJ">INTJ · 멀리 보는 전략가</a><a href="#t=INFJ">INFJ · 깊이 보는 조언자</a><a href="#t=INTP">INTP · 호기심 많은 사색가</a></div><div class="mt bad"><span class="l">노력이 필요한 유형</span><a href="#t=ESFP">ESFP · 무대를 밝히는 분위기 메이커</a><a href="#t=ESFJ">ESFJ · 모두를 챙기는 사교가</a></div></div><div class="box"><h4>일과 돈 스타일</h4><p class="t">새로운 아이디어를 내고 사람을 연결하는 일에서 빛납니다. 반복적인 일보다 변화가 있는 일이 잘 맞습니다.</p><p class="t">관심이 생기면 바로 씁니다. 사고 싶은 목록을 일주일 묵혀 두는 습관이 도움이 됩니다.</p><div class="chips" style="justify-content:flex-start"><span>어울리는 일<b>마케팅 · 기획 · 콘텐츠 · 교육</b></span></div></div><div class="box"><h4>ENFP에게 주는 한마디</h4><p class="qd-adv">벌여 둔 일 중 하나를 끝까지 마무리해 보세요.</p></div><div class="qd-nav"><a href="#t=ESFP">← ESFP</a><a href="#t=ENTP">ENTP →</a></div><a class="qd-go" href="/fortune/love/">무료로 MBTI 연애 운세 보기 →</a><button type="button" class="qd-back">MBTI 목록으로</button></article><article class="qd" id="slu-ENTP" hidden data-title="ENTP 성격·연애·궁합 총정리 | 셀렉 운세"><div class="qd-hero"><span class="ty">ENTP</span><h3 class="qd-n">질문하는 발명가</h3><p class="qd-sub">탐구형 · 논리와 전략으로 세상을 이해하는 유형</p></div><div class="box"><h4>ENTP 네 글자의 뜻</h4><dl class="lt"><dt>E</dt><dd><b>외향</b>사람들과 어울리며 에너지를 얻습니다</dd><dt>N</dt><dd><b>직관</b>가능성과 숨은 의미를 먼저 봅니다</dd><dt>T</dt><dd><b>사고</b>논리와 원칙으로 판단합니다</dd><dt>P</dt><dd><b>인식</b>상황에 맞춰 유연하게 움직입니다</dd></dl></div><div class="box"><h4>ENTP 성격</h4><p class="t">재치 있고 아이디어가 번뜩이는 사람입니다. 당연한 것에 질문을 던지고, 토론과 새로운 도전을 즐깁니다. 틀을 깨는 생각에 강합니다.</p><div class="sw"><div><span>강점</span><p>창의력 · 말솜씨 · 도전 정신</p></div><div><span>약점</span><p>논쟁을 즐김 · 쉽게 싫증 냄</p></div></div></div><div class="box"><h4>연애 스타일과 궁합</h4><p class="t">대화가 재미있고 지적인 자극을 주는 사람에게 끌립니다. 함께 새로운 것을 시도하는 연애를 좋아합니다. 이기려는 말보다 공감하는 말을 먼저 건네 보세요.</p><div class="mt"><span class="l">잘 맞는 유형</span><a href="#t=INFJ">INFJ · 깊이 보는 조언자</a><a href="#t=INTJ">INTJ · 멀리 보는 전략가</a><a href="#t=INFP">INFP · 마음을 지키는 이상주의자</a></div><div class="mt bad"><span class="l">노력이 필요한 유형</span><a href="#t=ESTP">ESTP · 지금을 즐기는 해결사</a><a href="#t=ESTJ">ESTJ · 일을 이끄는 지휘관</a></div></div><div class="box"><h4>일과 돈 스타일</h4><p class="t">새로운 사업, 기획, 문제 해결처럼 변화가 큰 일에서 실력을 발휘합니다.</p><p class="t">새로운 아이디어에 과감히 투자합니다. 한 번에 한 가지씩 시험해 보세요.</p><div class="chips" style="justify-content:flex-start"><span>어울리는 일<b>창업 · 컨설팅 · 기획 · 변호사</b></span></div></div><div class="box"><h4>ENTP에게 주는 한마디</h4><p class="qd-adv">번뜩이는 생각을 끝까지 이어 갈 짝을 찾아보세요.</p></div><div class="qd-nav"><a href="#t=ENFP">← ENFP</a><a href="#t=ESTJ">ESTJ →</a></div><a class="qd-go" href="/fortune/love/">무료로 MBTI 연애 운세 보기 →</a><button type="button" class="qd-back">MBTI 목록으로</button></article><article class="qd" id="slu-ESTJ" hidden data-title="ESTJ 성격·연애·궁합 총정리 | 셀렉 운세"><div class="qd-hero"><span class="ty">ESTJ</span><h3 class="qd-n">일을 이끄는 지휘관</h3><p class="qd-sub">수호형 · 책임과 질서로 주변을 지키는 유형</p></div><div class="box"><h4>ESTJ 네 글자의 뜻</h4><dl class="lt"><dt>E</dt><dd><b>외향</b>사람들과 어울리며 에너지를 얻습니다</dd><dt>S</dt><dd><b>감각</b>지금 눈앞의 사실과 경험을 중요하게 봅니다</dd><dt>T</dt><dd><b>사고</b>논리와 원칙으로 판단합니다</dd><dt>J</dt><dd><b>판단</b>계획을 세우고 정리된 것을 좋아합니다</dd></dl></div><div class="box"><h4>ESTJ 성격</h4><p class="t">체계적이고 추진력 있는 리더입니다. 목표를 세우고 사람과 일을 효율적으로 정리합니다. 책임감이 강하고 결과로 말합니다.</p><div class="sw"><div><span>강점</span><p>리더십 · 실행력 · 책임감</p></div><div><span>약점</span><p>고집 · 감정을 놓침</p></div></div></div><div class="box"><h4>연애 스타일과 궁합</h4><p class="t">믿음직하고 책임감 있는 연인입니다. 계획을 세워 상대를 챙기고 약속을 지킵니다. 효율보다 마음을 먼저 들어 주면 관계가 더 따뜻해집니다.</p><div class="mt"><span class="l">잘 맞는 유형</span><a href="#t=ISFP">ISFP · 감성을 그리는 예술가</a><a href="#t=ISTP">ISTP · 손으로 해결하는 장인</a><a href="#t=ISFJ">ISFJ · 곁을 지키는 수호자</a></div><div class="mt bad"><span class="l">노력이 필요한 유형</span><a href="#t=ENTJ">ENTJ · 큰 판을 짜는 리더</a><a href="#t=ENTP">ENTP · 질문하는 발명가</a></div></div><div class="box"><h4>일과 돈 스타일</h4><p class="t">조직을 이끌고 일을 체계화하는 데 탁월합니다. 성과가 분명한 일에서 인정받습니다.</p><p class="t">계획적으로 모으고 투자합니다. 가족과 쉬는 데 쓰는 돈도 아끼지 마세요.</p><div class="chips" style="justify-content:flex-start"><span>어울리는 일<b>경영 · 관리직 · 군인·경찰 · 금융</b></span></div></div><div class="box"><h4>ESTJ에게 주는 한마디</h4><p class="qd-adv">정답을 말하기 전에 상대의 이야기를 끝까지 들어 보세요.</p></div><div class="qd-nav"><a href="#t=ENTP">← ENTP</a><a href="#t=ESFJ">ESFJ →</a></div><a class="qd-go" href="/fortune/love/">무료로 MBTI 연애 운세 보기 →</a><button type="button" class="qd-back">MBTI 목록으로</button></article><article class="qd" id="slu-ESFJ" hidden data-title="ESFJ 성격·연애·궁합 총정리 | 셀렉 운세"><div class="qd-hero"><span class="ty">ESFJ</span><h3 class="qd-n">모두를 챙기는 사교가</h3><p class="qd-sub">수호형 · 책임과 질서로 주변을 지키는 유형</p></div><div class="box"><h4>ESFJ 네 글자의 뜻</h4><dl class="lt"><dt>E</dt><dd><b>외향</b>사람들과 어울리며 에너지를 얻습니다</dd><dt>S</dt><dd><b>감각</b>지금 눈앞의 사실과 경험을 중요하게 봅니다</dd><dt>F</dt><dd><b>감정</b>사람의 마음과 관계를 먼저 생각합니다</dd><dt>J</dt><dd><b>판단</b>계획을 세우고 정리된 것을 좋아합니다</dd></dl></div><div class="box"><h4>ESFJ 성격</h4><p class="t">사람을 좋아하고 분위기를 따뜻하게 만드는 사람입니다. 주변 사람의 기분과 필요를 잘 살피고, 함께하는 자리를 소중히 여깁니다.</p><div class="sw"><div><span>강점</span><p>배려 · 사교성 · 협동심</p></div><div><span>약점</span><p>남의 시선을 신경 씀 · 거절을 못 함</p></div></div></div><div class="box"><h4>연애 스타일과 궁합</h4><p class="t">다정하고 헌신적인 연인입니다. 기념일과 작은 이벤트로 사랑을 표현하고, 주변의 인정을 받는 관계를 원합니다. 남의 시선보다 둘의 마음에 집중하면 더 편안해집니다.</p><div class="mt"><span class="l">잘 맞는 유형</span><a href="#t=ISTP">ISTP · 손으로 해결하는 장인</a><a href="#t=ISFP">ISFP · 감성을 그리는 예술가</a><a href="#t=ISTJ">ISTJ · 원칙을 지키는 관리자</a></div><div class="mt bad"><span class="l">노력이 필요한 유형</span><a href="#t=ENFJ">ENFJ · 사람을 이끄는 선도자</a><a href="#t=ENFP">ENFP · 가능성을 찾는 활동가</a></div></div><div class="box"><h4>일과 돈 스타일</h4><p class="t">사람을 돌보고 팀을 하나로 묶는 일에 강합니다. 서비스와 교육 분야에서 신뢰를 얻습니다.</p><p class="t">선물과 모임 지출이 많습니다. 경조사 예산을 미리 정해 두세요.</p><div class="chips" style="justify-content:flex-start"><span>어울리는 일<b>교사 · 간호 · 인사 · 서비스</b></span></div></div><div class="box"><h4>ESFJ에게 주는 한마디</h4><p class="qd-adv">모두를 챙기느라 지친 나를 오늘은 먼저 챙기세요.</p></div><div class="qd-nav"><a href="#t=ESTJ">← ESTJ</a><a href="#t=ENFJ">ENFJ →</a></div><a class="qd-go" href="/fortune/love/">무료로 MBTI 연애 운세 보기 →</a><button type="button" class="qd-back">MBTI 목록으로</button></article><article class="qd" id="slu-ENFJ" hidden data-title="ENFJ 성격·연애·궁합 총정리 | 셀렉 운세"><div class="qd-hero"><span class="ty">ENFJ</span><h3 class="qd-n">사람을 이끄는 선도자</h3><p class="qd-sub">이상형 · 의미와 사람의 마음을 중요하게 여기는 유형</p></div><div class="box"><h4>ENFJ 네 글자의 뜻</h4><dl class="lt"><dt>E</dt><dd><b>외향</b>사람들과 어울리며 에너지를 얻습니다</dd><dt>N</dt><dd><b>직관</b>가능성과 숨은 의미를 먼저 봅니다</dd><dt>F</dt><dd><b>감정</b>사람의 마음과 관계를 먼저 생각합니다</dd><dt>J</dt><dd><b>판단</b>계획을 세우고 정리된 것을 좋아합니다</dd></dl></div><div class="box"><h4>ENFJ 성격</h4><p class="t">사람의 가능성을 믿고 이끌어 주는 따뜻한 리더입니다. 말에 힘이 있고, 다른 사람의 성장을 돕는 데서 보람을 느낍니다.</p><div class="sw"><div><span>강점</span><p>공감 · 리더십 · 소통력</p></div><div><span>약점</span><p>지나친 책임감 · 거절을 못 함</p></div></div></div><div class="box"><h4>연애 스타일과 궁합</h4><p class="t">상대를 깊이 아끼고 성장을 응원하는 연인입니다. 함께 미래를 그리는 진지한 관계를 원합니다. 상대를 바꾸려 하기보다 있는 그대로 받아들이는 여유가 필요합니다.</p><div class="mt"><span class="l">잘 맞는 유형</span><a href="#t=INFP">INFP · 마음을 지키는 이상주의자</a><a href="#t=INTP">INTP · 호기심 많은 사색가</a><a href="#t=INTJ">INTJ · 멀리 보는 전략가</a></div><div class="mt bad"><span class="l">노력이 필요한 유형</span><a href="#t=ESFJ">ESFJ · 모두를 챙기는 사교가</a><a href="#t=ESFP">ESFP · 무대를 밝히는 분위기 메이커</a></div></div><div class="box"><h4>일과 돈 스타일</h4><p class="t">사람을 이끌고 마음을 움직이는 일에서 빛납니다. 교육, 코칭, 조직 운영에 강합니다.</p><p class="t">다른 사람을 위해 쓰는 돈이 많습니다. 나를 위한 저축을 먼저 챙기세요.</p><div class="chips" style="justify-content:flex-start"><span>어울리는 일<b>교육 · 코칭 · 홍보 · 인사</b></span></div></div><div class="box"><h4>ENFJ에게 주는 한마디</h4><p class="qd-adv">모두의 기대보다 내 마음의 목소리를 먼저 들어 보세요.</p></div><div class="qd-nav"><a href="#t=ESFJ">← ESFJ</a><a href="#t=ENTJ">ENTJ →</a></div><a class="qd-go" href="/fortune/love/">무료로 MBTI 연애 운세 보기 →</a><button type="button" class="qd-back">MBTI 목록으로</button></article><article class="qd" id="slu-ENTJ" hidden data-title="ENTJ 성격·연애·궁합 총정리 | 셀렉 운세"><div class="qd-hero"><span class="ty">ENTJ</span><h3 class="qd-n">큰 판을 짜는 리더</h3><p class="qd-sub">탐구형 · 논리와 전략으로 세상을 이해하는 유형</p></div><div class="box"><h4>ENTJ 네 글자의 뜻</h4><dl class="lt"><dt>E</dt><dd><b>외향</b>사람들과 어울리며 에너지를 얻습니다</dd><dt>N</dt><dd><b>직관</b>가능성과 숨은 의미를 먼저 봅니다</dd><dt>T</dt><dd><b>사고</b>논리와 원칙으로 판단합니다</dd><dt>J</dt><dd><b>판단</b>계획을 세우고 정리된 것을 좋아합니다</dd></dl></div><div class="box"><h4>ENTJ 성격</h4><p class="t">목표를 향해 거침없이 나아가는 타고난 리더입니다. 큰 그림을 그리고 사람과 자원을 효율적으로 움직입니다. 도전과 성취에서 에너지를 얻습니다.</p><div class="sw"><div><span>강점</span><p>결단력 · 추진력 · 전략</p></div><div><span>약점</span><p>성급함 · 냉정해 보임</p></div></div></div><div class="box"><h4>연애 스타일과 궁합</h4><p class="t">함께 성장할 수 있는 당당한 상대에게 끌립니다. 관계에서도 계획과 미래를 중요하게 여깁니다. 일처럼 대하지 말고 감정을 나누는 시간을 따로 만들어 주세요.</p><div class="mt"><span class="l">잘 맞는 유형</span><a href="#t=INFP">INFP · 마음을 지키는 이상주의자</a><a href="#t=INTP">INTP · 호기심 많은 사색가</a><a href="#t=INFJ">INFJ · 깊이 보는 조언자</a></div><div class="mt bad"><span class="l">노력이 필요한 유형</span><a href="#t=ESTJ">ESTJ · 일을 이끄는 지휘관</a><a href="#t=ESTP">ESTP · 지금을 즐기는 해결사</a></div></div><div class="box"><h4>일과 돈 스타일</h4><p class="t">조직을 이끌고 큰 프로젝트를 추진하는 일에서 탁월합니다. 경쟁이 있는 환경에서 더 강해집니다.</p><p class="t">투자와 자산 관리에 적극적입니다. 무리한 확장은 한 번 더 점검하세요.</p><div class="chips" style="justify-content:flex-start"><span>어울리는 일<b>경영 · 창업 · 컨설팅 · 법조</b></span></div></div><div class="box"><h4>ENTJ에게 주는 한마디</h4><p class="qd-adv">속도를 잠시 늦추고 곁의 사람과 보폭을 맞춰 보세요.</p></div><div class="qd-nav"><a href="#t=ENFJ">← ENFJ</a><a href="#t=ISTJ">ISTJ →</a></div><a class="qd-go" href="/fortune/love/">무료로 MBTI 연애 운세 보기 →</a><button type="button" class="qd-back">MBTI 목록으로</button></article>
+  <p class="disc">재미와 참고를 위한 콘텐츠입니다. 사람의 성격과 관계는 별자리나 유형 하나로 정해지지 않습니다.</p>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "MBTI 네 글자는 무엇을 뜻하나요?", "acceptedAnswer": {"@type": "Answer", "text": "MBTI는 에너지 방향(외향 E·내향 I), 정보를 받아들이는 방식(감각 S·직관 N), 판단 기준(사고 T·감정 F), 생활 방식(판단 J·인식 P) 네 가지를 조합한 16가지 성격 유형입니다."}}, {"@type": "Question", "name": "MBTI 궁합은 어떻게 보나요?", "acceptedAnswer": {"@type": "Answer", "text": "셀렉 운세는 네 글자의 같고 다름과 서로 끌리는 조합을 함께 보고 궁합을 풀이합니다. 궁합이 낮게 나와도 서로의 차이를 알면 오히려 배울 점이 많은 사이가 될 수 있습니다."}}, {"@type": "Question", "name": "MBTI는 바뀔 수도 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "상황과 나이, 환경에 따라 검사 결과가 달라지기도 합니다. 유형은 나를 이해하는 참고로 보고, 한 사람을 네 글자로 단정하지 않는 것이 좋습니다."}}, {"@type": "Question", "name": "셀렉 운세 MBTI 연애 운세는 무료인가요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 만남, 연애, 결혼까지 MBTI 연애 운세와 MBTI 궁합을 모두 무료로, 회원가입 없이 볼 수 있습니다."}}]}</script>
+</section>
+<div class="cx-dock" id="cx-dock"><div id="cx-chips"></div>
+<form id="cx-f" autocomplete="off"><input id="cx-in" type="text" aria-label="메시지" autocomplete="off"><button id="cx-send" type="submit">보내기</button></form>
+<p class="cx-note">재미로 보는 콘텐츠입니다. 입력한 정보는 서버로 보내지 않습니다.</p></div>
+</div>
+<script>
+/* ===== 셀렉링크 운세 공통 엔진: 사주 계산 · 입력 폼 · 저장 ===== */
+var SLX = (function(){
+  var X = {};
+  X.ST = ['갑','을','병','정','무','기','경','신','임','계'];
+  X.STH = ['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'];
+  X.BR = ['자','축','인','묘','진','사','오','미','신','유','술','해'];
+  X.BRH = ['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
+  X.EL = ['목','화','토','금','수'];
+  X.ELH = ['木','火','土','金','水'];
+  X.BR_EL = [4,2,0,0,2,1,1,2,3,3,2,4];
+  X.BR_MAIN = [9,5,0,1,4,2,3,5,6,7,4,8];
+  X.DDI = ['쥐','소','범','토끼','용','뱀','말','양','원숭이','닭','개','돼지'];
+  X.SIGNS = ['양자리','황소자리','쌍둥이자리','게자리','사자자리','처녀자리','천칭자리','전갈자리','사수자리','염소자리','물병자리','물고기자리'];
+  X.MBTIS = ['ISTJ','ISFJ','INFJ','INTJ','ISTP','ISFP','INFP','INTP','ESTP','ESFP','ENFP','ENTP','ESTJ','ESFJ','ENFJ','ENTJ'];
+  X.HOURS = ['모름','자시 (23:30~01:29)','축시 (01:30~03:29)','인시 (03:30~05:29)','묘시 (05:30~07:29)','진시 (07:30~09:29)','사시 (09:30~11:29)','오시 (11:30~13:29)','미시 (13:30~15:29)','신시 (15:30~17:29)','유시 (17:30~19:29)','술시 (19:30~21:29)','해시 (21:30~23:29)'];
+  X.TG_SCORE = {'정관':10,'정인':9,'정재':8,'식신':8,'편재':6,'편인':4,'비견':3,'상관':1,'편관':-1,'겁재':-2};
+
+  X.$ = function(id){ return document.getElementById(id); };
+  X.esc = function(t){ var d=document.createElement('div'); d.textContent = t==null?'':String(t); return d.innerHTML; };
+  X.clamp = function(v,lo,hi){ return Math.max(lo==null?45:lo, Math.min(hi==null?95:hi, Math.round(v))); };
+
+  /* 날짜 */
+  X.todayKST = function(){
+    try{ var s=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul'}).format(new Date()).split('-'); return {y:+s[0],m:+s[1],d:+s[2]}; }
+    catch(e){ var d=new Date(); return {y:d.getFullYear(),m:d.getMonth()+1,d:d.getDate()}; }
+  };
+  X.dateKey = function(s){ return s.y+'-'+(s.m<10?'0':'')+s.m+'-'+(s.d<10?'0':'')+s.d; };
+  X.validSolar = function(y,m,d){ var t=new Date(Date.UTC(y,m-1,d)); return t.getUTCFullYear()===y&&t.getUTCMonth()===m-1&&t.getUTCDate()===d; };
+  X.toSolar = function(y,m,d,lunar,leap){
+    if (!lunar) return X.validSolar(y,m,d)?{y:y,m:m,d:d}:null;
+    if (typeof KoreanLunarCalendar==='undefined') return 'nolib';
+    var c=new KoreanLunarCalendar(); if(!c.setLunarDate(y,m,d,!!leap)) return null;
+    var s=c.getSolarCalendar(); return {y:s.year,m:s.month,d:s.day};
+  };
+  X.dayIndex = function(s){ var diff=Math.round((Date.UTC(s.y,s.m-1,s.d)-Date.UTC(2000,0,1))/86400000); return ((54+diff)%60+60)%60; }; /* 2000-01-01 = 戊午 */
+  X.dayPillar = function(s){ var i=X.dayIndex(s); return [i%10, i%12]; };
+  var TERM_DAY = [6,4,6,5,6,6,7,8,8,8,7,7];   /* 절기 시작일 평균값 (하루 차이 날 수 있음) */
+  X.sajuYear = function(s){ return (s.m<2 || (s.m===2 && s.d<4)) ? s.y-1 : s.y; };
+  X.pillars = function(s, hourIdx){
+    var sy = X.sajuYear(s), yS=((sy-4)%10+10)%10, yB=((sy-4)%12+12)%12;
+    var mB = s.d>=TERM_DAY[s.m-1] ? s.m%12 : (s.m+11)%12;
+    var mS = ((yS%5)*2 + 2 + (mB-2+12)%12) % 10;
+    var dp = X.dayPillar(s);
+    var p = {y:[yS,yB], m:[mS,mB], d:dp, sajuYear:sy};
+    if (hourIdx!=null && hourIdx>=0) p.h = [((dp[0]%5)*2 + hourIdx)%10, hourIdx];
+    return p;
+  };
+  X.monthPillarOf = function(s){ return X.pillars(s,-1).m; };
+  X.elCount = function(p){
+    var cnt=[0,0,0,0,0], ch=[p.y,p.m,p.d]; if (p.h) ch.push(p.h);
+    ch.forEach(function(c){ cnt[Math.floor(c[0]/2)]++; cnt[X.BR_EL[c[1]]]++; });
+    return cnt;
+  };
+  X.tenGod = function(me, other){
+    var a=Math.floor(me/2), b=Math.floor(other/2), same=(me%2)===(other%2), r=(b-a+5)%5;
+    return [['비견','겁재'],['식신','상관'],['편재','정재'],['편관','정관'],['편인','정인']][r][same?0:1];
+  };
+  X.TG_GROUP = {'비견':'비겁','겁재':'비겁','식신':'식상','상관':'식상','편재':'재성','정재':'재성','편관':'관성','정관':'관성','편인':'인성','정인':'인성'};
+  X.rel = function(x, y){
+    var pair=[x,y].sort(function(a,b){return a-b;}).join('-');
+    if ({'0-6':1,'1-7':1,'2-8':1,'3-9':1,'4-10':1,'5-11':1}[pair]) return '충';
+    if ({'0-1':1,'2-11':1,'3-10':1,'4-9':1,'5-8':1,'6-7':1}[pair]) return '합';
+    var SAM=[[8,0,4],[2,6,10],[11,3,7],[5,9,1]];
+    for (var i=0;i<SAM.length;i++) if (x!==y && SAM[i].indexOf(x)>-1 && SAM[i].indexOf(y)>-1) return '합';
+    if ({'0-7':1,'1-6':1,'2-5':1,'3-4':1,'8-11':1,'9-10':1}[pair]) return '해';
+    if ({'1-10':1,'7-10':1}[pair] || (x===y && [4,6,9,11].indexOf(x)>-1)) return '형';
+    return '';
+  };
+  X.stemRel = function(a, b){   /* 두 천간의 관계 */
+    if (Math.abs(a-b)===5) return '합';
+    var ea=Math.floor(a/2), eb=Math.floor(b/2);
+    if (ea===eb) return '같음';
+    if ((ea+1)%5===eb || (eb+1)%5===ea) return '생';
+    return '극';
+  };
+  X.signIdx = function(s){
+    var md=s.m*100+s.d;
+    if (md>=321&&md<=419) return 0; if (md>=420&&md<=520) return 1; if (md>=521&&md<=621) return 2;
+    if (md>=622&&md<=722) return 3; if (md>=723&&md<=822) return 4; if (md>=823&&md<=922) return 5;
+    if (md>=923&&md<=1022) return 6; if (md>=1023&&md<=1121) return 7; if (md>=1122&&md<=1221) return 8;
+    if (md>=1222||md<=119) return 9; if (md>=120&&md<=218) return 10; return 11;
+  };
+  X.ddiIdx = function(y){ return ((y-4)%12+12)%12; };
+  X.ilganName = function(stem){ return X.ST[stem] + X.EL[Math.floor(stem/2)]; };
+
+  /* 저장 */
+  X.load = function(key){ try{ return JSON.parse(localStorage.getItem(key)); }catch(e){ return null; } };
+  X.save = function(key, v){ try{ localStorage.setItem(key, JSON.stringify(v)); }catch(e){} };
+  X.remove = function(key){ try{ localStorage.removeItem(key); }catch(e){} };
+  X.PROFILE_KEY = 'sl_fortune_profile_v1';
+
+  /* 저장한 사람: 결과를 본 사람을 이 브라우저에 최대 8명까지 기억해 두고, 입력란 위에서 눌러 바로 불러옵니다 */
+  X.PEOPLE_KEY = 'sl_fortune_people_v1'; X.PEOPLE_MAX = 8;
+  X.people = function(){ var a=X.load(X.PEOPLE_KEY); return (a&&a.length)?a.filter(function(p){ return p&&p.solar&&p.gender&&p.y; }):[]; };
+  X.personKey = function(p){ return [String(p.name||'').trim(),p.cal||'solar',p.leap?1:0,p.y,p.m,p.d,(p.hour==null?-1:p.hour),p.gender].join('|'); };
+  X.peopleAdd = function(p){ if (!p||!p.solar) return; var k=X.personKey(p), a=X.people().filter(function(x){ return X.personKey(x)!==k; });
+    a.unshift({name:String(p.name||'').trim(),cal:p.cal||'solar',leap:!!p.leap,y:p.y,m:p.m,d:p.d,hour:(p.hour==null?-1:p.hour),gender:p.gender,mbti:p.mbti||'',solar:p.solar});
+    X.save(X.PEOPLE_KEY, a.slice(0,X.PEOPLE_MAX)); X.pplRefresh(); };
+  X.peopleDel = function(k){ X.save(X.PEOPLE_KEY, X.people().filter(function(x){ return X.personKey(x)!==k; })); X.pplRefresh(); };
+  X._ppl = [];   /* 화면에 있는 '저장한 사람' 줄들 */
+  X.pplRefresh = function(){ X._ppl.forEach(function(f){ f(); }); };
+  X.personLabel = function(p){ return String(p.name||'').trim() || ((p.cal==='lunar'?'음력 ':'')+p.y+'.'+p.m+'.'+p.d+'생'); };
+  X.personSub = function(p){ return (p.cal==='lunar'?'음 ':'')+p.y+'.'+p.m+'.'+p.d+' · '+(p.gender==='M'?'남성':'여성')+(p.mbti?' · '+p.mbti:''); };
+  X._pplRefreshBound = false;
+
+  X.summary = function(p){
+    var s=p.solar, sy=X.sajuYear(s), dp=X.dayPillar(s);
+    return (p.name ? p.name + ' · ' : '') + String(sy).slice(2) + '년생 ' + X.DDI[X.ddiIdx(sy)] + '띠 · ' + X.SIGNS[X.signIdx(s)] + ' · ' + X.ilganName(dp[0]) + ' 일간' + (p.mbti ? ' · ' + p.mbti : '');
+  };
+
+  /* 입력 폼: container 안에 폼을 만들고 값을 읽고 쓰는 함수를 돌려줍니다 */
+  X.form = function(container, pre, opts){
+    opts = opts || {};
+    var h = '<div class="ppl" id="'+pre+'-ppl" hidden></div>';
+    var mbtiOpen = true;   /* MBTI는 접지 않고 바로 보여 줍니다 */
+    var nameH = '<label class="f" for="'+pre+'-name">'+(opts.nameLabel||'이름 또는 닉네임 (선택)')+'</label><input type="text" id="'+pre+'-name" maxlength="12" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="'+(opts.placeholder||'예: 셀렉')+'">';
+    var mbtiH = '<label class="f" for="'+pre+'-mbti">MBTI'+(opts.mbtiRequired?'':' (선택)')+'</label><select id="'+pre+'-mbti"></select><div class="err" id="'+pre+'-errm"></div>';
+    h += nameH;
+    h += '<label class="f">생년월일</label><div style="margin-bottom:8px"><span class="seg seg2" role="group" aria-label="양력 음력 선택" id="'+pre+'-cal"><button type="button" data-v="solar" aria-pressed="true">양력</button><button type="button" data-v="lunar" aria-pressed="false">음력</button></span><label class="check" id="'+pre+'-leapw" hidden><input type="checkbox" id="'+pre+'-leap"> 윤달</label></div>';
+    h += '<div class="row"><select id="'+pre+'-y" aria-label="태어난 해"></select><select id="'+pre+'-m" aria-label="태어난 달"></select><select id="'+pre+'-d" aria-label="태어난 날"></select></div><div class="err" id="'+pre+'-errd"></div>';
+    h += '<p class="f-hint" id="'+pre+'-hint">생년월일을 고르면 다음 항목이 나타나요.</p>';
+    h += '<div class="f-rest" id="'+pre+'-rest" hidden>';
+    h += '<label class="f" for="'+pre+'-h">태어난 시간</label><div class="hrow"><select id="'+pre+'-h"></select><button type="button" class="hunk" id="'+pre+'-hunk" aria-pressed="false">모름</button></div>';
+    h += '<label class="f">성별</label><span class="seg seg2" role="group" aria-label="성별 선택" id="'+pre+'-g"><button type="button" data-v="F" aria-pressed="false">여성</button><button type="button" data-v="M" aria-pressed="false">남성</button></span><div class="err" id="'+pre+'-errg"></div>';
+    if (mbtiOpen) h += mbtiH;
+    if (!mbtiOpen) h += '<button type="button" class="f-opt" id="'+pre+'-optb" aria-expanded="false">MBTI 더하기 <small>(선택)</small></button><div class="f-optbox" id="'+pre+'-opt" hidden>'+mbtiH+'</div>';
+    h += '</div>';
+    container.innerHTML = h;
+    var $ = function(s){ return X.$(pre+'-'+s); };
+    var cal='solar', g='';
+    function opt(sel,v,t){ var o=document.createElement('option'); o.value=v; o.textContent=t; sel.appendChild(o); }
+    var ty = X.todayKST().y;
+    opt($('y'),'','년'); for (var y=ty;y>=1930;y--) opt($('y'),y,y+'년');
+    opt($('m'),'','월'); for (var m=1;m<=12;m++) opt($('m'),m,m+'월');
+    opt($('d'),'','일'); for (var d=1;d<=31;d++) opt($('d'),d,d+'일');
+    for (var i=0;i<X.HOURS.length;i++) opt($('h'),i-1,X.HOURS[i]);
+    opt($('mbti'),'',opts.mbtiRequired?'MBTI 선택':'선택 안 함'); X.MBTIS.forEach(function(t){ opt($('mbti'),t,t); });
+    function seg(box,v){ var bs=box.querySelectorAll('button'); for (var i=0;i<bs.length;i++) bs[i].setAttribute('aria-pressed', bs[i].getAttribute('data-v')===v?'true':'false'); }
+    $('cal').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; cal=b.getAttribute('data-v'); seg(this,cal); $('leapw').hidden=cal!=='lunar'; $('errd').textContent=''; });
+    $('g').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; g=b.getAttribute('data-v'); seg(this,g); $('errg').textContent=''; });
+    ['y','m','d'].forEach(function(k){ $(k).addEventListener('change',function(){ $('errd').textContent=''; }); });
+    $('mbti').addEventListener('change',function(){ $('errm').textContent=''; });
+    /* 한 단계씩: 생년월일을 다 고르면 시간·성별이 나타납니다 */
+    function reveal(){ if ($('rest').hidden){ $('rest').hidden=false; $('hint').hidden=true; } }
+    function openOpt(o){ if (!$('opt')) return; $('opt').hidden=!o; $('optb').setAttribute('aria-expanded', o?'true':'false'); $('optb').classList.toggle('on',o); }
+    function hunkSet(on){ $('hunk').setAttribute('aria-pressed', on?'true':'false'); if (on) $('h').value='-1'; $('h').classList.toggle('dim', on); }
+    ['y','m','d'].forEach(function(k){ $(k).addEventListener('change',function(){ if ($('y').value&&$('m').value&&$('d').value) reveal(); }); });
+    $('hunk').addEventListener('click', function(){ hunkSet(this.getAttribute('aria-pressed')!=='true'); });
+    $('h').addEventListener('change', function(){ hunkSet(this.value==='-1' && $('hunk').getAttribute('aria-pressed')==='true'); });
+    if ($('optb')) $('optb').addEventListener('click', function(){ openOpt($('opt').hidden); });
+    /* 저장한 사람 줄 */
+    var pplBox=$('ppl'), pplSel='';
+    function pplDraw(){
+      var a=X.people(); pplBox.hidden=!a.length; if (!a.length){ pplBox.innerHTML=''; return; }
+      pplBox.innerHTML='<div class="ppl-h"><span>저장한 사람</span><small>누르면 바로 채워집니다</small></div><div class="ppl-list">'+a.map(function(p){ var k=X.personKey(p);
+        return '<span class="ppl-item"><button type="button" class="ppl-pick" data-k="'+X.esc(k)+'" aria-pressed="'+(k===pplSel?'true':'false')+'"><b>'+X.esc(X.personLabel(p))+'</b><small>'+X.esc(X.personSub(p))+'</small></button><button type="button" class="ppl-del" data-k="'+X.esc(k)+'" aria-label="'+X.esc(X.personLabel(p))+' 지우기">×</button></span>'; }).join('')+'</div>';
+    }
+    pplBox.addEventListener('click', function(e){
+      var d=e.target.closest('.ppl-del'); if (d){ var dk=d.getAttribute('data-k'); if (dk===pplSel) pplSel=''; X.peopleDel(dk); return; }
+      var b=e.target.closest('.ppl-pick'); if (!b) return; var k=b.getAttribute('data-k'), p=X.people().filter(function(x){ return X.personKey(x)===k; })[0]; if (!p) return;
+      pplSel=k; api.write(p); container.querySelectorAll('.err').forEach(function(x){ x.textContent=''; }); pplDraw();
+    });
+    X._ppl.push(pplDraw); pplDraw();
+    if (!X._pplRefreshBound){ X._pplRefreshBound=true;   /* ↻ 새로고침을 누르면 저장한 사람도 함께 지웁니다 (개인정보 안내와 같게) */
+      document.addEventListener('click', function(e){ var r=e.target.closest&&e.target.closest('[id$="-refresh"]'); if (r){ X.remove(X.PEOPLE_KEY); X.pplRefresh(); } }, true); }
+    var api = {
+      read: function(){
+        var y=+$('y').value, m=+$('m').value, d=+$('d').value, ok=true, sol=null;
+        if (!y||!m||!d){ $('errd').textContent='생년월일을 모두 선택해 주십시오.'; ok=false; }
+        else {
+          sol = X.toSolar(y,m,d,cal==='lunar',$('leap').checked);
+          if (sol==='nolib'){ $('errd').textContent='음력 변환 기능을 불러오지 못했습니다. 새로고침 후 다시 시도해 주십시오.'; ok=false; }
+          else if (!sol){ $('errd').textContent = cal==='lunar' ? '없는 음력 날짜입니다. 윤달 여부를 확인해 주십시오.' : '없는 날짜입니다. 다시 확인해 주십시오.'; ok=false; }
+        }
+        if (!g){ $('errg').textContent='성별을 선택해 주십시오.'; ok=false; }
+        if (opts.mbtiRequired && !$('mbti').value){ $('errm').textContent='MBTI를 선택해 주십시오.'; ok=false; }
+        if (!ok){ reveal(); var e=container.querySelector('.err:not(:empty)'); if (e) e.scrollIntoView({block:'center',behavior:'smooth'}); return null; }
+        var res={name:$('name').value.trim(), cal:cal, leap:$('leap').checked, y:y, m:m, d:d, hour:+$('h').value, gender:g, mbti:$('mbti').value, solar:sol};
+        pplSel=X.personKey(res); X.peopleAdd(res); return res;
+      },
+      write: function(p){
+        if (!p) return;
+        $('name').value=p.name||''; cal=p.cal||'solar'; seg($('cal'),cal); $('leapw').hidden=cal!=='lunar'; $('leap').checked=!!p.leap;
+        $('y').value=p.y; $('m').value=p.m; $('d').value=p.d; $('h').value=(p.hour==null?-1:p.hour); g=p.gender||''; seg($('g'),g); $('mbti').value=p.mbti||'';
+        reveal(); hunkSet(p.hour==null||p.hour<0); if (!mbtiOpen&&p.mbti) openOpt(true);
+      },
+      reset: function(){ container.querySelectorAll('select').forEach(function(s){ s.selectedIndex=0; }); $('name').value=''; cal='solar'; seg($('cal'),'solar'); g=''; seg($('g'),''); $('leapw').hidden=true; $('leap').checked=false; $('h').value='-1'; hunkSet(false); openOpt(false); $('rest').hidden=true; $('hint').hidden=false; container.querySelectorAll('.err').forEach(function(x){ x.textContent=''; }); }
+    };
+    return api;
+  };
+
+  /* 결과 고르는 버튼 묶음 */
+  X.menu = function(box, onPick){
+    box.addEventListener('click', function(e){
+      var b=e.target.closest('button[data-view]'); if(!b) return;
+      X.pick(box, b.getAttribute('data-view')); onPick(b.getAttribute('data-view'));
+    });
+  };
+  X.pick = function(box, v){ var bs=box.querySelectorAll('button[data-view]'); for (var i=0;i<bs.length;i++) bs[i].setAttribute('aria-pressed', bs[i].getAttribute('data-view')===v?'true':'false'); };
+
+  /* "자세히 보기" 펼치기 */
+  X.bindMore = function(root){
+    root.addEventListener('click', function(e){
+      var b=e.target.closest('.more'); if(!b) return;
+      if (e.slMoreDone) return; e.slMoreDone=true;   /* 영역이 겹쳐 있어도 한 번만 열고 닫습니다 */
+      var open=b.getAttribute('aria-expanded')!=='true';
+      b.setAttribute('aria-expanded', open?'true':'false');
+      X.$(b.getAttribute('data-target')).hidden=!open;
+      b.textContent = open ? b.textContent.replace('자세히 보기','접기') : b.textContent.replace('접기','자세히 보기');
+    });
+  };
+  X.more = function(id, label){ return '<button type="button" class="more" aria-expanded="false" data-target="'+id+'">'+label+' 자세히 보기</button><div class="detail" id="'+id+'" hidden></div>'; };
+  X.bar = function(label, score, text){ return '<div><div class="bar-head"><span>'+label+'</span><b>'+score+'점</b></div><div class="bar"><i style="width:'+score+'%"></i></div>'+(text?'<div class="bar-text">'+text+'</div>':'')+'</div>'; };
+  X.hlist = function(rows, opt){
+    opt = opt||{};
+    var best = rows.reduce(function(a,b){ return b.v>a.v?b:a; }), bad = rows.reduce(function(a,b){ return b.v<a.v?b:a; });
+    return '<div class="hlist">' + rows.map(function(r){
+      var cls = opt.mark===false ? '' : (r===best?' best':r===bad?' bad':'');
+      return '<div class="hrow'+cls+'"><span class="lab'+(opt.wide?' wide':'')+'">'+r.l+'</span><span class="trk"><i style="width:'+Math.max(6,(r.v-30)*1.45)+'%"></i></span><span class="val">'+r.v+'</span></div>';
+    }).join('') + '</div>';
+  };
+  /* 행운 숫자·컬러를 크게 보여 주는 타일. items: [[라벨, 값, 'num'|'color'|'text'], ...] */
+  var COLOR_HEX={'로즈핑크':'#f4a6b8','스카이블루':'#8fc8f0','민트':'#9fe3cf','라벤더':'#b9a6e8','코랄':'#ff8a70','네이비':'#1f2f5c','레몬옐로':'#f7e36b','올리브그린':'#7c8a3c','버건디':'#7d1f35','아이보리':'#f6f0dc','실버':'#c7ccd3','골드':'#d4af37',
+    '옐로':'#f2d14b','노랑':'#f2d14b','베이지':'#e3cfae','블루':'#3a6ee0','파랑':'#3a6ee0','블랙':'#111111','검정':'#111111','화이트':'#ffffff','흰색':'#ffffff','레드':'#d9373b','빨강':'#d9373b','그린':'#3a9a5b','초록':'#3a9a5b','퍼플':'#7d4bc2','보라':'#7d4bc2',
+    '오렌지':'#f08a24','주황':'#f08a24','핑크':'#f29bb8','브라운':'#8a5a35','그레이':'#9aa0a8','회색':'#9aa0a8','와인':'#722f37','카키':'#6b6b3a','하늘':'#8fc8f0','청록':'#1f9e9a','남색':'#1f2f5c','연두':'#a6d65a','크림':'#f7ecc8','차콜':'#36393f','피치':'#ffbe9e'};
+  X.lucky = function(items, cls){
+    return '<div class="lucky'+(cls?' '+cls:'')+'">'+items.map(function(it){
+      var v=String(it[1]), body;
+      if (it[2]==='color'){
+        var sw=v.split(/[·,\/]/).map(function(n){ var hex=COLOR_HEX[n.replace(/\s/g,'')]; return hex?'<i style="background:'+hex+'"></i>':''; }).join('');
+        body=(sw?'<span class="sw">'+sw+'</span>':'')+'<b class="lv-text">'+X.esc(v)+'</b>';
+      } else if (it[2]==='num') body='<b class="lv-num">'+X.esc(v)+'</b>';
+      else body='<b class="lv-text">'+X.esc(v)+'</b>';
+      return '<div class="lt"><span class="ll">'+X.esc(it[0])+'</span>'+body+'</div>';
+    }).join('')+'</div>';
+  };
+
+  X.band = function(v,hi,mid,lo){ return v>=82?hi:v>=70?mid:lo; };
+
+  /* 우주 배경: 셀렉링크(select-link.com) 메인과 같은 WebGL 행성·별 배경 */
+  /* 배경 행성 색 테마: 기본(gold) / 연애(love: 핑크 #FF0080 + 퍼플 #BA00FD) */
+  X.PALETTES = {blue:[['vec3(.004,.003,.002)','vec3(.0015,.0025,.0055)'],['vec3(1.,.95,.84)','vec3(.71,.82,1.)'],['vec3(.12,.08,.03)','vec3(.018,.10,.52)'],['vec3(.50,.38,.18)*exp(-edge','vec3(.05,.23,.87)*exp(-edge'],['vec3(.043,.031,.02),vec3(.227,.165,.078)','vec3(.007,.013,.041),vec3(.045,.145,.43)'],['vec3(.30,.22,.10),vec3(.55,.43,.24)','vec3(.045,.18,.56),vec3(.27,.49,.76)'],['vec3(.478,.353,.165)','vec3(.083,.23,.75)'],['vec3(.50,.38,.18)*exp(edge','vec3(.32,.63,1.)*exp(edge']], love:[
+    ['vec3(.004,.003,.002)','vec3(.004,.002,.004)'],['vec3(1.,.95,.84)','vec3(1.,.9,.97)'],
+    ['vec3(.12,.08,.03)','vec3(.20,.0,.16)'],['vec3(.50,.38,.18)*exp(-edge','vec3(.62,.04,.38)*exp(-edge'],
+    ['vec3(.043,.031,.02),vec3(.227,.165,.078)','vec3(.05,.01,.06),vec3(.30,.04,.30)'],['vec3(.30,.22,.10),vec3(.55,.43,.24)','vec3(.42,.04,.40),vec3(.80,.30,.66)'],
+    ['vec3(.478,.353,.165)','vec3(.73,.0,.99)'],['vec3(.50,.38,.18)*exp(edge','vec3(.68,.02,.36)*exp(edge']]};
+
+  /* 등장 애니메이션: 항목 페이드인 + 숫자 카운트업 + 막대 그래프 차오르기 */
+  X.anim = function(root){
+    if (!root || root.__slxAnim) return; root.__slxAnim = 1;
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !('IntersectionObserver' in window)) return;
+    var REVEAL = '.box,.pick,.bn,.stp-i,.steps li,.hrow,.lt,.tl li,.kw,.who-bar,.today,.sum,.tip,.how h3,.more-fortune h3,.stage-h,.two > div,.bar-head,.legend';
+    var COUNT = '.score-big b,.two > div > b,.val,.bar-head b,.lv-num';
+    var BARS = '.bar i,.trk i';
+    var SKIP = '.stage,.space,.refresh,.back,form,.formbox';
+    function skip(el){ return el.closest(SKIP); }
+    function prepCount(el){
+      var m = el.textContent.match(/^(\D*)(\d{1,4})(\D*)$/); if (!m || +m[2] < 2) return;
+      el.__slxC = m; el.textContent = m[1] + '0' + m[3];
+    }
+    function count(el){
+      var m = el.__slxC; if (!m || el.__slxN) return; el.__slxN = 1;
+      var to = +m[2], t0 = null, dur = 900 + Math.min(to, 100) * 4;
+      function step(t){ if (t0 === null) t0 = t; var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+        el.textContent = m[1] + Math.round(to * e) + m[3]; if (k < 1) requestAnimationFrame(step); }
+      requestAnimationFrame(step);
+    }
+    function bar(el){
+      var w = el.__slxW; if (!w || el.__slxB) return; el.__slxB = 1;
+      el.style.transition = 'width 1.1s cubic-bezier(.2,.7,.2,1)'; el.style.width = w;
+    }
+    var batch = [], timer = 0;
+    var io = new IntersectionObserver(function(list){
+      list.forEach(function(en){ if (!en.isIntersecting) return; io.unobserve(en.target); batch.push(en.target); });
+      if (!timer) timer = requestAnimationFrame(function(){
+        timer = 0;
+        batch.sort(function(a,b){ return a.compareDocumentPosition(b) & 2 ? 1 : -1; });
+        batch.forEach(function(el, i){
+          if (el.classList.contains('slx-rv')){ el.style.setProperty('--slx-d', Math.min(i, 6) * 70 + 'ms'); el.classList.add('slx-in'); }
+          setTimeout(function(){
+            if (el.matches(COUNT)) count(el);
+            if (el.matches(BARS)) bar(el);
+          }, Math.min(i, 6) * 70 + 120);
+        });
+        batch = [];
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    function scan(node){
+      if (!node || node.nodeType !== 1) return;
+      var list = [];
+      if (node.matches && (node.matches(REVEAL) || node.matches(COUNT) || node.matches(BARS))) list.push(node);
+      Array.prototype.push.apply(list, node.querySelectorAll(REVEAL + ',' + COUNT + ',' + BARS));
+      list.forEach(function(el){
+        if (el.__slxSeen || skip(el)) return; el.__slxSeen = 1;
+        if (el.matches(BARS) && el.style.width){ el.__slxW = el.style.width; el.style.transition = 'none'; el.style.width = '0%'; }
+        if (el.matches(COUNT)) prepCount(el);
+        if (el.matches(REVEAL)) el.classList.add('slx-rv');
+        io.observe(el);
+      });
+    }
+    scan(root);
+    new MutationObserver(function(ms){ ms.forEach(function(m){ Array.prototype.forEach.call(m.addedNodes, scan); }); })
+      .observe(root, { childList: true, subtree: true });
+  };
+  X.space = function(root, videoUrl, theme){ if (window.SL_CHAT) return;
+    try { X.anim(root); } catch (e) {}
+    var wrap=document.createElement('div'); wrap.className='space'; wrap.setAttribute('aria-hidden','true');
+    wrap.innerHTML='<div class="space-in"><canvas class="sl-fluid"></canvas></div>';
+    root.insertBefore(wrap, root.firstChild);
+    if (videoUrl){
+      var inner=wrap.firstChild, v=document.createElement('video'); v.src=videoUrl; v.muted=true; v.autoplay=true; v.loop=true; v.playsInline=true; v.setAttribute('playsinline','');
+      inner.insertBefore(v, inner.firstChild); wrap.classList.add('has-video'); v.play && v.play().catch(function(){});
+      return;
+    }
+    (function(document){
+    (()=>{
+     const canvas=document.querySelector('.sl-fluid');
+     const gl=canvas?.getContext('webgl',{alpha:false,antialias:false});
+     if(!gl)return;
+     const vert='attribute vec2 point;void main(){gl_Position=vec4(point,0.,1.);}';
+     let frag=`precision mediump float;
+     uniform vec2 resolution;
+     uniform float time;
+     uniform float progress;
+     uniform vec2 pointer;
+     float hash(vec2 p){p=fract(p*vec2(.1031,.11369));p+=dot(p,p.yx+19.19);return fract((p.x+p.y)*p.x);}
+     float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+1.),f.x),f.y);}
+     float fb(vec2 p){float v=0.,a=.52;for(int i=0;i<6;i++){v+=a*n(p);p=mat2(1.62,1.21,-1.21,1.62)*p+3.;a*=.49;}return v;}
+     void main(){
+       vec2 uv=gl_FragCoord.xy/resolution;
+       float aspect=resolution.x/resolution.y;
+       float radius=max(1.08,aspect*.78);
+       vec2 d=vec2((uv.x-.5-pointer.x*.025)*aspect,uv.y-.235+radius-pointer.y*.019)/radius;
+       float r=length(d);
+       vec2 star=uv*vec2(180.,120.)+vec2(time*.48,-time*.22)+pointer*1.35;vec2 cell=floor(star);vec2 f=fract(star)-.5;
+       float speck=step(.987,hash(cell))* (1.-smoothstep(.027,.19,length(f)));
+       vec2 distant=uv*vec2(235.,160.)+vec2(-time*.19,time*.11)-pointer*.67;
+       float far=step(.983,hash(floor(distant)+31.))*(1.-smoothstep(.035,.22,length(fract(distant)-.5)));
+       vec3 col=vec3(.004,.003,.002)+(speck*(.21+.66*hash(cell+7.))+far*.22)*vec3(1.,.95,.84);
+       float tint=(.76+.24*exp(-abs(d.x-pointer.x*.42)*abs(d.x-pointer.x*.42)*13.))*(.06+1.67*progress);
+       float edge=(r-1.)*radius;
+       float halo=1.+progress*progress;if(edge>0.){col+=.25*tint*halo*(vec3(.12,.08,.03)*exp(-edge*43./halo)+vec3(.50,.38,.18)*exp(-edge*154./halo));}
+       else {
+         float z=sqrt(max(0.,1.-r*r));
+         vec2 p=vec2(atan(d.x,z)+time*.11,asin(clamp(d.y,-1.,1.)))*13.;
+         vec2 warp=vec2(fb(p*.69+2.),fb(p*.68-6.));
+         float land=fb(p*1.13+warp*4.1);
+         float ragged=fb(p*2.2+warp*6.3);
+         float grains=fb(p*6.4+warp*5.);
+         float ridges=1.-abs(2.*ragged-1.);
+         float cloud=smoothstep(.48,.66,land*.44+ragged*.38+grains*.18);
+         float topo=smoothstep(.37,.67,land)*.45+ridges*ridges*ridges*.26;
+         float sunlight=exp(edge*12.5)*tint;
+         vec3 surface=mix(vec3(.043,.031,.02),vec3(.227,.165,.078),topo);
+         surface+=cloud*mix(vec3(.30,.22,.10),vec3(.55,.43,.24),grains);
+         col=.25*surface*sunlight*(.3+progress*1.37);
+         col+=.25*tint*halo*(vec3(.478,.353,.165)*exp(edge*24./halo)*.22+vec3(.50,.38,.18)*exp(edge*145./halo));
+       }
+       gl_FragColor=vec4(col,1.);
+     }`;
+     (X.PALETTES[theme]||[]).forEach(function(r){ frag=frag.split(r[0]).join(r[1]); });
+     const program=gl.createProgram();
+     for(const [type,src] of [[gl.VERTEX_SHADER,vert],[gl.FRAGMENT_SHADER,frag]]){
+       const shader=gl.createShader(type);gl.shaderSource(shader,src);gl.compileShader(shader);
+       if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))return;
+       gl.attachShader(program,shader);gl.deleteShader(shader);
+     }
+     gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))return;
+     gl.useProgram(program);
+     const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+     gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+     const point=gl.getAttribLocation(program,'point');gl.enableVertexAttribArray(point);gl.vertexAttribPointer(point,2,gl.FLOAT,false,0,0);
+     const resolution=gl.getUniformLocation(program,'resolution'),time=gl.getUniformLocation(program,'time'),progress=gl.getUniformLocation(program,'progress');
+     const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+     const pointer=gl.getUniformLocation(program,'pointer');
+     let targetX=0,targetY=0,currentX=0,currentY=0;
+     addEventListener('pointermove',event=>{if(event.pointerType!=='mouse'||reduced.matches)return;targetX=event.clientX/innerWidth*2-1;targetY=1-event.clientY/innerHeight*2;},{passive:true});
+     document.documentElement.addEventListener('pointerleave',()=>{targetX=0;targetY=0;});
+     addEventListener('blur',()=>{targetX=0;targetY=0;});
+     let frame=0,last=-100;
+     function draw(now){
+       const sc=matchMedia('(max-width:620px)').matches?.6:1;const w=Math.max(1,Math.min(800,Math.round(canvas.clientWidth*sc)));
+       const h=Math.max(1,Math.round(w*canvas.clientHeight/Math.max(1,canvas.clientWidth)));
+       if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
+       gl.viewport(0,0,w,h);gl.uniform2f(resolution,w,h);
+       const rotation=reduced.matches?0:now*.001;
+       const glow=Math.max(0,Math.min(1,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)));
+       canvas.dataset.rotation=rotation.toFixed(2);canvas.dataset.glow=glow.toFixed(3);
+       currentX=reduced.matches?0:currentX+(targetX-currentX)*.16;
+       currentY=reduced.matches?0:currentY+(targetY-currentY)*.16;
+       gl.uniform2f(pointer,currentX,currentY);
+       canvas.dataset.pointer=currentX.toFixed(3)+","+currentY.toFixed(3);
+       gl.uniform1f(time,rotation);gl.uniform1f(progress,glow);
+       gl.drawArrays(gl.TRIANGLES,0,3);
+     }
+     function animate(now){if(now-last>50){last=now;draw(now);}frame=requestAnimationFrame(animate);}
+     function sync(){cancelAnimationFrame(frame);if(document.hidden)return;draw(performance.now());if(!reduced.matches)frame=requestAnimationFrame(animate);}
+     addEventListener('resize',()=>draw(performance.now()),{passive:true});
+     addEventListener('scroll',()=>{if(reduced.matches)draw(0);},{passive:true});
+     document.addEventListener('visibilitychange',sync);reduced.addEventListener('change',sync);sync();
+    })();
+    })({ querySelector:function(){ return wrap.querySelector('canvas'); }, documentElement:document.documentElement, addEventListener:function(a,b,c){ document.addEventListener(a,b,c); }, get hidden(){ return document.hidden; } });
+  };
+
+  /* 2027 정미년 점수 (A그룹 신년운세와 같은 계산) */
+  X.MONTHS27 = [[7,1],[8,2],[9,3],[0,4],[1,5],[2,6],[3,7],[4,8],[5,9],[6,10],[7,11],[8,0]];
+  X.year27 = function(p){
+    var me=p.d[0], cnt=X.elCount(p), tgS=X.tenGod(me,3), tgB=X.tenGod(me,X.BR_MAIN[7]);
+    var brs=[p.y[1],p.m[1],p.d[1]]; if (p.h) brs.push(p.h[1]);
+    var rels={}; brs.forEach(function(b){ var r=X.rel(b,7); if(r) rels[r]=1; });
+    var bal=(cnt[1]<=1?4:cnt[1]>=4?-4:0)+(cnt[2]<=1?4:cnt[2]>=4?-4:0);
+    var rs=(rels['합']?5:0)-(rels['충']?7:0)-(rels['형']?4:0)-(rels['해']?3:0);
+    var total=X.clamp(52+X.TG_SCORE[tgS]+X.TG_SCORE[tgB]*0.8+rs+bal);
+    var months=X.MONTHS27.map(function(mp,i){ var tg=X.tenGod(me,mp[0]); var r=X.rel(p.d[1],mp[1])||X.rel(p.y[1],mp[1]); return {m:i+1,tg:tg,rel:r,score:X.clamp(total+X.TG_SCORE[tg]*1.1-4+(r==='합'?5:r==='충'?-8:r==='형'?-4:r==='해'?-3:0))}; });
+    return {total:total, months:months, dayRel:X.rel(p.d[1],7)};
+  };
+  /* 특정 날짜의 개인 점수 (A그룹 길일 달력과 같은 계산) */
+  X.dayScore = function(p, s){
+    var dp=X.dayPillar(s), tg=X.tenGod(p.d[0],dp[0]), r=X.rel(p.d[1],dp[1]);
+    return {dp:dp, tg:tg, rel:r, score:X.clamp(70+X.TG_SCORE[tg]*1.6+(r==='합'?6:r==='충'?-12:r==='형'?-6:r==='해'?-5:0),40,98)};
+  };
+  return X;
+})();
+
+(function(){
+  var X=SLX, $=X.$, root=$('slu'); X.space(root,'');
+  var list=$('slu-list'), cur=null, TITLE=document.title, RE=new RegExp('^#t=([A-Za-z0-9]{1,4})$');
+  function route(){
+    var m=(location.hash||'').match(RE), a=m?document.getElementById('slu-'+m[1].toUpperCase()):null;
+    if (cur) cur.hidden=true;
+    if (a){ a.hidden=false; cur=a; list.hidden=true; root.classList.add('is-detail'); root.scrollIntoView({block:'start'}); document.title=a.getAttribute('data-title'); }
+    else { cur=null; list.hidden=false; root.classList.remove('is-detail'); document.title=TITLE; }
+  }
+  root.addEventListener('click', function(e){ if (e.target.closest('.qd-back')){ try{ history.pushState(null,'',location.pathname+location.search); }catch(err){ location.hash=''; } route(); } });
+  window.addEventListener('hashchange', route); route();
+})();
+</script>
+<script src="chat-shell.js?v=2"></script>
+<script>
+CH.dictPage({root:'#slu',list:'#slu-list',hash:/^#t=([A-Za-z]{4})$/,art:function(k){ return 'slu-'+k.toUpperCase(); },
+ nameOf:function(a){ return a.id.replace('slu-',''); }, ask:'궁금한 유형을 눌러 주세요. 아래 칸에 ENFP처럼 적어도 돼요.', ph:'ENFP', extra:[['→ MBTI 연애 운세','love-chat.html'],['→ 만남 운세','meet-chat.html']],
+ items:function(){ return CH.$$('#slu article.qd, .cx-log article.qd').filter(function(a){ return /^slu-[A-Z]{4}$/.test(a.id); }).map(function(a){ return {key:a.id.slice(4), name:a.id.slice(4)}; }); }});
+</script>
+</body>
+</html>

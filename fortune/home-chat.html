@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>셀렉 운세 (대화형 테스트)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0b0a10;overflow:hidden}
+body{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:17px;line-height:1.6;color:#fff}
+.cx-stage{position:relative;height:100vh;height:100dvh;max-width:480px;margin:0 auto;overflow:hidden;background:#15121f}
+.cx-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%;z-index:0}
+.cx-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,0) 10%,rgba(0,0,0,0) 18%,rgba(8,6,14,.55) 44%,rgba(8,6,14,.88) 100%)}
+@media (min-width:520px){.cx-stage{height:calc(100dvh - 40px);margin:20px auto;border-radius:28px;border:1px solid rgba(255,255,255,.18)}}
+.cx-top{position:absolute;top:14px;left:14px;right:14px;z-index:4;display:flex;justify-content:space-between;align-items:flex-start}
+.cx-name{padding:7px 14px;border-radius:999px;background:rgba(0,0,0,.42);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:15px;font-weight:700;letter-spacing:.02em;color:#fff;text-decoration:none}
+.cx-name small{font-weight:400;opacity:.75;margin-left:6px}
+.cx-rbtn{width:46px;height:46px;border-radius:50%;border:0;background:rgba(0,0,0,.42);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.cx-rbtn svg{width:22px;height:22px}
+/* 기존 운세 영역을 그대로 대화창으로 씁니다 */
+#slh.cx-log{position:absolute;left:0;right:0;top:20%;bottom:var(--dock,150px);z-index:3;width:auto;max-width:none;min-height:0;margin:0;border-radius:0;padding:40px 12px 10px;background:transparent;overflow-x:hidden;overflow-y:auto;display:flex;flex-direction:column;scrollbar-width:none;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 70px);mask-image:linear-gradient(180deg,transparent 0,#000 70px);font-size:17px}
+#slh.cx-log::-webkit-scrollbar{display:none}
+#slh.cx-log::before{content:"";flex:1 0 auto}
+#slh .cx-orig{display:none!important}
+#slh .cx-row{display:flex;margin:0 0 10px;flex:0 0 auto}
+#slh .cx-row.me{justify-content:flex-end}
+#slh .cx-b{max-width:82%;padding:12px 15px;word-break:keep-all;overflow-wrap:break-word}
+#slh .bot .cx-b{background:rgba(22,20,30,.74);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:4px 18px 18px 18px;color:#fff}
+#slh .me .cx-b{background:#fff;color:#1a1a1a;border-radius:18px 4px 18px 18px}
+#slh .bot .cx-b.wide{max-width:100%;width:100%;padding:10px;background:rgba(10,9,16,.66)}
+#slh .cx-b.wide > *:last-child,#slh .cx-b.wide .box:last-child{margin-bottom:0}
+#slh .cx-b .box{margin-bottom:10px}
+#slh .cx-b .qd-back,#slh .cx-b .back,#slh .cx-b .refresh{display:none!important}
+#slh .cx-priv{margin:10px 2px 2px;font-size:14px;color:rgba(255,255,255,.75)}
+#slh .cx-priv summary{cursor:pointer;padding:4px 0}
+#slh .cx-priv .privacy{margin:8px 0 0}
+#slh .cx-dots{display:inline-flex;gap:5px;padding:4px 0}
+#slh .cx-dots i{width:7px;height:7px;border-radius:50%;background:#fff;opacity:.3;animation:chd 1s infinite}
+#slh .cx-dots i:nth-child(2){animation-delay:.15s}#slh .cx-dots i:nth-child(3){animation-delay:.3s}
+@keyframes chd{50%{opacity:1}}
+.cx-dock{position:absolute;left:0;right:0;bottom:0;z-index:4;padding:8px 12px calc(14px + env(safe-area-inset-bottom))}
+#cx-chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+#cx-chips::-webkit-scrollbar{display:none}
+#cx-chips:empty{display:none}
+#cx-chips button{flex:0 0 auto;border:1px solid rgba(255,255,255,.75);background:rgba(0,0,0,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;border-radius:999px;padding:10px 16px;font-size:15px;font-family:inherit;white-space:nowrap;cursor:pointer}
+#cx-chips button:active{background:#fff;color:#111}
+#cx-f{display:flex;gap:8px;margin:0}
+#cx-in{flex:1;min-width:0;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:13px 18px;font-size:17px;font-family:inherit;background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;-webkit-appearance:none;appearance:none}
+#cx-in::placeholder{color:rgba(255,255,255,.6)}
+#cx-send{flex:0 0 auto;border:0;background:#fff;color:#111;border-radius:999px;padding:0 20px;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer}
+.cx-note{margin:6px 0 0;font-size:12px;color:rgba(255,255,255,.55);text-align:center}
+</style>
+</head>
+<body>
+<div class="cx-stage">
+<img class="cx-bg" src="images/fortuneteller.jpg" alt="">
+<div class="cx-shade"></div>
+<div class="cx-top"><a class="cx-name" href="home-chat.html">셀렉 운세<small>테스트</small></a>
+<button type="button" class="cx-rbtn" id="cx-reset" aria-label="처음부터 다시" title="처음부터 다시"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg></button></div>
+<section id="slh"></section>
+<div class="cx-dock" id="cx-dock"><div id="cx-chips"></div>
+<form id="cx-f" autocomplete="off"><input id="cx-in" type="text" aria-label="메시지" autocomplete="off"><button id="cx-send" type="submit">보내기</button></form>
+<p class="cx-note">재미로 보는 콘텐츠입니다. 입력한 정보는 서버로 보내지 않습니다.</p></div>
+</div>
+<script src="chat-shell.js?v=2"></script>
+<script>
+(function(){ var C=CH, ITEMS=[["오늘의 행운", "lucky-chat.html"], ["꿈 해몽", "dream-chat.html"], ["MBTI 연애 운세", "love-chat.html"], ["만남 운세", "meet-chat.html"], ["연애 운세", "couple-chat.html"], ["결혼·재물 운세", "marry-chat.html"], ["사주 보기", "saju-chat.html"], ["타로 보기", "tarot-chat.html"], ["점성술 보기", "star-chat.html"], ["타로 카드 뜻", "tarot-cards-chat.html"], ["12별자리 성격", "star-signs-chat.html"], ["MBTI 16유형 성격", "mbti-chat.html"]], GROUPS=["매일 보는 운세", "연애 운세", "정통 운세", "모아 보기"];
+ function chipsFor(list){ return list.map(function(x){ return [x[0], function(){ location.href=x[1]; }]; }); }
+ C.init({root:'#slh', start:function(){
+  C.say(['<b>셀렉 운세</b><br>어서 오세요. 오늘은 어떤 운세가 궁금하세요?', "<p style=\"margin:0 0 10px\"><b>매일 보는 운세</b><br>· 오늘의 행운 <span style=\"opacity:.7;font-size:15px\">포춘쿠키·해답의 책·원판 돌리기로 오늘의 운</span><br>· 꿈 해몽 <span style=\"opacity:.7;font-size:15px\">어젯밤 꿈을 적으면 뜻을 풀어 드려요</span></p><p style=\"margin:0 0 10px\"><b>연애 운세</b><br>· MBTI 연애 운세 <span style=\"opacity:.7;font-size:15px\">오늘의 연애운과 재물운</span><br>· 만남 운세 <span style=\"opacity:.7;font-size:15px\">소개팅·썸을 시작할 때</span><br>· 연애 운세 <span style=\"opacity:.7;font-size:15px\">연애 중인 두 사람</span><br>· 결혼·재물 운세 <span style=\"opacity:.7;font-size:15px\">결혼을 준비할 때</span></p><p style=\"margin:0 0 10px\"><b>정통 운세</b><br>· 사주 보기 <span style=\"opacity:.7;font-size:15px\">2027 신년운세·토정비결·사주 궁합</span><br>· 타로 보기 <span style=\"opacity:.7;font-size:15px\">카드로 묻고 답을 듣기</span><br>· 점성술 보기 <span style=\"opacity:.7;font-size:15px\">별자리 성향과 2027년 운세</span></p><p style=\"margin:0 0 10px\"><b>모아 보기</b><br>· 타로 카드 뜻 <span style=\"opacity:.7;font-size:15px\">78장 카드의 의미</span><br>· 12별자리 성격 <span style=\"opacity:.7;font-size:15px\">별자리별 성격과 궁합</span><br>· MBTI 16유형 성격 <span style=\"opacity:.7;font-size:15px\">유형별 성격과 연애</span></p>", '아래에서 고르거나, 보고 싶은 운세를 적어 주세요.'], function(){ C.chips(chipsFor(ITEMS)); C.placeholder('예: 꿈 해몽, 사주, 타로'); });
+ }});
+})();
+</script>
+</body>
+</html>
