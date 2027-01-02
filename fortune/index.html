@@ -135,7 +135,11 @@ img{display:block}
 @media (min-width:520px){
   html{background:#010205}
   .pc-space{display:block;position:fixed;inset:0;z-index:0;pointer-events:none}
-  .app{position:relative;z-index:1;box-shadow:0 0 0 1px rgba(233,196,124,.12),0 30px 90px rgba(0,0,0,.7)}
+  html,body{height:100%;overflow:hidden}
+  .app{position:relative;z-index:1;height:calc(100vh - 40px);height:calc(100dvh - 40px);min-height:0;margin:20px auto;border-radius:28px;overflow-x:hidden;overflow-y:auto;padding-bottom:0;scrollbar-width:none;border:1px solid rgba(255,255,255,.18);box-shadow:0 30px 90px rgba(0,0,0,.7)}
+  .app::-webkit-scrollbar{display:none}
+  .hd{border-radius:28px 28px 0 0}
+  .tab{position:sticky;left:auto;transform:none;bottom:0;max-width:none;border-radius:0 0 28px 28px}
 }
 </style>
 </head>
