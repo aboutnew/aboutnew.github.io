@@ -236,6 +236,14 @@ form{display:flex;gap:8px}
 .tr{display:flex;gap:8px}
 .logo{display:inline-flex;align-items:center;gap:7px;font-size:18px;font-weight:800;padding:6px 16px 6px 7px;text-decoration:none}
 .logo img{width:30px;height:30px;border-radius:50%;display:block}
+
+/* PC: 화면 좌우 빈 곳에 배경 그림을 크게 깔고 흐리게 */
+@media (min-width:520px){
+  body{background:#07060b}
+  body::before{content:"";position:fixed;inset:-60px;z-index:0;background:url("images/lucky-chat.png?v=0103") center/cover no-repeat;filter:blur(34px) brightness(.55) saturate(1.1);transform:translateZ(0)}
+  body::after{content:"";position:fixed;inset:0;z-index:0;background:radial-gradient(ellipse at center,rgba(7,6,11,0) 30%,rgba(7,6,11,.55) 100%)}
+  .stage{z-index:1;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+}
 </style>
 </head>
 <body>

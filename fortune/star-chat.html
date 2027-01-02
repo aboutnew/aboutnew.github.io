@@ -314,6 +314,7 @@ body{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",
 #slp > .cx-intro{display:none}
 #slp.cx-introon > .cx-intro{display:block;position:fixed!important;z-index:3!important;top:0;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#0e0c15}
 #slp.cx-introon > .cx-row{visibility:hidden}
+@media (min-width:520px){#slp.cx-introon > .cx-intro,#slp > .cx-pop{top:20px!important;bottom:20px!important;border-radius:28px;overflow:hidden auto}.cx-stage.cx-introon::before{border-radius:28px 28px 0 0}}
 #slp .cx-in-wrap{padding:76px 16px calc(28px + env(safe-area-inset-bottom));color:#f3f0fa}
 #slp .cx-in-hero{position:relative;aspect-ratio:4/3;border-radius:20px;overflow:hidden;background:#221d30}
 #slp .cx-in-hero img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
@@ -376,6 +377,14 @@ body{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",
 #slp .cx-pop-t{color:var(--sl-gold)}
 #slp .cx-priv summary{color:var(--sl-gold)}
 #slp .seg button[aria-pressed="true"],#slp .seg.seg2 button[aria-pressed="true"]{background:linear-gradient(135deg,#a68cff,#6a4fc9);color:#fff;border-color:transparent}
+
+/* PC: 화면 좌우 빈 곳에 배경 그림을 크게 깔고 흐리게 */
+@media (min-width:520px){
+  body{background:#07060b}
+  body::before{content:"";position:fixed;inset:-60px;z-index:0;background:url("images/star-chat.png?v=0103") center/cover no-repeat;filter:blur(34px) brightness(.55) saturate(1.1);transform:translateZ(0)}
+  body::after{content:"";position:fixed;inset:0;z-index:0;background:radial-gradient(ellipse at center,rgba(7,6,11,0) 30%,rgba(7,6,11,.55) 100%)}
+  .cx-stage{z-index:1;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+}
 </style>
 </head>
 <body>
