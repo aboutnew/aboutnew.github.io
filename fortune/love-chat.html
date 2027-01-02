@@ -119,6 +119,55 @@ form{display:flex;gap:8px}
 .tr{display:flex;gap:8px}
 .logo{display:inline-flex;align-items:center;gap:7px;font-size:18px;font-weight:800;padding:6px 16px 6px 7px;text-decoration:none}
 .logo img{width:30px;height:30px;border-radius:50%;display:block}
+
+/* ===== 입력 페이지 (채팅 전에 먼저 보여 줘요) ===== */
+.intro{position:absolute;inset:0;z-index:3;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#0e0c15;padding:76px 16px calc(28px + env(safe-area-inset-bottom));color:#f3f0fa}
+.intro[hidden]{display:none}
+.intro:not([hidden]) ~ .dock,.intro:not([hidden]) ~ #log{display:none}
+.in-hero{position:relative;aspect-ratio:4/3;border-radius:20px;overflow:hidden;background:#221d30}
+.in-hero img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
+.in-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(10,8,18,.9) 100%)}
+.in-ht{position:absolute;left:18px;right:18px;bottom:16px;z-index:1}
+.in-ht small{display:block;font-size:15px;font-weight:700;color:#e9c47c}
+.in-ht h1{margin:2px 0 0;font-size:32px;line-height:1.2;font-weight:800;letter-spacing:-.02em}
+.in-lead{margin:14px 2px 0;font-size:17px;line-height:1.6;color:rgba(243,240,250,.88)}
+.in-sec{margin-top:28px}
+.in-sec h2{margin:0 0 12px;font-size:20px;font-weight:800;letter-spacing:-.02em}
+.in-feat{display:grid;gap:10px}
+.in-feat div{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:rgba(26,23,36,.9);border:1px solid rgba(233,196,124,.16)}
+.in-feat i{flex:0 0 40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:20px;background:rgba(139,108,240,.2)}
+.in-feat b{display:block;font-size:17px;margin-bottom:2px}
+.in-feat span{font-size:15px;line-height:1.5;color:rgba(243,240,250,.75)}
+.in-steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.in-steps li{display:flex;gap:12px;padding:14px 16px;border-radius:16px;background:rgba(26,23,36,.9);border:1px solid rgba(233,196,124,.16)}
+.in-steps em{flex:0 0 30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;font-size:15px;color:#1a1205;background:linear-gradient(135deg,#f3d89c,#d4a257)}
+.in-steps b{display:block;font-size:17px;margin-bottom:3px}
+.in-steps span{font-size:15px;line-height:1.55;color:rgba(243,240,250,.78)}
+.in-why{padding:16px 18px;border-radius:16px;background:linear-gradient(135deg,rgba(139,108,240,.22),rgba(106,79,201,.12));border:1px solid rgba(166,140,255,.35);font-size:16px;line-height:1.65;color:rgba(243,240,250,.9)}
+.in-why p{margin:0 0 8px}.in-why p:last-child{margin:0}
+.intro form.in-form{display:block;margin:0}
+.in-form{padding:18px 16px;border-radius:18px;background:rgba(26,23,36,.92);border:1px solid rgba(233,196,124,.22)}
+.in-f{margin-bottom:18px}.in-f:last-child{margin-bottom:0}
+.in-f > label,.in-f > .lb{display:block;font-size:16px;font-weight:700;margin-bottom:8px}
+.in-f > label small,.in-f > .lb small{font-weight:500;color:rgba(243,240,250,.6)}
+.intro input[type=text],.intro select{width:100%;height:54px;border-radius:12px;border:1.5px solid rgba(233,196,124,.28);background:rgba(14,12,21,.8);color:#f3f0fa;font-size:17px;font-family:inherit;padding:0 14px;-webkit-appearance:none;appearance:none}
+.intro select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 8l5 5 5-5' fill='none' stroke='%23e9c47c' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:16px;padding-right:36px}
+.intro input:focus,.intro select:focus{outline:none;border-color:#e9c47c}
+.intro input::placeholder{color:rgba(243,240,250,.45)}
+.in-row{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px}
+.in-seg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.in-seg button{height:54px;border-radius:12px;border:1.5px solid rgba(233,196,124,.28);background:rgba(14,12,21,.8);color:rgba(243,240,250,.8);font-size:17px;font-weight:600;font-family:inherit;cursor:pointer}
+.in-seg button[aria-pressed=true]{background:linear-gradient(135deg,#a68cff,#6a4fc9);color:#fff;border-color:transparent;font-weight:800}
+.in-leap{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:15px;color:rgba(243,240,250,.8)}
+.in-leap[hidden]{display:none}
+.in-leap input{width:20px;height:20px;accent-color:#8b6cf0}
+.in-err{min-height:1.2em;margin:6px 0 0;font-size:15px;color:#ffb3a6}
+.in-priv{margin:14px 2px 0;padding:14px 16px;border-radius:14px;background:rgba(14,12,21,.7);border:1px solid rgba(255,255,255,.08)}
+.in-priv b{display:block;font-size:15px;margin-bottom:6px;color:#e9c47c}
+.in-priv ul{margin:0;padding-left:18px;font-size:14px;line-height:1.65;color:rgba(243,240,250,.75)}
+.in-go{display:block;width:100%;height:60px;margin-top:18px;border:0;border-radius:999px;background:linear-gradient(135deg,#f3d89c,#d4a257);color:#1a1205;font-size:19px;font-weight:800;font-family:inherit;cursor:pointer;box-shadow:0 10px 28px rgba(233,196,124,.25)}
+.in-go:active{transform:scale(.98)}
+.in-note{margin:14px 0 0;text-align:center;font-size:13px;color:rgba(243,240,250,.5)}
 </style>
 </head>
 <body>
@@ -127,6 +176,53 @@ form{display:flex;gap:8px}
 <div class="shade"></div>
 <div class="top"><a class="name logo" href="index.html" aria-label="셀렉 운세 메인"><img src="https://select-link.com/wp-content/uploads/2026/11/SL_logo-150x150.png" alt="" width="30" height="30">셀렉 운세</a>
 <div class="tr"><button type="button" class="rbtn" id="reset" aria-label="정보 지우고 처음부터" title="정보 지우고 처음부터"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg></button><button type="button" class="rbtn" data-menu aria-label="전체 메뉴" title="전체 메뉴"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></div>
+<section class="intro" id="intro" aria-label="MBTI 연애 운세 정보 넣기">
+  <div class="in-hero"><img src="images/love-chat.png?v=0103" alt=""><div class="in-ht"><small>오늘의 연애운 · 재물운</small><h1>MBTI 연애 운세</h1></div></div>
+  <p class="in-lead">생년월일로 오늘의 연애운을 보고, MBTI로 나에게 맞는 연애 팁을 알려 드려요.</p>
+
+  <div class="in-sec"><h2>이런 걸 알 수 있어요</h2>
+    <div class="in-feat">
+      <div><i>💗</i><p style="margin:0"><b>오늘의 연애운</b><span>100점 만점 점수와 '아주 좋음·좋음·보통·조심' 단계, 오늘 연애에서 챙기면 좋을 점</span></p></div>
+      <div><i>💰</i><p style="margin:0"><b>오늘의 재물운</b><span>점수와 단계, 오늘 돈과 관련해 조심하거나 잡으면 좋을 흐름</span></p></div>
+      <div><i>💬</i><p style="margin:0"><b>MBTI 연애 팁</b><span>내 MBTI 성향에 맞춘 오늘의 연애 조언 한마디</span></p></div>
+    </div>
+  </div>
+
+  <div class="in-sec"><h2>어떻게 풀이하나요?</h2>
+    <ol class="in-steps">
+      <li><em>1</em><p style="margin:0"><b>생년월일로 나의 기운 찾기</b><span>태어난 날을 사주 달력(만세력)으로 바꿔, 나를 나타내는 기운(일간)을 찾아요.</span></p></li>
+      <li><em>2</em><p style="margin:0"><b>오늘 날짜와 맞춰 보기</b><span>오늘 날의 기운과 내 기운이 어떤 관계인지 봐요. 연애와 인연을 뜻하는 기운, 재물을 뜻하는 기운이 오늘 얼마나 강한지로 점수를 매겨요. 남녀에 따라 인연을 뜻하는 기운이 달라서 성별도 함께 봐요.</span></p></li>
+      <li><em>3</em><p style="margin:0"><b>MBTI로 나에게 맞는 말 고르기</b><span>같은 연애운이라도 사람마다 잘 맞는 표현 방식이 달라요. 16가지 유형별로 준비한 연애 팁 중 나에게 맞는 것을 골라 드려요.</span></p></li>
+    </ol>
+  </div>
+
+  <div class="in-sec"><h2>왜 MBTI를 함께 넣나요?</h2>
+    <div class="in-why"><p>사주는 '오늘 어떤 흐름이 오는지'를 알려 주고, MBTI는 '그 흐름을 나는 어떻게 받아들이는지'를 알려 줘요.</p><p>연락을 먼저 하는 게 편한 사람도 있고, 천천히 다가가는 게 편한 사람도 있죠. 두 가지를 함께 보면 오늘 나에게 딱 맞는 연애 조언을 받을 수 있어요.</p><p>MBTI를 모르면 '모름'을 고르셔도 연애운과 재물운은 그대로 볼 수 있어요.</p></div>
+  </div>
+
+  <div class="in-sec"><h2>내 정보 넣기</h2>
+    <form class="in-form" id="inForm" autocomplete="off" novalidate>
+      <div class="in-f"><label for="inName">이름 또는 닉네임 <small>(선택)</small></label><input type="text" id="inName" maxlength="12" placeholder="예: 셀렉" autocomplete="off"></div>
+      <div class="in-f"><span class="lb">생년월일</span>
+        <div class="in-seg" id="inCal"><button type="button" data-v="solar" aria-pressed="true">양력</button><button type="button" data-v="lunar" aria-pressed="false">음력</button></div>
+        <div class="in-row"><select id="inY" aria-label="태어난 해"></select><select id="inM" aria-label="태어난 달"></select><select id="inD" aria-label="태어난 날"></select></div>
+        <label class="in-leap" id="inLeapWrap" hidden><input type="checkbox" id="inLeap">윤달이에요</label>
+      </div>
+      <div class="in-f"><label for="inH">태어난 시간 <small>(모르면 '모름')</small></label><select id="inH"></select></div>
+      <div class="in-f"><span class="lb">성별</span><div class="in-seg" id="inG"><button type="button" data-v="F" aria-pressed="false">여성</button><button type="button" data-v="M" aria-pressed="false">남성</button></div></div>
+      <div class="in-f"><label for="inMbti">MBTI <small>(모르면 '모름')</small></label><select id="inMbti"></select></div>
+      <p class="in-err" id="inErr" role="alert"></p>
+    </form>
+    <div class="in-priv"><b>개인정보 안내</b><ul>
+      <li>입력하신 정보는 운세 결과를 보여 드리는 데에만 쓰여요.</li>
+      <li>서버로 보내지 않고, 따로 수집하거나 저장하지 않아요.</li>
+      <li>다음에 편하게 보실 수 있도록 지금 쓰는 브라우저에만 잠시 보관돼요.</li>
+      <li>오른쪽 위 ↻ 버튼을 누르면 보관된 정보가 바로 지워져요.</li>
+    </ul></div>
+    <button type="button" class="in-go" id="inGo">알아보기</button>
+    <p class="in-note">재미로 보는 운세예요. 중요한 결정은 스스로 판단해 주세요.</p>
+  </div>
+</section>
 <div id="log" aria-live="polite"></div>
 <div class="dock" id="dock"><div id="chips"></div>
 <form id="f" autocomplete="off"><input id="in" type="text" placeholder="하고 싶은 말을 적어 주세요" aria-label="메시지" autocomplete="off"><button id="send" type="submit">보내기</button></form>
@@ -207,8 +303,8 @@ form{display:flex;gap:8px}
   function send(v,label){ if(busy) return; inp.removeAttribute('inputmode');
     var me=function(){ bubble('me',esc(label||v)); };
     if(v==='__use'){ me(); show(X.load(ME_KEY)); return; }
-    if(v==='__new'){ me(); askName(); return; }
-    if(v==='__addm'){ me(); draft=X.load(ME_KEY)||{}; askMbti(); return; }
+    if(v==='__new'){ me(); openIntro({}); return; }
+    if(v==='__addm'){ me(); openIntro(X.load(ME_KEY)||{}, true); return; }
     if(v.indexOf('__go:')===0){ me(); location.href=v.slice(5); return; }
     if(v==='__skip'&&step==='name'){ me(); draft.name=''; askBirth(); return; }
     if(v.indexOf('__c:')===0&&step==='cal'){ me(); var c=v.slice(4); draft.cal=c==='solar'?'solar':'lunar'; draft.leap=c==='leap'; if(!X.toSolar(draft.y,draft.m,draft.d,draft.cal==='lunar',draft.leap)){ bot([draft.cal==='lunar'?'없는 음력 날짜예요. 윤달인지 다시 확인해 주세요.':'없는 날짜예요. 다시 확인해 주세요.'], askBirth); return; } askHour(); return; }
@@ -226,8 +322,36 @@ form{display:flex;gap:8px}
   chips.addEventListener('click',function(e){ var b=e.target.closest('button'); if(b) send(b.getAttribute('data-v'), b.textContent); });
   $('f').addEventListener('submit',function(e){ e.preventDefault(); var v=inp.value.trim(); if(!v||busy) return; inp.value=''; send(v); });
   /* ↻: 기존 페이지처럼 저장한 정보를 지우고 처음부터 */
-  $('reset').addEventListener('click',function(){ gen++; busy=false; X.remove(ME_KEY); X.remove(PARTNER_KEY); draft={}; start(); });
-  start();
+  $('reset').addEventListener('click',function(){ gen++; busy=false; X.remove(ME_KEY); X.remove(PARTNER_KEY); draft={}; log.innerHTML=''; setChips([]); openIntro({}); });
+  /* ===== 입력 페이지 ===== */
+  var intro=$('intro'), inCal='solar', inG='';
+  function segSet(box,v){ [].forEach.call(box.querySelectorAll('button'),function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-v')===v)); }); }
+  (function fill(){ var y=$('inY'), m=$('inM'), d=$('inD'), h=$('inH'), mb=$('inMbti'), i, o;
+    y.innerHTML='<option value="">년</option>'; for(i=t.y;i>=1930;i--) y.insertAdjacentHTML('beforeend','<option value="'+i+'">'+i+'년</option>');
+    m.innerHTML='<option value="">월</option>'; for(i=1;i<=12;i++) m.insertAdjacentHTML('beforeend','<option value="'+i+'">'+i+'월</option>');
+    d.innerHTML='<option value="">일</option>'; for(i=1;i<=31;i++) d.insertAdjacentHTML('beforeend','<option value="'+i+'">'+i+'일</option>');
+    h.innerHTML=X.HOURS.map(function(x,k){ return '<option value="'+(k-1)+'">'+x+'</option>'; }).join('');
+    mb.innerHTML='<option value="">모름</option>'+MBTIS.map(function(x){ return '<option value="'+x+'">'+x+'</option>'; }).join('');
+  })();
+  $('inCal').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; inCal=b.getAttribute('data-v'); segSet($('inCal'),inCal); $('inLeapWrap').hidden=inCal!=='lunar'; });
+  $('inG').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; inG=b.getAttribute('data-v'); segSet($('inG'),inG); });
+  function openIntro(p, focusMbti){ p=p||{}; $('inErr').textContent='';
+    $('inName').value=p.name||''; inCal=p.cal==='lunar'?'lunar':'solar'; segSet($('inCal'),inCal); $('inLeapWrap').hidden=inCal!=='lunar'; $('inLeap').checked=!!p.leap;
+    $('inY').value=p.y||''; $('inM').value=p.m||''; $('inD').value=p.d||''; $('inH').value=(p.hour===undefined||p.hour===null)?'-1':String(p.hour);
+    inG=p.gender||''; segSet($('inG'),inG); $('inMbti').value=p.mbti||'';
+    intro.hidden=false; intro.scrollTop=0; if(focusMbti) setTimeout(function(){ $('inMbti').scrollIntoView({block:'center'}); $('inMbti').focus(); },50); }
+  $('inGo').addEventListener('click',function(){
+    var y=+$('inY').value, m=+$('inM').value, d=+$('inD').value, err=$('inErr');
+    if(!y||!m||!d){ err.textContent='생년월일을 모두 골라 주세요.'; $('inY').focus(); return; }
+    if(!inG){ err.textContent='성별을 골라 주세요.'; return; }
+    var leap=inCal==='lunar'&&$('inLeap').checked, sol=X.toSolar(y,m,d,inCal==='lunar',leap);
+    if(!sol){ err.textContent=inCal==='lunar'?'없는 음력 날짜예요. 윤달인지 다시 확인해 주세요.':'없는 날짜예요. 다시 확인해 주세요.'; return; }
+    var p={name:$('inName').value.trim().slice(0,12),cal:inCal,leap:leap,y:y,m:m,d:d,hour:+$('inH').value,gender:inG,mbti:$('inMbti').value,solar:sol};
+    X.save(ME_KEY,p); err.textContent=''; intro.hidden=true;
+    gen++; busy=false; log.innerHTML=''; step=''; setPh(); bubble('me','알아보기'); show(p);
+  });
+  openIntro(X.load(ME_KEY));
+
 })();
 </script>
 <script src="site-menu.js?v=10"></script>
