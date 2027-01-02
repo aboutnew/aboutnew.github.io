@@ -169,8 +169,8 @@ var CH = (function(){
   C.intro = function(cfg){
     if (!IN){
       var stageImg = $('.cx-bg'), el = document.createElement('div'); el.className = 'cx-intro';
-      var h = '<div class="cx-in-wrap"><div class="cx-in-hero"><img src="' + (stageImg ? stageImg.getAttribute('src') : '') + '" alt=""><div class="cx-in-ht"><small>' + C.esc(cfg.small || '') + '</small><h1>' + C.esc(C.title()) + '</h1></div></div>'
-        + '<p class="cx-in-lead">' + C.lead() + '</p>'
+      var h = '<div class="cx-in-wrap"><div class="cx-in-hero"><img src="' + (stageImg ? stageImg.getAttribute('src') : '') + '" alt=""><div class="cx-in-ht"><small>' + C.esc(cfg.small || '') + '</small><h1>' + C.esc(cfg.title || C.title()) + '</h1></div></div>'
+        + '<p class="cx-in-lead">' + (cfg.lead || C.lead()) + '</p>'
         + '<div class="cx-in-sec"><h2>이런 걸 알 수 있어요</h2><div class="cx-in-feat"></div></div>'
         + '<div class="cx-in-sec"><h2>어떻게 풀이하나요?</h2><ol class="cx-in-steps">' + cfg.steps.map(function(st, i){ return '<li><em>' + (i + 1) + '</em><p><b>' + st[0] + '</b><span>' + st[1] + '</span></p></li>'; }).join('') + '</ol></div>'
         + (cfg.why ? '<div class="cx-in-sec"><h2>' + cfg.why[0] + '</h2><div class="cx-in-why">' + cfg.why.slice(1).map(function(x){ return '<p>' + x + '</p>'; }).join('') + '</div></div>' : '')
@@ -199,7 +199,7 @@ var CH = (function(){
     IN.tab = i;
     $$('.cx-in-tabs button', IN.el).forEach(function(b){ b.setAttribute('aria-pressed', String(+b.getAttribute('data-i') === i)); });
     var menu = $(t.menu);
-    $('.cx-in-feat', IN.el).innerHTML = menu ? $$('button[data-view]', menu).filter(function(b){ return !b.hidden; }).map(function(b){
+    $('.cx-in-feat', IN.el).innerHTML = t.feats ? t.feats.map(function(f){ return '<div><i>✦</i><p><b>' + f[0] + '</b><span>' + f[1] + '</span></p></div>'; }).join('') : menu ? $$('button[data-view]', menu).filter(function(b){ return !b.hidden; }).map(function(b){
       var tt = b.firstChild && b.firstChild.nodeType === 3 ? b.firstChild.textContent.trim() : b.textContent.trim(), sm = $('small', b);
       return '<div><i>✦</i><p><b>' + C.esc(tt) + '</b><span>' + C.esc(sm ? sm.textContent : '') + '</span></p></div>'; }).join('') : '';
     $('.cx-in-err', IN.el).textContent = '';

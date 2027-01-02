@@ -44,7 +44,7 @@
     ['모아 보기', 'fortune-classic-tarot-cards.html', [['타로 카드 뜻', 'fortune-classic-tarot-cards.html'], ['12별자리', 'fortune-classic-star-signs.html'], ['MBTI 16유형', 'fortune-love-mbti.html']]]
   ] : [
     ['MBTI 연애 운세', 'love-chat.html', [['만남', 'meet-chat.html'], ['연애', 'couple-chat.html'], ['결혼·재물', 'marry-chat.html']]],
-    ['정통 운세', 'classic-chat.html', [['사주', 'saju-chat.html'], ['타로', 'tarot-chat.html'], ['점성술', 'star-chat.html']]],
+    ['정통 운세', 'classic-chat.html', [['사주', 'saju-chat.html'], ['토정비결', 'tojeong-chat.html'], ['타로', 'tarot-chat.html'], ['점성술', 'star-chat.html']]],
     ['오늘의 행운', 'lucky-chat.html', [['포춘쿠키', 'lucky-chat.html#cookie'], ['운세 제비뽑기', 'lucky-chat.html#omikuji'], ['동전 점', 'lucky-chat.html#coin'], ['해답의 책', 'lucky-chat.html#book'], ['행운 번호', 'lucky-chat.html#number'], ['주사위 행운', 'lucky-chat.html#dice'], ['화살표 돌리기', 'lucky-chat.html#arrow'], ['원판 돌리기', 'lucky-chat.html#wheel']]],
     ['꿈 해몽', 'dream-chat.html', []],
     ['모아 보기', 'tarot-cards-chat.html', [['타로 카드 뜻', 'tarot-cards-chat.html'], ['12별자리', 'star-signs-chat.html'], ['MBTI 16유형', 'mbti-chat.html']]]
