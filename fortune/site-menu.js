@@ -3,22 +3,22 @@
 (function(){
   var IMG = 'https://select-link.com/wp-content/uploads/2026/11/SL_logo-150x150.png';
   var css = ''
-    + '.sm,.sm *{box-sizing:border-box}.sm{position:fixed;inset:0;z-index:100000;visibility:hidden;transition:visibility 0s linear .4s;font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}'
-    + '.sm.on{visibility:visible;transition:none}'
+    + '.smw,.smw *{box-sizing:border-box}.smw{position:fixed;inset:0;z-index:100000;visibility:hidden;transition:visibility 0s linear .4s;font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}'
+    + '.smw.on{visibility:visible;transition:none}'
     + '.sm-bg{position:absolute;inset:0;background:rgba(6,4,12,.62);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;transition:opacity .35s ease}'
-    + '.sm.on .sm-bg{opacity:1}'
+    + '.smw.on .sm-bg{opacity:1}'
     + '.sm-p{position:absolute;top:0;right:0;bottom:0;width:100%;max-width:440px;display:flex;flex-direction:column;overflow-y:auto;color:#f3f0fa;'
     + 'background:radial-gradient(120% 60% at 100% 0%,rgba(139,108,240,.28),transparent 60%),radial-gradient(90% 50% at 0% 100%,rgba(233,196,124,.12),transparent 60%),#120f1c;'
     + 'border-left:1px solid rgba(233,196,124,.22);padding:12px 22px calc(26px + env(safe-area-inset-bottom));transform:translateX(100%);transition:transform .4s cubic-bezier(.22,.8,.2,1)}'
-    + '.sm.on .sm-p{transform:none}'
+    + '.smw.on .sm-p{transform:none}'
     + '.sm-top{display:flex;align-items:center;justify-content:space-between;min-height:56px}'
     + '.sm-logo{display:inline-flex;align-items:center;gap:9px;font-size:21px;font-weight:800;color:#fff;text-decoration:none}'
     + '.sm-logo img{width:32px;height:32px;border-radius:8px;display:block}'
     + '.sm-x{width:48px;height:48px;border-radius:50%;border:1px solid rgba(233,196,124,.35);background:rgba(26,23,36,.7);color:#e9c47c;font-size:28px;line-height:1;cursor:pointer;transition:transform .3s ease}'
     + '.sm-x:active{transform:rotate(90deg)}'
-    + '.sm-l{list-style:none;margin:14px 0 0;padding:0}.sm-l li::before{content:none!important}.sm a{box-shadow:none}'
+    + '.sm-l{list-style:none;margin:14px 0 0;padding:0}.sm-l li::before{content:none!important}.smw a{box-shadow:none}'
     + '.sm-l > li{padding:16px 0;border-bottom:1px solid rgba(233,196,124,.14);opacity:0;transform:translateY(12px);transition:opacity .35s ease,transform .35s ease}'
-    + '.sm.on .sm-l > li{opacity:1;transform:none}'
+    + '.smw.on .sm-l > li{opacity:1;transform:none}'
     + '.sm-g{display:flex;align-items:center;justify-content:space-between;min-height:44px;font-size:24px;font-weight:800;letter-spacing:-.02em;color:#f3f0fa;text-decoration:none}'
     + '.sm-g::after{content:"›";font-size:26px;color:#e9c47c;font-weight:400}'
     + '.sm-g.on{color:#e9c47c}'
@@ -27,7 +27,7 @@
     + '.sm-s a:active{background:#e9c47c;color:#1a1205;border-color:#e9c47c}'
     + '.sm-s a.on{background:linear-gradient(135deg,#f3d89c,#d4a257);color:#1a1205;border-color:transparent}'
     + '.sm-ft{margin-top:auto;padding-top:22px;opacity:0;transition:opacity .4s ease .35s}'
-    + '.sm.on .sm-ft{opacity:1}'
+    + '.smw.on .sm-ft{opacity:1}'
     + '.sm-fl{display:flex;flex-wrap:wrap;gap:8px}'
     + '.sm-fl a{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 15px;border-radius:999px;border:1px solid rgba(233,196,124,.35);font-size:15px;font-weight:700;color:#e9c47c;text-decoration:none}'
     + '.sm-fl svg{width:18px;height:18px}'
@@ -53,7 +53,7 @@
   var here = location.pathname.split('/').pop() || 'index.html';
   function build(){
     var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
-    var el = document.createElement('div'); el.className = 'sm'; el.setAttribute('aria-hidden', 'true');
+    var el = document.createElement('div'); el.className = 'smw'; el.setAttribute('aria-hidden', 'true');
     var h = '<div class="sm-bg"></div><nav class="sm-p" aria-label="전체 메뉴"><div class="sm-top"><a class="sm-logo" href="index.html"><img src="' + IMG + '" alt="" width="32" height="32">셀렉 운세</a><button type="button" class="sm-x" aria-label="메뉴 닫기">×</button></div><ul class="sm-l">';
     menu.forEach(function(g, i){
       h += '<li style="transition-delay:' + (0.08 + i * 0.06).toFixed(2) + 's"><a class="sm-g' + (g[1] === here && g[0] !== '모아 보기' ? ' on' : '') + '" href="' + g[1] + '">' + g[0] + '</a><div class="sm-s">';
