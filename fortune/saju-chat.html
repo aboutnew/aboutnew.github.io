@@ -610,6 +610,7 @@ body{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",
 #sla > .cx-pop{position:fixed!important;z-index:50!important;top:0;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:rgba(6,5,12,.88);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;flex-direction:column}
 #sla .cx-pop-in{flex:1;overflow-y:auto;display:flex;flex-direction:column;padding:70px 12px 24px}
 #sla .cx-pop-in > *{margin:auto 0}
+#sla .cx-pop-body .box{margin-bottom:10px}
 #sla .cx-pop-x{position:absolute;top:14px;right:14px;z-index:2;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.5);color:#fff;font-size:28px;line-height:1;cursor:pointer}
 #sla .cx-pop-t{position:absolute;top:24px;left:18px;font-size:15px;font-weight:700;color:rgba(255,255,255,.85)}
 #sla .cx-ph{padding:6px 4px;color:rgba(255,255,255,.85)}
@@ -2280,7 +2281,26 @@ var SLX = (function(){
 <script>
 (function(){ var C=CH, $=function(s){ return C.$(s); };
  function step(id){ return !$(id).hidden; }
- var mode='', menuShown=false, usShown=false;
+ var mode='', menuShown=false, usShown=false, pop=null, priv=null;
+ /* 내 사주(신년운세) 정보 입력은 팝업에서: 닫기(×)를 누르거나, 풀이 보기 버튼을 눌러 결과가 나오면 닫힙니다 */
+ function openForm(){
+  if (pop) return;
+  var root=document.getElementById('sla');
+  if (!priv) priv=C.privacy();
+  pop=document.createElement('div'); pop.className='cx-pop';
+  pop.innerHTML='<span class="cx-pop-t">내 정보 넣기</span><button type="button" class="cx-pop-x" aria-label="닫기">×</button><div class="cx-pop-in"><div class="cx-pop-body"></div></div>';
+  var body=pop.querySelector('.cx-pop-body');
+  [$('#sla-formbox'), $('#sla-load'), priv].forEach(function(el){ if (el) body.appendChild(el); });
+  root.appendChild(pop); root.classList.add('cx-popon');
+  pop.querySelector('.cx-pop-x').addEventListener('click', closeForm);
+ }
+ function closeForm(){
+  if (!pop) return;
+  var root=document.getElementById('sla');
+  [$('#sla-formbox'), $('#sla-load'), priv].forEach(function(el){ if (el) C.holder.appendChild(el); });
+  root.removeChild(pop); pop=null; root.classList.remove('cx-popon');
+ }
+ function formChips(){ C.chips([['입력 창 열기', function(){ openForm(); formChips(); }], ['사주 궁합 보기', function(){ closeForm(); us(); }]].concat(C.navChips())); }
  function tidy(){ C.$$('.cx-b.panel').forEach(function(p){ var vis=[].some.call(p.children,function(c){ return !c.hidden && c.offsetHeight>0; }); p.parentNode.style.display=vis?'':'none'; }); }
  function meMenu(){ return C.menuChips($('#sla-menu'), function(b){ C.result($('#sla-out'), function(){ b.click(); }); C.chips(meList()); }); }
  function meList(){ return meMenu().concat([['사주 궁합 보기', us], ['정보 수정', function(){ $('#sla-edit').click(); }]]).concat(C.navChips()); }
@@ -2288,7 +2308,7 @@ var SLX = (function(){
  function usList(){ return usMenu().concat([['내 사주 보기', me], ['두 사람 정보 수정', function(){ $('#slb-pairedit').click(); }]]).concat(C.navChips()); }
  function me(){ mode='me'; $('#sla-tab-me').click();
   if (step('#sla-step2')) showMeResult();
-  else C.say(['생년월일을 넣고 아래 \'무료로 사주 풀이 보기\'를 눌러 주세요. 시간을 모르면 \'모름\'을 누르면 돼요.'], function(){ C.panel([$('#sla-formbox'), $('#sla-load')]); C.chips([['사주 궁합 보기', us]].concat(C.navChips())); });
+  else C.say(['팝업에서 별명과 생년월일을 넣고 \'무료로 사주 풀이 보기\'를 눌러 주세요. 시간을 모르면 \'모름\'을 누르면 돼요.'], function(){ openForm(); formChips(); });
  }
  function showMeResult(){ C.say(['사주 풀이가 나왔어요. 한눈에 보기부터 확인해 보세요.'], function(){ C.panel([$('#sla-who'), $('#sla-glance')], {top:true}); C.say(['더 보고 싶은 운세를 골라 주세요.'], function(){ C.chips(meList()); }); }); }
  function us(){ mode='us'; $('#sla-tab-us').click();
@@ -2298,11 +2318,11 @@ var SLX = (function(){
  function showUsResult(){ C.say(['두 사람의 궁합을 풀어 봤어요.'], function(){ C.panel([$('#slb-pairbar')], {top:true}); C.say(['보고 싶은 궁합을 골라 주세요.'], function(){ C.chips(usList()); }); }); }
  new MutationObserver(function(){
   tidy();
-  if (mode==='me'){ var s2=step('#sla-step2'); if (s2 && !menuShown){ menuShown=true; showMeResult(); } if (!s2 && menuShown && step('#sla-step1')){ menuShown=false; C.say(['정보를 고친 뒤 \'무료로 사주 풀이 보기\'를 눌러 주세요.'], function(){ C.panel([$('#sla-formbox'), $('#sla-load')], {top:true}); C.chips([['사주 궁합 보기', us]].concat(C.navChips())); }); } }
+  if (mode==='me'){ var s2=step('#sla-step2'); if (s2 && !menuShown){ menuShown=true; closeForm(); showMeResult(); } if (!s2 && menuShown && step('#sla-step1')){ menuShown=false; C.say(['팝업에서 정보를 고친 뒤 \'무료로 사주 풀이 보기\'를 눌러 주세요.'], function(){ openForm(); formChips(); }); } }
   if (mode==='us'){ var u2=step('#slb-step2'); if (u2 && !usShown){ usShown=true; showUsResult(); } if (!u2 && usShown && step('#slb-step1')){ usShown=false; C.say(['정보를 고친 뒤 \'무료로 궁합 보기\'를 눌러 주세요.'], function(){ C.panel([$('#slb-step1'), $('#slb-load')], {top:true}); C.chips([['내 사주 보기', me]].concat(C.navChips())); }); } }
  }).observe(document.getElementById('sla'), {attributes:true, attributeFilter:['hidden'], subtree:true});
- C.init({root:'#sla', reset:function(){ $('#sla-refresh').click(); }, start:function(){
-  mode=''; menuShown=step('#sla-step2'); usShown=step('#slb-step2'); $('#sla-out').innerHTML=''; $('#slb-out').innerHTML='';
+ C.init({root:'#sla', reset:function(){ closeForm(); $('#sla-refresh').click(); }, start:function(){
+  closeForm(); mode=''; menuShown=step('#sla-step2'); usShown=step('#slb-step2'); $('#sla-out').innerHTML=''; $('#slb-out').innerHTML='';
   C.say(['<b>'+C.title()+'</b><br>'+C.lead(), '무엇을 볼까요?'], function(){ C.chips([['내 사주 보기', me], ['사주 궁합 보기', us]].concat(C.navChips())); });
  }});
 })();
