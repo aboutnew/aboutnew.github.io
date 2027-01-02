@@ -58,7 +58,7 @@ h3{font-size:22px;margin:28px 0 6px} h4{font-size:19px;margin:16px 0 4px}
   $('dr-ex').innerHTML='<p>예시를 눌러 보세요:</p>'+EX.map(function(s){return '<button type="button" class="dr-exb">'+esc(s)+'</button>';}).join(' ');
   $('dr-ex').addEventListener('click',function(e){ var b=e.target.closest('.dr-exb'); if(!b||!D.length) return; $('dr-in').value=b.textContent; show(); });
   $('dr-go').addEventListener('click',function(){ if(!D.length){ $('dr-out').innerHTML='<p>해몽 정보를 불러오는 중이에요. 잠시 후 다시 눌러 주세요.</p>'; return; } show(); });
-  fetch('dreams.json?v='+Date.now()).then(function(r){ return r.json(); }).then(function(d){ D=d; }).catch(function(){ $('dr-out').innerHTML='<p>해몽 정보를 불러오지 못했어요. 새로고침해 주세요.</p>'; });
+  fetch('../dreams.json?v='+Date.now()).then(function(r){ return r.json(); }).then(function(d){ D=d; }).catch(function(){ $('dr-out').innerHTML='<p>해몽 정보를 불러오지 못했어요. 새로고침해 주세요.</p>'; });
 })();
 
 </script>

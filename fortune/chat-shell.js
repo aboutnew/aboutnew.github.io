@@ -104,7 +104,7 @@ var CH = (function(){
     ['/fortune/love/meet/', 'meet-chat.html'], ['/fortune/love/dating/', 'couple-chat.html'], ['/fortune/love/marry/', 'marry-chat.html'],
     ['/fortune/love/mbti/', 'mbti-chat.html'], ['/fortune/love/', 'love-chat.html'],
     ['/fortune/lucky/', 'lucky-chat.html'], ['/fortune/luck/', 'lucky-chat.html'], ['/fortune/all/', 'home-chat.html'],
-    ['/fortune/me/', 'saju-chat.html'], ['/fortune/us/', 'saju-chat.html'], ['/fortune/', 'home-chat.html']
+    ['/fortune/me/', 'saju-chat.html'], ['/fortune/us/', 'saju-chat.html'], ['/fortune/', 'index.html']
   ];
   C.link = function(h){
     if (!h) return h;
