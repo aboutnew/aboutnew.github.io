@@ -88,8 +88,26 @@ img{display:block}
 .banner em{flex:0 0 auto;font-style:normal;padding:10px 16px;border-radius:999px;background:var(--gold);color:#1a1205;font-weight:800;font-size:15px}
 
 /* 바닥글 */
-.ft{margin-top:40px;padding:24px 18px 10px;border-top:1px solid var(--line);font-size:14px;color:var(--sub);line-height:1.7}
-.ft b{color:#f3f0fa}
+.ft{margin-top:40px;padding:26px 18px 10px;border-top:1px solid var(--line);font-size:14px;color:var(--sub);line-height:1.7}
+/* 오늘의 운세(블로그 새 글) */
+.daily{display:flex;flex-direction:column;gap:10px;padding:0 18px}
+.dcard{display:block;padding:16px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.dcard small{display:block;font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--gold)}
+.dcard b{display:block;margin:6px 0 10px;font-size:17px;line-height:1.45;font-weight:700}
+.dcard span{font-size:15px;color:var(--sub)}
+.dmore{display:block;margin:12px 18px 0;padding:14px;border-radius:999px;border:1px solid var(--line);text-align:center;font-size:16px;font-weight:700;color:#fff}
+.dload{padding:18px;color:var(--sub);font-size:15px;text-align:center}
+/* 바닥글 */
+.ft-logo{font-size:22px;font-weight:800;color:var(--gold)}
+.ft-tag{margin:4px 0 14px;font-size:15px;color:var(--sub)}
+.sns{display:flex;gap:10px;margin-bottom:22px}
+.sns a{display:flex;align-items:center;gap:8px;height:46px;padding:0 16px 0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:15px;font-weight:600;color:#fff}
+.sns svg{width:24px;height:24px}
+.ft-cols{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ft-cols h5{margin:0 0 6px;font-size:14px;color:#f3f0fa}
+.ft-cols a{display:block;padding:5px 0;font-size:15px;color:var(--sub)}
+.ft-note{margin:16px 0 0;font-size:14px;color:var(--sub);line-height:1.7}
+
 
 /* 아래 탭 */
 .tab{position:fixed;left:50%;transform:translateX(-50%);bottom:0;z-index:30;width:100%;max-width:480px;display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom));background:rgba(14,12,21,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
@@ -217,9 +235,22 @@ img{display:block}
   <div><b>정통 운세 한곳에서</b><span>사주·타로·점성술을 모두 무료로</span></div><em>보러 가기</em>
 </a>
 
+<!-- 오늘의 운세: 블로그에 매일 올라오는 새 글 -->
+<section class="sec">
+  <div class="sec-h"><h2>오늘의 운세</h2><a href="https://fortune.select-link.com/">전체 보기</a></div>
+  <p class="sec-d">매일 아침 띠·MBTI·별자리 무료 운세를 올립니다.</p>
+  <div class="daily" id="daily"><div class="dload">오늘의 운세를 불러오고 있어요…</div></div>
+</section>
+
 <footer class="ft">
-  <b>셀렉 운세</b><br>
-  재미로 보는 콘텐츠입니다. 입력하신 정보는 서버로 보내지 않고, 지금 쓰는 브라우저에만 보관돼요.
+  <div class="ft-logo">셀렉 운세</div>
+  <div class="ft-tag">슬기로운 선택, 오늘의 운세</div>
+  <div class="sns"><a href="https://www.instagram.com/about_mbti_" target="_blank" rel="noopener" aria-label="인스타그램"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>인스타그램</a></div>
+  <div class="ft-cols">
+    <div><h5>운세 보기</h5><a href="../lucky-chat.html">오늘의 행운</a><a href="../dream-chat.html">꿈 해몽</a><a href="../love-chat.html">MBTI 연애 운세</a><a href="../saju-chat.html">사주 보기</a><a href="../tarot-chat.html">타로 보기</a><a href="../star-chat.html">점성술 보기</a></div>
+    <div><h5>모아 보기</h5><a href="../tarot-cards-chat.html">타로 카드 78장 뜻</a><a href="../star-signs-chat.html">12별자리 성격</a><a href="../mbti-chat.html">MBTI 16유형 성격</a><a href="https://fortune.select-link.com/">오늘의 운세 모음</a></div>
+  </div>
+  <p class="ft-note">재미로 보는 콘텐츠입니다. 입력하신 정보는 서버로 보내지 않고, 지금 쓰는 브라우저에만 보관돼요.</p>
 </footer>
 
 <nav class="tab" aria-label="아래 메뉴">
@@ -239,6 +270,7 @@ img{display:block}
     <h4>연애 운세</h4><a href="../love-chat.html">MBTI 연애 운세</a><a href="../meet-chat.html">만남 운세</a><a href="../couple-chat.html">연애 운세</a><a href="../marry-chat.html">결혼·재물 운세</a>
     <h4>정통 운세</h4><a href="../classic-chat.html">정통 운세</a><a href="../saju-chat.html">사주 보기</a><a href="../tarot-chat.html">타로 보기</a><a href="../star-chat.html">점성술 보기</a>
     <h4>모아 보기</h4><a href="../tarot-cards-chat.html">타로 카드 78장 뜻</a><a href="../star-signs-chat.html">12별자리 성격</a><a href="../mbti-chat.html">MBTI 16유형 성격</a>
+    <h4>소식</h4><a href="https://fortune.select-link.com/">오늘의 운세 모음</a><a href="https://www.instagram.com/about_mbti_" target="_blank" rel="noopener">인스타그램</a>
   </div>
 </div>
 
@@ -265,6 +297,15 @@ img{display:block}
   hero.addEventListener('mouseenter',hold); hero.addEventListener('mouseleave',release);
   window.addEventListener('resize',function(){ jumpTo(cur<0?N:(cur%N)+N); });
   jumpTo(N); play();
+  /* 오늘의 운세: 블로그 새 글 3개를 불러와 보여 줍니다 */
+  window.slDaily=function(d){
+    var box=document.getElementById('daily'), list=((d&&d.feed&&d.feed.entry)||[]).filter(function(e){ return /오늘의 운세/.test(e.title.$t); }).slice(0,3);
+    if(!list.length){ box.innerHTML='<a class="dmore" href="https://fortune.select-link.com/" style="margin:0">오늘의 운세 보러 가기 →</a>'; return; }
+    box.innerHTML=list.map(function(e){ var l=(e.link||[]).filter(function(x){ return x.rel==='alternate'; })[0]; var t=e.title.$t.replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; });
+      return '<a class="dcard" href="'+(l?l.href:'https://fortune.select-link.com/')+'"><small>DAILY FORTUNE</small><b>'+t+'</b><span>운세 보기 →</span></a>'; }).join('');
+  };
+  (function(){ var sc=document.createElement('script'); sc.src='https://fortune.select-link.com/feeds/posts/summary?alt=json-in-script&max-results=10&callback=slDaily';
+    sc.onerror=function(){ window.slDaily(null); }; document.body.appendChild(sc); })();
   var sheet=document.getElementById('sheet');
   function open(e){ if(e) e.preventDefault(); sheet.classList.add('open'); sheet.setAttribute('aria-hidden','false'); }
   function close(){ sheet.classList.remove('open'); sheet.setAttribute('aria-hidden','true'); }
