@@ -1200,7 +1200,7 @@ var SLX = (function(){
 <script>
 CH.menuPage({root:'#slr',out:'#slr-out',menu:'#slr-menu',refresh:'#slr-refresh',
  intro:['마음속 질문을 하나 떠올려 주세요.'], ask:'어떤 타로를 볼까요? 카드는 팝업에서 섞고 고를 수 있어요.'});
-/* 카드를 섞고 고르는 동안은 팝업으로, 결과는 채팅에 */
+/* 카드 고르기와 결과는 팝업에서, 닫기(×)를 누를 때만 닫히고 결과는 채팅에 남깁니다 */
 (function(){ var C=CH, root=document.getElementById('slr'), out=document.getElementById('slr-out'), pop=null, ph=null, closing=0;
  function openPop(){
   if (pop) return;
@@ -1222,7 +1222,6 @@ CH.menuPage({root:'#slr',out:'#slr-out',menu:'#slr-menu',refresh:'#slr-refresh',
  new MutationObserver(function(){
   var hasDeck=!!out.querySelector('.slt-stage');
   if (hasDeck && !pop && out.closest('.cx-row')) openPop();
-  else if (pop && !hasDeck && out.querySelector('.slt-flip') && !closing) closing=setTimeout(closePop, 2400);
  }).observe(out, {childList:true, subtree:true});
 })();
 </script>
