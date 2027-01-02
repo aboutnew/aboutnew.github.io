@@ -461,6 +461,43 @@ body{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",
 #cx-in{flex:1;min-width:0;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:13px 18px;font-size:17px;font-family:inherit;background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;-webkit-appearance:none;appearance:none}
 #cx-in::placeholder{color:rgba(255,255,255,.6)}
 #cx-send{flex:0 0 auto;border:0;background:#fff;color:#111;border-radius:999px;padding:0 20px;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer}
+/* 입력 페이지 */
+#slr.cx-log.cx-introon{-webkit-mask-image:none;mask-image:none}
+.cx-stage.cx-introon .cx-dock{display:none}
+.cx-stage.cx-introon::before{content:"";position:absolute;top:0;left:0;right:0;height:78px;z-index:4;pointer-events:none;background:linear-gradient(180deg,#0e0c15 62%,rgba(14,12,21,0))}
+#slr > .cx-intro{display:none}
+#slr.cx-introon > .cx-intro{display:block;position:fixed!important;z-index:3!important;top:0;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#0e0c15}
+#slr.cx-introon > .cx-row{visibility:hidden}
+#slr .cx-in-wrap{padding:76px 16px calc(28px + env(safe-area-inset-bottom));color:#f3f0fa}
+#slr .cx-in-hero{position:relative;aspect-ratio:4/3;border-radius:20px;overflow:hidden;background:#221d30}
+#slr .cx-in-hero img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
+#slr .cx-in-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(10,8,18,.9) 100%)}
+#slr .cx-in-ht{position:absolute;left:18px;right:18px;bottom:16px;z-index:1;text-align:left}
+#slr .cx-in-ht small{display:block;font-size:15px;font-weight:700;color:#e9c47c}
+#slr .cx-in-ht h1{margin:2px 0 0;font-size:30px;line-height:1.2;font-weight:800;letter-spacing:-.02em;color:#fff;-webkit-text-fill-color:#fff;background:none;font-family:inherit}
+#slr .cx-in-lead{margin:14px 2px 0;font-size:17px;line-height:1.6;color:rgba(243,240,250,.88);text-align:left}
+#slr .cx-in-sec{margin-top:28px;text-align:left}
+#slr .cx-in-sec > h2{margin:0 0 12px;font-size:20px;font-weight:800;letter-spacing:-.02em;color:#f3f0fa;-webkit-text-fill-color:#f3f0fa;background:none;font-family:inherit;text-align:left}
+#slr .cx-in-feat{display:grid;gap:10px}
+#slr .cx-in-feat > div,#slr .cx-in-steps li{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:rgba(26,23,36,.9);border:1px solid rgba(233,196,124,.16)}
+#slr .cx-in-feat i{flex:0 0 36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:16px;color:#c9b8ff;background:rgba(139,108,240,.2)}
+#slr .cx-in-feat p,#slr .cx-in-steps p{margin:0}
+#slr .cx-in-feat b,#slr .cx-in-steps b{display:block;font-size:17px;margin-bottom:2px;color:#f3f0fa}
+#slr .cx-in-feat span,#slr .cx-in-steps span{font-size:15px;line-height:1.55;color:rgba(243,240,250,.78)}
+#slr .cx-in-steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+#slr .cx-in-steps em{flex:0 0 30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;font-size:15px;color:#1a1205;background:linear-gradient(135deg,#f3d89c,#d4a257)}
+#slr .cx-in-why{padding:16px 18px;border-radius:16px;background:linear-gradient(135deg,rgba(139,108,240,.22),rgba(106,79,201,.12));border:1px solid rgba(166,140,255,.35);font-size:16px;line-height:1.65;color:rgba(243,240,250,.9)}
+#slr .cx-in-why p{margin:0 0 8px}#slr .cx-in-why p:last-child{margin:0}
+#slr .cx-in-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+#slr .cx-in-tabs button{height:52px;border-radius:12px;border:1.5px solid rgba(233,196,124,.28);background:rgba(14,12,21,.8);color:rgba(243,240,250,.8);font-size:17px;font-weight:700;font-family:inherit;cursor:pointer}
+#slr .cx-in-tabs button[aria-pressed="true"]{background:linear-gradient(135deg,#a68cff,#6a4fc9);color:#fff;border-color:transparent}
+#slr .cx-in-form > *{margin-bottom:12px}
+#slr .cx-in-form #sla-go,#slr .cx-in-form #slb-go{display:none!important}
+#slr .cx-in-err{min-height:1.2em;margin:4px 2px 0;font-size:15px;color:#ffb3a6;text-align:left}
+#slr .cx-in-priv .privacy{margin:10px 0 0}
+#slr .cx-in-go{display:block;width:100%;height:60px;margin-top:18px;border:0;border-radius:999px;background:linear-gradient(135deg,#f3d89c,#d4a257);color:#1a1205;font-size:19px;font-weight:800;font-family:inherit;cursor:pointer;box-shadow:0 10px 28px rgba(233,196,124,.25)}
+#slr .cx-in-go:disabled{opacity:.6}
+#slr .cx-in-note{margin:14px 0 0;text-align:center;font-size:13px;color:rgba(243,240,250,.5)}
 /* 카드 고르기 팝업 */
 #slr.cx-log.cx-popon{-webkit-mask-image:none;mask-image:none;z-index:6}
 #slr > .cx-pop{position:fixed!important;z-index:50!important;top:0;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:rgba(6,5,12,.88);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;flex-direction:column}
@@ -1223,7 +1260,7 @@ var SLX = (function(){
 })();
 </script>
 <script src="site-menu.js?v=10"></script>
-<script src="chat-shell.js?v=4"></script>
+<script src="chat-shell.js?v=5"></script>
 <script>
 CH.menuPage({root:'#slr',out:'#slr-out',menu:'#slr-menu',refresh:'#slr-refresh',
  intro:['마음속 질문을 하나 떠올려 주세요.'], ask:'어떤 타로를 볼까요? 카드는 팝업에서 섞고 고를 수 있어요.'});

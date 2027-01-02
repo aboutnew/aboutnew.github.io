@@ -608,6 +608,43 @@ body{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",
 #cx-in{flex:1;min-width:0;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:13px 18px;font-size:17px;font-family:inherit;background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;-webkit-appearance:none;appearance:none}
 #cx-in::placeholder{color:rgba(255,255,255,.6)}
 #cx-send{flex:0 0 auto;border:0;background:#fff;color:#111;border-radius:999px;padding:0 20px;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer}
+/* 입력 페이지 */
+#sla.cx-log.cx-introon{-webkit-mask-image:none;mask-image:none}
+.cx-stage.cx-introon .cx-dock{display:none}
+.cx-stage.cx-introon::before{content:"";position:absolute;top:0;left:0;right:0;height:78px;z-index:4;pointer-events:none;background:linear-gradient(180deg,#0e0c15 62%,rgba(14,12,21,0))}
+#sla > .cx-intro{display:none}
+#sla.cx-introon > .cx-intro{display:block;position:fixed!important;z-index:3!important;top:0;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#0e0c15}
+#sla.cx-introon > .cx-row{visibility:hidden}
+#sla .cx-in-wrap{padding:76px 16px calc(28px + env(safe-area-inset-bottom));color:#f3f0fa}
+#sla .cx-in-hero{position:relative;aspect-ratio:4/3;border-radius:20px;overflow:hidden;background:#221d30}
+#sla .cx-in-hero img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
+#sla .cx-in-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(10,8,18,.9) 100%)}
+#sla .cx-in-ht{position:absolute;left:18px;right:18px;bottom:16px;z-index:1;text-align:left}
+#sla .cx-in-ht small{display:block;font-size:15px;font-weight:700;color:#e9c47c}
+#sla .cx-in-ht h1{margin:2px 0 0;font-size:30px;line-height:1.2;font-weight:800;letter-spacing:-.02em;color:#fff;-webkit-text-fill-color:#fff;background:none;font-family:inherit}
+#sla .cx-in-lead{margin:14px 2px 0;font-size:17px;line-height:1.6;color:rgba(243,240,250,.88);text-align:left}
+#sla .cx-in-sec{margin-top:28px;text-align:left}
+#sla .cx-in-sec > h2{margin:0 0 12px;font-size:20px;font-weight:800;letter-spacing:-.02em;color:#f3f0fa;-webkit-text-fill-color:#f3f0fa;background:none;font-family:inherit;text-align:left}
+#sla .cx-in-feat{display:grid;gap:10px}
+#sla .cx-in-feat > div,#sla .cx-in-steps li{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:rgba(26,23,36,.9);border:1px solid rgba(233,196,124,.16)}
+#sla .cx-in-feat i{flex:0 0 36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:16px;color:#c9b8ff;background:rgba(139,108,240,.2)}
+#sla .cx-in-feat p,#sla .cx-in-steps p{margin:0}
+#sla .cx-in-feat b,#sla .cx-in-steps b{display:block;font-size:17px;margin-bottom:2px;color:#f3f0fa}
+#sla .cx-in-feat span,#sla .cx-in-steps span{font-size:15px;line-height:1.55;color:rgba(243,240,250,.78)}
+#sla .cx-in-steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+#sla .cx-in-steps em{flex:0 0 30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;font-size:15px;color:#1a1205;background:linear-gradient(135deg,#f3d89c,#d4a257)}
+#sla .cx-in-why{padding:16px 18px;border-radius:16px;background:linear-gradient(135deg,rgba(139,108,240,.22),rgba(106,79,201,.12));border:1px solid rgba(166,140,255,.35);font-size:16px;line-height:1.65;color:rgba(243,240,250,.9)}
+#sla .cx-in-why p{margin:0 0 8px}#sla .cx-in-why p:last-child{margin:0}
+#sla .cx-in-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+#sla .cx-in-tabs button{height:52px;border-radius:12px;border:1.5px solid rgba(233,196,124,.28);background:rgba(14,12,21,.8);color:rgba(243,240,250,.8);font-size:17px;font-weight:700;font-family:inherit;cursor:pointer}
+#sla .cx-in-tabs button[aria-pressed="true"]{background:linear-gradient(135deg,#a68cff,#6a4fc9);color:#fff;border-color:transparent}
+#sla .cx-in-form > *{margin-bottom:12px}
+#sla .cx-in-form #sla-go,#sla .cx-in-form #slb-go{display:none!important}
+#sla .cx-in-err{min-height:1.2em;margin:4px 2px 0;font-size:15px;color:#ffb3a6;text-align:left}
+#sla .cx-in-priv .privacy{margin:10px 0 0}
+#sla .cx-in-go{display:block;width:100%;height:60px;margin-top:18px;border:0;border-radius:999px;background:linear-gradient(135deg,#f3d89c,#d4a257);color:#1a1205;font-size:19px;font-weight:800;font-family:inherit;cursor:pointer;box-shadow:0 10px 28px rgba(233,196,124,.25)}
+#sla .cx-in-go:disabled{opacity:.6}
+#sla .cx-in-note{margin:14px 0 0;text-align:center;font-size:13px;color:rgba(243,240,250,.5)}
 /* 카드 고르기 팝업 */
 #sla.cx-log.cx-popon{-webkit-mask-image:none;mask-image:none;z-index:6}
 #sla > .cx-pop{position:fixed!important;z-index:50!important;top:0;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:rgba(6,5,12,.88);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;flex-direction:column}
@@ -2303,55 +2340,47 @@ var SLX = (function(){
 })();
 </script>
 <script src="site-menu.js?v=10"></script>
-<script src="chat-shell.js?v=4"></script>
+<script src="chat-shell.js?v=5"></script>
 <script>
 (function(){ var C=CH, $=function(s){ return C.$(s); };
  function step(id){ return !$(id).hidden; }
- var mode='', menuShown=false, usShown=false, priv=null;
- function privEl(){ if (!priv) priv=C.privacy(); return priv; }
- var doneHint=document.createElement('p'); doneHint.className='cx-pop-hint'; doneHint.textContent='오른쪽 위 닫기(×)를 누르면 채팅에서 다른 운세도 골라 볼 수 있어요.';
+ var mode='', inDone=false;
  function tidy(){ C.$$('.cx-b.panel').forEach(function(p){ var vis=[].some.call(p.children,function(c){ return !c.hidden && c.offsetHeight>0; }); p.parentNode.style.display=vis?'':'none'; }); }
- /* 정보 입력은 팝업에서. 팝업은 사용자가 닫기(×)를 눌러야만 닫혀요. 결과가 나오면 팝업 안에서 먼저 보여 주고, 닫으면 채팅에 이어져요. */
- function meForm(){ C.pop([$('#sla-formbox'), $('#sla-load'), privEl()], '내 정보 넣기', meClosed); C.chips(meWait()); }
- function meClosed(){ if (step('#sla-step2')) showMeResult(); else C.say(['정보를 넣으려면 \'입력 창 열기\'를 눌러 주세요.'], function(){ C.chips(meWait()); }); }
- function meWait(){ return [['입력 창 열기', meForm], ['사주 궁합 보기', us]].concat(C.navChips()); }
- function usForm(){ C.pop([$('#slb-step1'), $('#slb-load'), privEl()], '두 사람 정보 넣기', usClosed); C.chips(usWait()); }
- function usClosed(){ if (step('#slb-step2')) showUsResult(); else C.say(['정보를 넣으려면 \'입력 창 열기\'를 눌러 주세요.'], function(){ C.chips(usWait()); }); }
- function usWait(){ return [['입력 창 열기', usForm], ['내 사주 보기', me]].concat(C.navChips()); }
+ /* 원래 '풀이 보기' 버튼을 눌러, 풀이 중 화면이 나왔다가 결과 화면이 열리면 성공 */
+ function runGo(btn, load, s2, cb){
+  var seen=false, n=0; $(btn).click();
+  (function poll(){ n++; var L=!$(load).hidden; if(L) seen=true;
+   if(seen && !L && step(s2)) return cb(true);
+   if(!seen && n>5) return cb(false);
+   if(n>80) return cb(false);
+   setTimeout(poll,150); })();
+ }
+ var ICFG={ small:'2027 신년운세 · 토정비결 · 사주 궁합',
+  steps:[['생년월일로 사주 세우기','태어난 해·달·날·시간을 사주 달력(만세력)으로 바꿔 네 기둥(사주팔자)을 세워요. 태어난 시간을 모르면 세 기둥으로 봐요.'],
+         ['다섯 기운과 나의 중심 찾기','나무·불·흙·쇠·물 다섯 기운이 얼마나 있는지 세고, 나를 나타내는 기운(일간)을 찾아 타고난 성향을 풀어요.'],
+         ['2027년 흐름과 맞춰 보기','2027 정미년의 기운이 내 사주와 어떻게 만나는지 보고, 한 해 운세와 달마다 좋은 날을 알려 드려요. 궁합은 두 사람의 사주를 맞춰 봐요.']],
+  why:['왜 태어난 시간을 묻나요?','사주는 태어난 해·달·날·시간 네 가지로 세워요. 시간까지 알면 더 자세히 볼 수 있어요.','시간을 모르면 ‘모름’을 고르셔도 괜찮아요. 나머지 세 가지로 풀이해 드려요.'],
+  tabs:[{label:'내 사주', menu:'#sla-menu', els:function(){ return [$('#sla-formbox'), $('#sla-load')]; }, go:function(cb){ $('#sla-tab-me').click(); runGo('#sla-go','#sla-load','#sla-step2',cb); }},
+        {label:'사주 궁합', menu:'#slb-menu', els:function(){ return [$('#slb-step1'), $('#slb-load')]; }, go:function(cb){ $('#sla-tab-us').click(); runGo('#slb-go','#slb-load','#slb-step2',cb); }}],
+  done:function(i){ inDone=true; if(i===0){ mode='me'; showMeResult(); } else { mode='us'; showUsResult(); } } };
+ function openIntro(i,msg){ C.introOpen(ICFG, i||0, msg||''); }
  function meMenu(){ return C.menuChips($('#sla-menu'), function(b){ C.result($('#sla-out'), function(){ b.click(); }); C.chips(meList()); }); }
- function meList(){ return meMenu().concat([['사주 궁합 보기', us], ['정보 수정', function(){ $('#sla-edit').click(); }]]).concat(C.navChips()); }
+ function meList(){ return meMenu().concat([['사주 궁합 보기', function(){ us(); }], ['정보 수정', function(){ openIntro(0); }]]).concat(C.navChips()); }
  function usMenu(){ return C.menuChips($('#slb-menu'), function(b){ C.result($('#slb-out'), function(){ b.click(); }); C.chips(usList()); }); }
- function usList(){ return usMenu().concat([['내 사주 보기', me], ['두 사람 정보 수정', function(){ $('#slb-pairedit').click(); }]]).concat(C.navChips()); }
- function me(){ mode='me'; $('#sla-tab-me').click();
-  if (step('#sla-step2')) showMeResult();
-  else C.say(['팝업에서 별명과 생년월일을 넣고 \'무료로 사주 풀이 보기\'를 눌러 주세요. 시간을 모르면 \'모름\'을 누르면 돼요.'], meForm);
- }
+ function usList(){ return usMenu().concat([['내 사주 보기', function(){ me(); }], ['두 사람 정보 수정', function(){ openIntro(1); }]]).concat(C.navChips()); }
+ function me(){ mode='me'; $('#sla-tab-me').click(); if (step('#sla-step2')) showMeResult(); else openIntro(0); }
+ function us(){ mode='us'; $('#sla-tab-us').click(); if (step('#slb-step2')) showUsResult(); else openIntro(1); }
  function showMeResult(){ C.say(['사주 풀이가 나왔어요. 한눈에 보기부터 확인해 보세요.'], function(){ C.panel([$('#sla-who'), $('#sla-glance')], {top:true}); C.say(['더 보고 싶은 운세를 골라 주세요.'], function(){ C.chips(meList()); }); }); }
- function us(){ mode='us'; $('#sla-tab-us').click();
-  if (step('#slb-step2')) showUsResult();
-  else C.say(['팝업에서 두 사람의 생년월일을 넣고 관계를 고른 뒤 \'무료로 궁합 보기\'를 눌러 주세요.'], usForm);
- }
  function showUsResult(){ C.say(['두 사람의 궁합을 풀어 봤어요.'], function(){ C.panel([$('#slb-pairbar')], {top:true}); C.say(['보고 싶은 궁합을 골라 주세요.'], function(){ C.chips(usList()); }); }); }
- new MutationObserver(function(){
-  tidy();
-  if (mode==='me'){
-   var s2=step('#sla-step2');
-   if (s2 && !menuShown){ menuShown=true;
-    if (C.isPop()){ C.popRemove([$('#sla-formbox'), $('#sla-load'), priv]); C.popAdd([$('#sla-who'), $('#sla-glance'), doneHint]); C.popTop(); C.chips([]); }
-    else showMeResult(); }
-   if (!s2 && menuShown && step('#sla-step1')){ menuShown=false; C.say(['팝업에서 정보를 고친 뒤 \'무료로 사주 풀이 보기\'를 눌러 주세요.'], meForm); }
-  }
-  if (mode==='us'){
-   var u2=step('#slb-step2');
-   if (u2 && !usShown){ usShown=true;
-    if (C.isPop()){ C.popRemove([$('#slb-step1'), $('#slb-load'), priv]); C.popAdd([$('#slb-pairbar'), doneHint]); C.popTop(); C.chips([]); }
-    else showUsResult(); }
-   if (!u2 && usShown && step('#slb-step1')){ usShown=false; C.say(['팝업에서 정보를 고친 뒤 \'무료로 궁합 보기\'를 눌러 주세요.'], usForm); }
-  }
- }).observe(document.getElementById('sla'), {attributes:true, attributeFilter:['hidden'], subtree:true});
+ /* 결과 안의 '정보 수정' 버튼을 누르면 입력 페이지로 */
+ document.addEventListener('click', function(e){
+  if (e.target.closest && e.target.closest('#sla-edit') && !C.isIntro()){ setTimeout(function(){ openIntro(0); }, 0); }
+  if (e.target.closest && e.target.closest('#slb-pairedit') && !C.isIntro()){ setTimeout(function(){ openIntro(1); }, 0); }
+ }, true);
+ new MutationObserver(tidy).observe(document.getElementById('sla'), {attributes:true, attributeFilter:['hidden'], subtree:true});
  C.init({root:'#sla', reset:function(){ $('#sla-refresh').click(); }, start:function(){
-  mode=''; menuShown=step('#sla-step2'); usShown=step('#slb-step2'); $('#sla-out').innerHTML=''; $('#slb-out').innerHTML='';
-  C.say(['<b>'+C.title()+'</b><br>'+C.lead(), '무엇을 볼까요?'], function(){ C.chips([['내 사주 보기', me], ['사주 궁합 보기', us]].concat(C.navChips())); });
+  mode=''; $('#sla-out').innerHTML=''; $('#slb-out').innerHTML='';
+  openIntro(0);
  }});
 })();
 </script>

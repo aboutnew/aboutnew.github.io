@@ -163,9 +163,63 @@ var CH = (function(){
     return els.filter(function(e){ return e && !e.hidden; }).map(function(e){ var c = e.cloneNode(true); $$('button', c).forEach(function(b){ b.parentNode.removeChild(b); }); var t = [], w = document.createTreeWalker(c, NodeFilter.SHOW_TEXT), n; while ((n = w.nextNode())) t.push(n.nodeValue); return C.esc(t.join(' ').replace(/\s+/g, ' ').replace(/ ·/g, ' ·').trim()); }).join('<br>');
   };
 
+  /* ===== 입력 페이지: 채팅 전에 카드 그림·설명·입력 칸·개인정보 안내·'알아보기' 버튼을 먼저 보여 줍니다 ===== */
+  var IN = null;
+  C.detachOut = function(out){ if (outBubble && outEl === out && out.closest('.cx-row')){ outBubble.replaceChild(freeze(out), out); holder.appendChild(out); outBubble = null; } };
+  C.intro = function(cfg){
+    if (!IN){
+      var stageImg = $('.cx-bg'), el = document.createElement('div'); el.className = 'cx-intro';
+      var h = '<div class="cx-in-wrap"><div class="cx-in-hero"><img src="' + (stageImg ? stageImg.getAttribute('src') : '') + '" alt=""><div class="cx-in-ht"><small>' + C.esc(cfg.small || '') + '</small><h1>' + C.esc(C.title()) + '</h1></div></div>'
+        + '<p class="cx-in-lead">' + C.lead() + '</p>'
+        + '<div class="cx-in-sec"><h2>이런 걸 알 수 있어요</h2><div class="cx-in-feat"></div></div>'
+        + '<div class="cx-in-sec"><h2>어떻게 풀이하나요?</h2><ol class="cx-in-steps">' + cfg.steps.map(function(st, i){ return '<li><em>' + (i + 1) + '</em><p><b>' + st[0] + '</b><span>' + st[1] + '</span></p></li>'; }).join('') + '</ol></div>'
+        + (cfg.why ? '<div class="cx-in-sec"><h2>' + cfg.why[0] + '</h2><div class="cx-in-why">' + cfg.why.slice(1).map(function(x){ return '<p>' + x + '</p>'; }).join('') + '</div></div>' : '')
+        + '<div class="cx-in-sec"><h2>' + (cfg.formTitle || '내 정보 넣기') + '</h2>' + (cfg.tabs.length > 1 ? '<div class="cx-in-tabs">' + cfg.tabs.map(function(t, i){ return '<button type="button" data-i="' + i + '">' + t.label + '</button>'; }).join('') + '</div>' : '')
+        + '<div class="cx-in-form"></div><p class="cx-in-err" role="alert"></p><div class="cx-in-priv"></div>'
+        + '<button type="button" class="cx-in-go">알아보기</button><p class="cx-in-note">재미로 보는 운세예요. 중요한 결정은 스스로 판단해 주세요.</p></div></div>';
+      el.innerHTML = h; log.appendChild(el);
+      IN = { el: el, cfg: cfg, tab: -1, els: [] };
+      var pv = $('.privacy', holder); if (pv) $('.cx-in-priv', el).appendChild(pv);
+      $$('.cx-in-tabs button', el).forEach(function(b){ b.addEventListener('click', function(){ C.introTab(+b.getAttribute('data-i')); }); });
+      $('.cx-in-go', el).addEventListener('click', function(){
+        var err = $('.cx-in-err', el), go = this, t = IN.cfg.tabs[IN.tab]; err.textContent = ''; go.disabled = true;
+        t.go(function(ok, msg){
+          go.disabled = false;
+          if (!ok){ err.textContent = msg || '빠진 칸이 있어요. 빨간 글씨로 표시된 칸을 채워 주세요.'; var e = $('.err:not(:empty)', el) || err; try { e.scrollIntoView({ block: 'center' }); } catch (x) {} return; }
+          var i = IN.tab; C.introClose(); IN.cfg.done(i);
+        });
+      });
+    }
+    return IN;
+  };
+  C.introTab = function(i){
+    var t = IN.cfg.tabs[i], box = $('.cx-in-form', IN.el);
+    IN.els.forEach(function(x){ holder.appendChild(x); }); IN.els = [];
+    t.els().forEach(function(x){ if (x){ box.appendChild(x); IN.els.push(x); } });
+    IN.tab = i;
+    $$('.cx-in-tabs button', IN.el).forEach(function(b){ b.setAttribute('aria-pressed', String(+b.getAttribute('data-i') === i)); });
+    var menu = $(t.menu);
+    $('.cx-in-feat', IN.el).innerHTML = menu ? $$('button[data-view]', menu).filter(function(b){ return !b.hidden; }).map(function(b){
+      var tt = b.firstChild && b.firstChild.nodeType === 3 ? b.firstChild.textContent.trim() : b.textContent.trim(), sm = $('small', b);
+      return '<div><i>✦</i><p><b>' + C.esc(tt) + '</b><span>' + C.esc(sm ? sm.textContent : '') + '</span></p></div>'; }).join('') : '';
+    $('.cx-in-err', IN.el).textContent = '';
+  };
+  C.introOpen = function(cfg, i, msg){
+    C.intro(cfg); C.unpop(true); C.chips([]);
+    C.introTab(i || 0);
+    log.classList.add('cx-introon'); stage.classList.add('cx-introon');
+    IN.el.scrollTop = 0; if (msg) $('.cx-in-err', IN.el).textContent = msg;
+  };
+  C.introClose = function(){
+    if (!IN) return;
+    IN.els.forEach(function(x){ holder.appendChild(x); }); IN.els = [];
+    log.classList.remove('cx-introon'); stage.classList.remove('cx-introon');
+  };
+  C.isIntro = function(){ return !!IN && log.classList.contains('cx-introon'); };
+
   C.start = null;
   C.restart = function(){
-    C.unpop(true);
+    C.unpop(true); C.introClose();
     gen++; busy = false; textFn = null; C.placeholder();
     moved.forEach(function(el){ holder.appendChild(el); }); moved = [];
     if (outEl) holder.appendChild(outEl); outBubble = null;
@@ -199,7 +253,16 @@ var CH = (function(){
       els.push(hint); return els;
     }
     function whoEls(){ return (o.who || []).map(function(sel){ return $(sel); }); }
-    function openInput(){
+    var ICFG = o.steps ? { small: o.small, steps: o.steps, why: o.why, formTitle: o.formTitle,
+      tabs: [{ label: '', menu: o.menu, els: function(){ return o.input.map(function(sel){ return $(sel); }); }, go: function(cb){
+        C.detachOut(out);
+        var b = $$('button[data-view]', menu).filter(function(x){ return !x.hidden; })[0];
+        out.innerHTML = ''; b.click(); var ok = out.innerHTML.replace(/\s/g, '') !== '';
+        out.innerHTML = ''; if (window.SLX) SLX.pick(menu, ''); cb(ok);
+      } }],
+      done: function(){ var w = C.whoText(whoEls()); C.say([(w ? '이 정보로 볼게요.<br><b>' + w + '</b>' : '좋아요, 시작해 볼게요.'), o.ask || '보고 싶은 운세를 아래에서 골라 주세요.'], showMenu); } } : null;
+    function openInput(msg){
+      if (ICFG){ C.introOpen(ICFG, 0, typeof msg === 'string' ? msg : ''); return; }
       C.pop(inputEls(), o.popTitle || '내 정보 넣기', function(){
         var w = C.whoText(whoEls());
         if (w) C.say(['이 정보로 볼게요.<br><b>' + w + '</b>', o.ask || '보고 싶은 운세를 아래에서 골라 주세요.'], showMenu);
@@ -214,13 +277,14 @@ var CH = (function(){
     }
     function pick(b, t){
       var ok = C.result(out, function(){ b.click(); });
-      if (!ok){ C.say(['빠진 정보가 있어요. 팝업에서 빨간 글씨로 표시된 칸을 채우고 닫기(×)를 눌러 주세요.'], openInput); return; }
+      if (!ok){ if (ICFG){ openInput('빠진 정보가 있어요. 빨간 글씨로 표시된 칸을 채우고 \'알아보기\'를 눌러 주세요.'); return; } C.say(['빠진 정보가 있어요. 팝업에서 빨간 글씨로 표시된 칸을 채우고 닫기(×)를 눌러 주세요.'], openInput); return; }
       showMenu();
     }
     C.init({ root: o.root, reset: function(){ var r = $(o.refresh); if (r) r.click(); }, start: function(){
       out.innerHTML = ''; if (window.SLX) SLX.pick(menu, '');
       var msgs = ['<b>' + C.title() + '</b><br>' + C.lead()];
       if (o.intro) msgs = msgs.concat(o.intro);
+      if (ICFG){ openInput(); return; }
       C.say(msgs, function(){
         if (!o.input){ C.say([o.ask || '보고 싶은 것을 골라 주세요.'], showMenu); return; }
         var w = C.whoText(whoEls());

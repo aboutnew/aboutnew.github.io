@@ -123,6 +123,7 @@ form{display:flex;gap:8px}
 /* ===== 입력 페이지 (채팅 전에 먼저 보여 줘요) ===== */
 .intro{position:absolute;inset:0;z-index:3;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#0e0c15;padding:76px 16px calc(28px + env(safe-area-inset-bottom));color:#f3f0fa}
 .intro[hidden]{display:none}
+.stage:has(.intro:not([hidden]))::before{content:"";position:absolute;top:0;left:0;right:0;height:78px;z-index:4;pointer-events:none;background:linear-gradient(180deg,#0e0c15 62%,rgba(14,12,21,0))}
 .intro:not([hidden]) ~ .dock,.intro:not([hidden]) ~ #log{display:none}
 .in-hero{position:relative;aspect-ratio:4/3;border-radius:20px;overflow:hidden;background:#221d30}
 .in-hero img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
