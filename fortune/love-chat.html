@@ -96,6 +96,27 @@ form{display:flex;gap:8px}
 #chips.grid{flex-wrap:wrap;overflow:visible}
 #chips.grid button{flex:0 0 calc(25% - 6px);padding:10px 0;text-align:center}
 </style>
+<style>
+/* ===== v2 메인 색상(보라·골드) ===== */
+:root{--sl-gold:#e9c47c;--sl-gold2:#d4a257;--sl-ink:#1a1205;--sl-card:rgba(26,23,36,.84);--sl-deep:rgba(14,12,21,.9);--sl-line:rgba(233,196,124,.28);--sl-text:#f3f0fa}
+.stage{background:#0e0c15}
+.shade{background:linear-gradient(180deg,rgba(14,12,21,.35) 0%,rgba(14,12,21,0) 10%,rgba(14,12,21,0) 18%,rgba(24,16,40,.55) 44%,rgba(14,12,21,.92) 100%)}
+.name{background:rgba(14,12,21,.62);color:var(--sl-gold);border:1px solid var(--sl-line)}
+.rbtn{background:rgba(14,12,21,.62);color:var(--sl-gold);border:1px solid var(--sl-line)}
+.bot .b{background:var(--sl-card);color:var(--sl-text);border:1px solid rgba(233,196,124,.16)}
+.bot .b.wide{background:rgba(14,12,21,.8)}
+.me .b{background:linear-gradient(135deg,#f3d89c,var(--sl-gold2));color:var(--sl-ink);border:0}
+.dots i{background:var(--sl-gold)}
+#chips button{border:1px solid rgba(233,196,124,.55);background:rgba(26,23,36,.7);color:var(--sl-text)}
+#chips button:active{background:var(--sl-gold);color:var(--sl-ink);border-color:var(--sl-gold)}
+#in{background:rgba(26,23,36,.78);border:1px solid var(--sl-line);color:var(--sl-text)}
+#in:focus{outline:none;border-color:var(--sl-gold)}
+#send{background:linear-gradient(135deg,#f3d89c,var(--sl-gold2));color:var(--sl-ink)}
+.ov{background:rgba(14,12,21,.94)}
+.ov .close{border:1px solid var(--sl-line);color:var(--sl-gold)}
+.ov .go{background:linear-gradient(135deg,#f3d89c,var(--sl-gold2));color:var(--sl-ink)}
+.card .tip{border-top-color:rgba(233,196,124,.25)}
+</style>
 </head>
 <body>
 <div class="stage">
