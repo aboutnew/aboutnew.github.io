@@ -26,7 +26,7 @@ img{display:block}
 /* 큰 카드 넘기기: 가운데 카드가 커지고 자동으로 넘어갑니다 */
 .hero{display:flex;gap:3%;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 8.5% 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .hero.jump{scroll-snap-type:none}
-.hcard{position:relative;flex:0 0 83%;aspect-ratio:3/4.2;scroll-snap-align:center;display:block}
+.hcard{position:relative;flex:0 0 83%;aspect-ratio:3/4;scroll-snap-align:center;display:block}
 .cv{position:absolute;inset:0;border-radius:20px;overflow:hidden;background:#221d30;transform:scale(.9);opacity:.88;transition:transform .32s ease,opacity .32s ease;will-change:transform}
 .hcard.cur .cv{transform:none;opacity:1}
 .hcard img,.pcard img,.tile img,.avatar img{width:100%;height:100%;object-fit:cover}
