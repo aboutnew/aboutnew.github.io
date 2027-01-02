@@ -304,13 +304,21 @@ body{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",
 #cx-in{flex:1;min-width:0;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:13px 18px;font-size:17px;font-family:inherit;background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;-webkit-appearance:none;appearance:none}
 #cx-in::placeholder{color:rgba(255,255,255,.6)}
 #cx-send{flex:0 0 auto;border:0;background:#fff;color:#111;border-radius:999px;padding:0 20px;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer}
+/* 카드 고르기 팝업 */
+#slp.cx-log.cx-popon{-webkit-mask-image:none;mask-image:none;z-index:6}
+#slp > .cx-pop{position:fixed!important;z-index:50!important;top:0;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:rgba(6,5,12,.88);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;flex-direction:column}
+#slp .cx-pop-in{flex:1;overflow-y:auto;display:flex;flex-direction:column;padding:70px 12px 24px}
+#slp .cx-pop-in > *{margin:auto 0}
+#slp .cx-pop-x{position:absolute;top:14px;right:14px;z-index:2;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.5);color:#fff;font-size:28px;line-height:1;cursor:pointer}
+#slp .cx-pop-t{position:absolute;top:24px;left:18px;font-size:15px;font-weight:700;color:rgba(255,255,255,.85)}
+#slp .cx-ph{padding:6px 4px;color:rgba(255,255,255,.85)}
 .cx-note{margin:6px 0 0;font-size:12px;color:rgba(255,255,255,.55);text-align:center}
 </style>
 </head>
 <body>
 <script>window.SL_CHAT=1;</script>
 <div class="cx-stage">
-<img class="cx-bg" src="images/fortuneteller.jpg" alt="">
+<img class="cx-bg" src="images/star-chat.png" alt="">
 <div class="cx-shade"></div>
 <div class="cx-top"><a class="cx-name" href="home-chat.html">점성술<small>테스트</small></a>
 <button type="button" class="cx-rbtn" id="cx-reset" aria-label="처음부터 다시" title="처음부터 다시"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg></button></div>
