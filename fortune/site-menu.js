@@ -6,7 +6,7 @@
     + '.sm-sheet.open{display:block}'
     + '.sm-in{position:absolute;top:0;right:0;bottom:0;width:min(86%,380px);background:#13101c;padding:14px 20px 30px;overflow-y:auto;font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#f3f0fa;border-left:1px solid rgba(233,196,124,.2)}'
     + '.sm-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}'
-    + '.sm-logo{font-size:21px;font-weight:800;color:#e9c47c;text-decoration:none}'
+    + '.sm-logo{display:inline-flex;align-items:center;gap:8px;font-size:21px;font-weight:800;color:#e9c47c;text-decoration:none}.sm-logo img{width:30px;height:30px;border-radius:8px}'
     + '.sm-x{width:46px;height:46px;border:0;background:none;color:#fff;font-size:30px;line-height:1;cursor:pointer}'
     + '.sm-in h4{margin:20px 0 4px;font-size:14px;color:#e9c47c;font-weight:700}'
     + '.sm-in a.sm-a{display:block;padding:12px 0;font-size:18px;font-weight:600;color:#f3f0fa;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.09)}'
@@ -25,7 +25,7 @@
   function build(){
     var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
     var sh = document.createElement('div'); sh.className = 'sm-sheet'; sh.setAttribute('aria-hidden', 'true');
-    var h = '<div class="sm-in" role="dialog" aria-label="전체 메뉴"><div class="sm-top"><a class="sm-logo" href="' + base + 'index.html">셀렉 운세</a><button type="button" class="sm-x" aria-label="닫기">×</button></div>';
+    var h = '<div class="sm-in" role="dialog" aria-label="전체 메뉴"><div class="sm-top"><a class="sm-logo" href="' + base + 'index.html"><img src="https://select-link.com/wp-content/uploads/2026/11/SL_logo-150x150.png" alt="" width="30" height="30">셀렉 운세</a><button type="button" class="sm-x" aria-label="닫기">×</button></div>';
     groups.forEach(function(g){
       h += '<h4>' + g[0] + '</h4>';
       g[1].forEach(function(it){

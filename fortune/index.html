@@ -17,7 +17,8 @@ img{display:block}
 
 /* 헤더 */
 .hd{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;height:60px;padding:0 18px;background:rgba(14,12,21,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-.logo{font-size:22px;font-weight:800;letter-spacing:-.02em;color:var(--gold)}
+.logo{display:inline-flex;align-items:center;gap:8px;font-size:22px;font-weight:800;letter-spacing:-.02em;color:var(--gold)}
+.logo img{width:32px;height:32px;border-radius:8px;display:block}
 .logo small{font-size:12px;font-weight:600;color:var(--sub);margin-left:6px;letter-spacing:0}
 .hd-r{display:flex;gap:4px}
 .ibtn{width:46px;height:46px;border:0;background:none;color:#fff;display:flex;align-items:center;justify-content:center;border-radius:50%;cursor:pointer}
@@ -128,7 +129,7 @@ img{display:block}
 <div class="app">
 
 <header class="hd">
-  <a class="logo" href="index.html">셀렉 운세</a>
+  <a class="logo" href="index.html" aria-label="셀렉 운세 메인"><img src="https://select-link.com/wp-content/uploads/2026/11/SL_logo-150x150.png" alt="" width="30" height="30">셀렉 운세</a>
   <div class="hd-r">
     <button class="ibtn" type="button" data-menu aria-label="전체 메뉴"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
@@ -299,6 +300,6 @@ img{display:block}
     sc.onerror=function(){ window.slDaily(null); }; document.body.appendChild(sc); })();
 })();
 </script>
-<script src="site-menu.js?v=3"></script>
+<script src="site-menu.js?v=4"></script>
 </body>
 </html>

@@ -575,7 +575,8 @@ body{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",
 .cx-rbtn{width:46px;height:46px;border-radius:50%;border:0;background:rgba(0,0,0,.42);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .cx-rbtn svg{width:22px;height:22px}
 .cx-tr{display:flex;gap:8px}
-.cx-logo{font-size:18px;font-weight:800;letter-spacing:-.01em;padding:9px 16px}
+.cx-logo{display:inline-flex;align-items:center;gap:7px;font-size:18px;font-weight:800;letter-spacing:-.01em;padding:6px 16px 6px 7px}
+.cx-logo img{width:30px;height:30px;border-radius:50%;display:block}
 /* 기존 운세 영역을 그대로 대화창으로 씁니다 */
 #sla.cx-log{position:absolute;left:0;right:0;top:20%;bottom:var(--dock,150px);z-index:3;width:auto;max-width:none;min-height:0;margin:0;border-radius:0;padding:40px 12px 10px;background:transparent;overflow-x:hidden;overflow-y:auto;display:flex;flex-direction:column;scrollbar-width:none;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 70px);mask-image:linear-gradient(180deg,transparent 0,#000 70px);font-size:17px}
 #sla.cx-log::-webkit-scrollbar{display:none}
@@ -645,7 +646,7 @@ body{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",
 <div class="cx-stage">
 <img class="cx-bg" src="images/saju-chat.png" alt="">
 <div class="cx-shade"></div>
-<div class="cx-top"><a class="cx-name cx-logo" href="index.html" aria-label="셀렉 운세 메인">셀렉 운세</a>
+<div class="cx-top"><a class="cx-name cx-logo" href="index.html" aria-label="셀렉 운세 메인"><img src="https://select-link.com/wp-content/uploads/2026/11/SL_logo-150x150.png" alt="" width="30" height="30">셀렉 운세</a>
 <div class="cx-tr"><button type="button" class="cx-rbtn" id="cx-reset" aria-label="처음부터 다시" title="처음부터 다시"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg></button><button type="button" class="cx-rbtn" data-menu aria-label="전체 메뉴" title="전체 메뉴"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></div>
 <section class="slx" id="sla" aria-labelledby="sla-title">
   <a class="back" href="/fortune/classic/" aria-label="이전 페이지(정통 운세)로"><span aria-hidden="true">←</span>이전</a>
@@ -2300,7 +2301,7 @@ var SLX = (function(){
   show(q==='us'||q==='gunghap'||!$('slb-friend').hidden?'us':(SLX.load(TAB_KEY)||'me')); if (!$('slb').hidden) prefill();
 })();
 </script>
-<script src="site-menu.js?v=3"></script>
+<script src="site-menu.js?v=4"></script>
 <script src="chat-shell.js?v=4"></script>
 <script>
 (function(){ var C=CH, $=function(s){ return C.$(s); };
