@@ -17,7 +17,8 @@
     ['연애 운세', [['MBTI 연애 운세', 'love-chat.html'], ['만남 운세', 'meet-chat.html'], ['연애 운세', 'couple-chat.html'], ['결혼·재물 운세', 'marry-chat.html']]],
     ['정통 운세', [['정통 운세', 'classic-chat.html'], ['사주 보기', 'saju-chat.html'], ['타로 보기', 'tarot-chat.html'], ['점성술 보기', 'star-chat.html']]],
     ['모아 보기', [['타로 카드 78장 뜻', 'tarot-cards-chat.html'], ['12별자리 성격', 'star-signs-chat.html'], ['MBTI 16유형 성격', 'mbti-chat.html']]],
-    ['소식', [['오늘의 운세 모음', 'https://fortune.select-link.com/'], ['인스타그램', 'https://www.instagram.com/about_mbti_']]]
+    ['소식', [['오늘의 운세 모음', 'https://fortune.select-link.com/'], ['인스타그램', 'https://www.instagram.com/about_mbti_']]],
+    ['다른 방식으로 보기', [['대화 없이 바로 보기', 'v1/index.html']]]
   ];
   var base = (document.currentScript && document.currentScript.getAttribute('data-base')) || '';
   var here = location.pathname.split('/').pop() || 'index.html';
