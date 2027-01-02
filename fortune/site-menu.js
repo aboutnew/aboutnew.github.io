@@ -22,7 +22,7 @@
     + '.sm-g{display:flex;align-items:center;justify-content:space-between;min-height:44px;font-size:24px;font-weight:800;letter-spacing:-.02em;color:#f3f0fa;text-decoration:none}'
     + '.sm-g::after{content:"›";font-size:26px;color:#e9c47c;font-weight:400}'
     + '.sm-g.on{color:#e9c47c}'
-    + '.sm-s{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}'
+    + '.sm-s{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.sm-s:empty{display:none}'
     + '.sm-s a{display:inline-flex;align-items:center;min-height:44px;padding:0 17px;border-radius:999px;border:1px solid rgba(139,108,240,.45);background:rgba(139,108,240,.14);font-size:16px;font-weight:600;color:#ece6ff;text-decoration:none;transition:background .2s,color .2s,border-color .2s}'
     + '.sm-s a:active{background:#e9c47c;color:#1a1205;border-color:#e9c47c}'
     + '.sm-s a.on{background:linear-gradient(135deg,#f3d89c,#d4a257);color:#1a1205;border-color:transparent}'
@@ -45,7 +45,8 @@
   ] : [
     ['MBTI 연애 운세', 'love-chat.html', [['만남', 'meet-chat.html'], ['연애', 'couple-chat.html'], ['결혼·재물', 'marry-chat.html']]],
     ['정통 운세', 'classic-chat.html', [['사주', 'saju-chat.html'], ['타로', 'tarot-chat.html'], ['점성술', 'star-chat.html']]],
-    ['오늘의 행운', 'lucky-chat.html', [['꿈 해몽', 'dream-chat.html'], ['대화로 운세 고르기', 'home-chat.html']]],
+    ['오늘의 행운', 'lucky-chat.html', [['포춘쿠키', 'lucky-chat.html#cookie'], ['운세 제비뽑기', 'lucky-chat.html#omikuji'], ['동전 점', 'lucky-chat.html#coin'], ['해답의 책', 'lucky-chat.html#book'], ['행운 번호', 'lucky-chat.html#number'], ['주사위 행운', 'lucky-chat.html#dice'], ['화살표 돌리기', 'lucky-chat.html#arrow'], ['원판 돌리기', 'lucky-chat.html#wheel']]],
+    ['꿈 해몽', 'dream-chat.html', []],
     ['모아 보기', 'tarot-cards-chat.html', [['타로 카드 뜻', 'tarot-cards-chat.html'], ['12별자리', 'star-signs-chat.html'], ['MBTI 16유형', 'mbti-chat.html']]]
   ];
   var IG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>';
@@ -66,7 +67,8 @@
       + '</div><div class="sm-brand"><p>슬기로운 선택, 셀렉 운세</p><a href="https://select-link.com/">SELECT-LINK</a></div></div></nav>';
     el.innerHTML = h; document.body.appendChild(el);
     var opener = null;
-    function open(e){ if (e) e.preventDefault(); opener = document.activeElement; el.classList.add('on'); el.setAttribute('aria-hidden', 'false'); document.documentElement.classList.add('sm-lock'); setTimeout(function(){ var x = el.querySelector('.sm-x'); if (x) x.focus({ preventScroll: true }); }, 50); }
+    function mark(){ var cur = here + location.hash; [].forEach.call(el.querySelectorAll('.sm-s a'), function(a){ var h = a.getAttribute('href'); var on = h === cur || (h === here && !location.hash); a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }); }
+    function open(e){ if (e) e.preventDefault(); mark(); opener = document.activeElement; el.classList.add('on'); el.setAttribute('aria-hidden', 'false'); document.documentElement.classList.add('sm-lock'); setTimeout(function(){ var x = el.querySelector('.sm-x'); if (x) x.focus({ preventScroll: true }); }, 50); }
     function close(){ el.classList.remove('on'); el.setAttribute('aria-hidden', 'true'); document.documentElement.classList.remove('sm-lock'); if (opener && opener.focus) opener.focus({ preventScroll: true }); }
     el.querySelector('.sm-x').addEventListener('click', close);
     el.querySelector('.sm-bg').addEventListener('click', close);

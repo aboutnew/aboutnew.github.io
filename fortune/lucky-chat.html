@@ -273,7 +273,11 @@ form{display:flex;gap:8px}
   function menu(first){ mode=''; setPh(); var left=ITEMS.filter(function(x){return true;});
     setChips(left.concat(first?[]:[['처음으로','__home']])); }
   function more(){ bot(['다른 행운도 볼까요?'], function(){ menu(false); }); }
-  function start(){ log.innerHTML=''; bot(['안녕하세요. 오늘의 행운을 봐 드릴게요.','무엇을 볼까요? 아래에서 골라 주세요.'], function(){ menu(true); }); }
+  /* 전체 메뉴에서 바로 고른 행운(#cookie 등)은 인사 뒤 바로 시작합니다 */
+  var HASH={cookie:'cookie',omikuji:'omi',omi:'omi',coin:'coin',book:'book',number:'num',num:'num',dice:'dice',arrow:'arrow',wheel:'wheel'};
+  function hashItem(){ var k=HASH[(location.hash||'').slice(1)]; if(!k) return null; for(var i=0;i<ITEMS.length;i++) if(ITEMS[i][1]===k) return ITEMS[i]; return null; }
+  function start(){ log.innerHTML=''; var it=hashItem(); bot(['안녕하세요. 오늘의 행운을 봐 드릴게요.', it?'\''+it[0]+'\'을(를) 바로 시작할게요.':'무엇을 볼까요? 아래에서 골라 주세요.'], function(){ if(it) send(it[1], it[0]); else menu(true); }); }
+  window.addEventListener('hashchange',function(){ var it=hashItem(); if(!it||!L) return; (function go(n){ if(busy){ if(n<40) setTimeout(function(){ go(n+1); },250); return; } $('ov').hidden=true; $('ov').innerHTML=''; send(it[1], it[0]); })(0); });
 
   /* 팝업: 같은 애니메이션을 크게 한 번 더 보여 주고, 끝나면 결과와 '확인' 버튼 */
   function pop(html, run, dur, res){ var ov=$('ov'); ov.innerHTML='<button type="button" class="rbtn close" id="ovx" aria-label="닫기">✕</button><div class="lx">'+html.replace(/ id="[^"]*"/g,'')+'</div><div class="popres" id="popres"></div>'; ov.hidden=false;
@@ -433,6 +437,6 @@ form{display:flex;gap:8px}
     .catch(function(){ t.querySelector('.b').innerHTML='행운 정보를 불러오지 못했어요. 잠시 후 새로고침해 주세요.'; busy=false; });
 })();
 </script>
-<script src="site-menu.js?v=8"></script>
+<script src="site-menu.js?v=10"></script>
 </body>
 </html>
