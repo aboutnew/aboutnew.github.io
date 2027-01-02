@@ -50,6 +50,16 @@ body{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",
 #cx-in{flex:1;min-width:0;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:13px 18px;font-size:17px;font-family:inherit;background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;-webkit-appearance:none;appearance:none}
 #cx-in::placeholder{color:rgba(255,255,255,.6)}
 #cx-send{flex:0 0 auto;border:0;background:#fff;color:#111;border-radius:999px;padding:0 20px;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer}
+/* 카드 고르기 팝업 */
+#slh.cx-log.cx-popon{-webkit-mask-image:none;mask-image:none;z-index:6}
+#slh > .cx-pop{position:fixed!important;z-index:50!important;top:0;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:rgba(6,5,12,.88);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;flex-direction:column}
+#slh .cx-pop-in{flex:1;overflow-y:auto;display:flex;flex-direction:column;padding:70px 12px 24px}
+#slh .cx-pop-in > *{margin:auto 0}
+#slh .cx-pop-body .box{margin-bottom:10px}
+#slh .cx-pop-hint{margin:14px 4px 4px;font-size:15px;color:var(--gold,#e9c47c);text-align:center;line-height:1.5}
+#slh .cx-pop-x{position:absolute;top:14px;right:14px;z-index:2;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.5);color:#fff;font-size:28px;line-height:1;cursor:pointer}
+#slh .cx-pop-t{position:absolute;top:24px;left:18px;font-size:15px;font-weight:700;color:rgba(255,255,255,.85)}
+#slh .cx-ph{padding:6px 4px;color:rgba(255,255,255,.85)}
 .cx-note{margin:6px 0 0;font-size:12px;color:rgba(255,255,255,.55);text-align:center}
 </style>
 </head>
@@ -64,7 +74,7 @@ body{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",
 <form id="cx-f" autocomplete="off"><input id="cx-in" type="text" aria-label="메시지" autocomplete="off"><button id="cx-send" type="submit">보내기</button></form>
 <p class="cx-note">재미로 보는 콘텐츠입니다. 입력한 정보는 서버로 보내지 않습니다.</p></div>
 </div>
-<script src="chat-shell.js?v=2"></script>
+<script src="chat-shell.js?v=3"></script>
 <script>
 (function(){ var C=CH, ITEMS=[["오늘의 행운", "lucky-chat.html"], ["꿈 해몽", "dream-chat.html"], ["MBTI 연애 운세", "love-chat.html"], ["만남 운세", "meet-chat.html"], ["연애 운세", "couple-chat.html"], ["결혼·재물 운세", "marry-chat.html"], ["사주 보기", "saju-chat.html"], ["타로 보기", "tarot-chat.html"], ["점성술 보기", "star-chat.html"], ["타로 카드 뜻", "tarot-cards-chat.html"], ["12별자리 성격", "star-signs-chat.html"], ["MBTI 16유형 성격", "mbti-chat.html"]], GROUPS=["매일 보는 운세", "연애 운세", "정통 운세", "모아 보기"];
  function chipsFor(list){ return list.map(function(x){ return [x[0], function(){ location.href=x[1]; }]; }); }

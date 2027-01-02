@@ -138,8 +138,34 @@ var CH = (function(){
     d.innerHTML = '<summary>개인정보 안내</summary>'; d.appendChild(p); return d;
   };
 
+  /* ===== 입력 팝업: 사용자가 닫기(×)를 눌러야만 닫힙니다 ===== */
+  var popEl = null, popEls = [], popClose = null;
+  C.pop = function(els, title, onClose){
+    if (popEl) C.unpop(true);
+    popEl = document.createElement('div'); popEl.className = 'cx-pop';
+    popEl.innerHTML = '<span class="cx-pop-t">' + C.esc(title || '정보 넣기') + '</span><button type="button" class="cx-pop-x" aria-label="닫기">×</button><div class="cx-pop-in"><div class="cx-pop-body"></div></div>';
+    popClose = onClose || null;
+    C.popAdd(els);
+    log.appendChild(popEl); log.classList.add('cx-popon');
+    popEl.querySelector('.cx-pop-x').addEventListener('click', function(){ C.unpop(); });
+  };
+  C.popAdd = function(els){ if (!popEl) return; var body = $('.cx-pop-body', popEl); els.forEach(function(el){ if (!el) return; body.appendChild(el); if (popEls.indexOf(el) < 0) popEls.push(el); }); };
+  C.popRemove = function(els){ els.forEach(function(el){ if (!el) return; var i = popEls.indexOf(el); if (i > -1){ popEls.splice(i, 1); holder.appendChild(el); } }); };
+  C.popTop = function(){ if (popEl) $('.cx-pop-in', popEl).scrollTop = 0; };
+  C.isPop = function(){ return !!popEl; };
+  C.unpop = function(silent){
+    if (!popEl) return;
+    popEls.forEach(function(el){ holder.appendChild(el); }); popEls = [];
+    popEl.parentNode.removeChild(popEl); popEl = null; log.classList.remove('cx-popon');
+    var f = popClose; popClose = null; if (!silent && f) f();
+  };
+  C.whoText = function(els){
+    return els.filter(function(e){ return e && !e.hidden; }).map(function(e){ var c = e.cloneNode(true); $$('button', c).forEach(function(b){ b.parentNode.removeChild(b); }); var t = [], w = document.createTreeWalker(c, NodeFilter.SHOW_TEXT), n; while ((n = w.nextNode())) t.push(n.nodeValue); return C.esc(t.join(' ').replace(/\s+/g, ' ').replace(/ ·/g, ' ·').trim()); }).join('<br>');
+  };
+
   C.start = null;
   C.restart = function(){
+    C.unpop(true);
     gen++; busy = false; textFn = null; C.placeholder();
     moved.forEach(function(el){ holder.appendChild(el); }); moved = [];
     if (outEl) holder.appendChild(outEl); outBubble = null;
@@ -162,35 +188,44 @@ var CH = (function(){
     C.start = cfg.start; C.placeholder(); fit(); C.start();
   };
 
-  /* ===== 메뉴형 페이지(만남·연애·결혼·점성술·타로) 기본 흐름 ===== */
+  /* ===== 메뉴형 페이지(만남·연애·결혼·점성술·타로) 기본 흐름 =====
+     정보 입력은 팝업에서 하고, 팝업은 사용자가 닫기(×)를 눌러야만 닫힙니다. */
   C.menuPage = function(o){
-    var out = $(o.out), menu = $(o.menu), inputBubble = null;
-    function showMenu(){
-      var list = C.menuChips(menu, pick);
-      if (o.input) list.push(['정보 확인·수정', function(){ inputBubble = C.panel(C.holderless(o.input), { top: true }); C.chips(menuList()); }]);
-      C.chips(list.concat(C.navChips()));
+    var out = $(o.out), menu = $(o.menu), priv = null, hint = null;
+    function inputEls(){
+      var els = o.input.map(function(sel){ return $(sel); });
+      if (!priv) priv = C.privacy(); if (priv) els.push(priv);
+      if (!hint){ hint = document.createElement('p'); hint.className = 'cx-pop-hint'; hint.textContent = '다 넣으셨으면 오른쪽 위 닫기(×)를 누르고, 아래에서 보고 싶은 운세를 골라 주세요.'; }
+      els.push(hint); return els;
     }
-    function menuList(){ var l = C.menuChips(menu, pick); return l.concat(C.navChips()); }
-    function pick(b, t){
-      var ok = C.result(out, function(){ b.click(); });
-      if (!ok){
-        C.say(['먼저 위에 있는 정보 칸을 채워 주세요. 빨간 글씨로 빠진 칸을 알려 드려요.'], function(){ if (inputBubble) toTop(inputBubble.parentNode); showMenu(); });
-        return;
-      }
+    function whoEls(){ return (o.who || []).map(function(sel){ return $(sel); }); }
+    function openInput(){
+      C.pop(inputEls(), o.popTitle || '내 정보 넣기', function(){
+        var w = C.whoText(whoEls());
+        if (w) C.say(['이 정보로 볼게요.<br><b>' + w + '</b>', o.ask || '보고 싶은 운세를 아래에서 골라 주세요.'], showMenu);
+        else C.say([o.ask || '보고 싶은 운세를 아래에서 골라 주세요. 정보를 아직 안 넣으셨으면 \'정보 넣기·수정\'을 눌러 주세요.'], showMenu);
+      });
       showMenu();
     }
-    C.holderless = function(sels){ var els = sels.map(function(s){ return typeof s === 'string' ? $(s) : s; }); var pv = C.privacy(); if (pv) els.push(pv); return els; };
+    function showMenu(){
+      var list = C.menuChips(menu, pick);
+      if (o.input) list.push(['정보 넣기·수정', openInput]);
+      C.chips(list.concat(C.navChips()));
+    }
+    function pick(b, t){
+      var ok = C.result(out, function(){ b.click(); });
+      if (!ok){ C.say(['빠진 정보가 있어요. 팝업에서 빨간 글씨로 표시된 칸을 채우고 닫기(×)를 눌러 주세요.'], openInput); return; }
+      showMenu();
+    }
     C.init({ root: o.root, reset: function(){ var r = $(o.refresh); if (r) r.click(); }, start: function(){
       out.innerHTML = ''; if (window.SLX) SLX.pick(menu, '');
       var msgs = ['<b>' + C.title() + '</b><br>' + C.lead()];
       if (o.intro) msgs = msgs.concat(o.intro);
       C.say(msgs, function(){
         if (!o.input){ C.say([o.ask || '보고 싶은 것을 골라 주세요.'], showMenu); return; }
-        var saved = o.saved && o.saved();
-        C.say([saved ? '저장해 둔 정보가 있어요. 그대로 보셔도 되고, 바꾸려면 \'수정\'을 눌러 주세요.' : (o.formHint || '먼저 정보를 넣어 주세요. 이 브라우저에만 보관돼요.')], function(){
-          inputBubble = C.panel(C.holderless(o.input));
-          C.say([o.ask || '보고 싶은 운세를 아래에서 골라 주세요.'], showMenu);
-        });
+        var w = C.whoText(whoEls());
+        if (w) C.say(['저장해 둔 정보가 있어요.<br><b>' + w + '</b>', '이 정보로 볼게요. 바꾸려면 \'정보 넣기·수정\'을 눌러 주세요.', o.ask || '보고 싶은 운세를 아래에서 골라 주세요.'], showMenu);
+        else C.say([(o.formHint || '먼저 정보를 넣어 주세요.') + ' 팝업에서 넣고 닫기(×)를 누르면 돼요.'], openInput);
       });
     } });
   };
