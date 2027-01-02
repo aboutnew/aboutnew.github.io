@@ -23,12 +23,14 @@ img{display:block}
 .ibtn{width:46px;height:46px;border:0;background:none;color:#fff;display:flex;align-items:center;justify-content:center;border-radius:50%;cursor:pointer}
 .ibtn svg{width:25px;height:25px}
 
-/* 큰 카드 넘기기 */
-.hero{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 14% 6px;scrollbar-width:none}
-.hero::-webkit-scrollbar,.hscroll::-webkit-scrollbar,.cats::-webkit-scrollbar{display:none}
-.hcard{position:relative;flex:0 0 100%;aspect-ratio:3/4;border-radius:22px;overflow:hidden;scroll-snap-align:center;background:#221d30}
+/* 큰 카드 넘기기: 가운데 카드가 커지고 자동으로 넘어갑니다 */
+.hero{display:flex;gap:3%;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 8.5% 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.hero.jump{scroll-snap-type:none}
+.hcard{position:relative;flex:0 0 83%;aspect-ratio:3/4.2;scroll-snap-align:center;display:block}
+.cv{position:absolute;inset:0;border-radius:20px;overflow:hidden;background:#221d30;transform:scale(.9);opacity:.88;transition:transform .32s ease,opacity .32s ease;will-change:transform}
+.hcard.cur .cv{transform:none;opacity:1}
 .hcard img,.pcard img,.tile img,.avatar img{width:100%;height:100%;object-fit:cover}
-.hcard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(10,8,18,.92) 100%)}
+.cv::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(10,8,18,.92) 100%)}
 .badges{position:absolute;top:14px;left:14px;z-index:2;display:flex;gap:6px}
 .bd{padding:4px 10px;border-radius:999px;font-size:13px;font-weight:700;background:rgba(0,0,0,.55);color:#fff}
 .bd.hot{background:var(--pink)}
@@ -117,24 +119,28 @@ img{display:block}
 <!-- 큰 카드 넘기기 -->
 <div class="hero" id="hero">
   <a class="hcard" href="../saju-chat.html">
+    <div class="cv">
     <img src="../images/fortuneteller.jpg" alt="" style="object-position:50% 20%">
     <div class="badges"><span class="bd hot">인기</span><span class="bd free">무료</span></div>
-    <div class="htxt"><small>2027 정미년</small><b>신년운세</b><span>올해 열두 달의 흐름을 사주로 풀어 드려요</span></div>
+    <div class="htxt"><small>2027 정미년</small><b>신년운세</b><span>올해 열두 달의 흐름을 사주로 풀어 드려요</span></div></div>
   </a>
   <a class="hcard" href="../dream-chat.html">
+    <div class="cv">
     <img src="../images/fortuneteller.jpg" alt="" style="object-position:30% 35%">
     <div class="badges"><span class="bd new">새로 나왔어요</span></div>
-    <div class="htxt"><small>어젯밤 꾼 꿈</small><b>꿈 해몽</b><span>꿈 이야기를 들려주면 뜻을 풀어 드려요</span></div>
+    <div class="htxt"><small>어젯밤 꾼 꿈</small><b>꿈 해몽</b><span>꿈 이야기를 들려주면 뜻을 풀어 드려요</span></div></div>
   </a>
   <a class="hcard" href="../tarot-chat.html">
+    <div class="cv">
     <img src="../images/fortuneteller.jpg" alt="" style="object-position:70% 30%">
     <div class="badges"><span class="bd free">무료</span></div>
-    <div class="htxt"><small>마음속 질문 하나</small><b>타로 보기</b><span>78장 가운데 마음이 가는 카드를 골라 보세요</span></div>
+    <div class="htxt"><small>마음속 질문 하나</small><b>타로 보기</b><span>78장 가운데 마음이 가는 카드를 골라 보세요</span></div></div>
   </a>
   <a class="hcard" href="../love-chat.html">
+    <div class="cv">
     <img src="../images/fortuneteller.jpg" alt="" style="object-position:50% 55%">
     <div class="badges"><span class="bd hot">인기</span></div>
-    <div class="htxt"><small>오늘 나의 연애운</small><b>MBTI 연애 운세</b><span>연애운과 재물운, 나에게 맞는 연애 팁까지</span></div>
+    <div class="htxt"><small>오늘 나의 연애운</small><b>MBTI 연애 운세</b><span>연애운과 재물운, 나에게 맞는 연애 팁까지</span></div></div>
   </a>
 </div>
 <div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i></div>
@@ -238,11 +244,27 @@ img{display:block}
 
 <script>
 (function(){
+  /* 큰 카드: 앞뒤로 복사해 끝없이 돌고, 4.5초마다 다음 카드로 넘어갑니다 */
   var hero=document.getElementById('hero'), dots=document.querySelectorAll('#dots i');
-  hero.addEventListener('scroll',function(){
-    var c=hero.querySelector('.hcard'), w=c.offsetWidth+12, n=Math.round(hero.scrollLeft/w);
-    for(var i=0;i<dots.length;i++) dots[i].classList.toggle('on',i===n);
-  },{passive:true});
+  var orig=[].slice.call(hero.querySelectorAll('.hcard')), N=orig.length;
+  orig.forEach(function(c){ var a=c.cloneNode(true), b=c.cloneNode(true); a.setAttribute('aria-hidden','true'); b.setAttribute('aria-hidden','true'); a.tabIndex=-1; b.tabIndex=-1; hero.insertBefore(a, orig[0]); hero.appendChild(b); });
+  var cards=[].slice.call(hero.querySelectorAll('.hcard')), cur=-1, timer=null, idle=null, held=false;
+  function center(i){ var c=cards[i]; return c.offsetLeft+c.offsetWidth/2-hero.clientWidth/2; }
+  function nearest(){ var m=hero.scrollLeft+hero.clientWidth/2, best=0, bd=1e9; cards.forEach(function(c,i){ var d=Math.abs(c.offsetLeft+c.offsetWidth/2-m); if(d<bd){ bd=d; best=i; } }); return best; }
+  function mark(){ var n=nearest(); if(n===cur) return; cur=n; cards.forEach(function(c,i){ c.classList.toggle('cur', i===n); }); for(var i=0;i<dots.length;i++) dots[i].classList.toggle('on', i===n%N); }
+  function jumpTo(i){ hero.classList.add('jump'); var keep=cards[i]; cards.forEach(function(c){ c.querySelector('.cv').style.transition='none'; }); hero.scrollLeft=center(i); cur=-1; mark(); hero.offsetWidth; hero.classList.remove('jump'); setTimeout(function(){ cards.forEach(function(c){ c.querySelector('.cv').style.transition=''; }); },30); }
+  function settle(){ var n=nearest(); if(n<N) jumpTo(n+N); else if(n>=2*N) jumpTo(n-N); }
+  var st=null, raf=0;
+  hero.addEventListener('scroll',function(){ if(!raf) raf=requestAnimationFrame(function(){ raf=0; mark(); }); clearTimeout(st); st=setTimeout(settle,140); },{passive:true});
+  function next(){ if(held||document.hidden) return; var n=nearest()+1; hero.scrollTo({left:center(n),behavior:'smooth'}); }
+  function play(){ clearInterval(timer); timer=setInterval(next,4500); }
+  function hold(){ held=true; clearInterval(timer); clearTimeout(idle); }
+  function release(){ held=false; clearTimeout(idle); idle=setTimeout(play,1500); }
+  hero.addEventListener('pointerdown',hold); hero.addEventListener('touchstart',hold,{passive:true});
+  hero.addEventListener('pointerup',release); hero.addEventListener('touchend',release); hero.addEventListener('pointercancel',release);
+  hero.addEventListener('mouseenter',hold); hero.addEventListener('mouseleave',release);
+  window.addEventListener('resize',function(){ jumpTo(cur<0?N:(cur%N)+N); });
+  jumpTo(N); play();
   var sheet=document.getElementById('sheet');
   function open(e){ if(e) e.preventDefault(); sheet.classList.add('open'); sheet.setAttribute('aria-hidden','false'); }
   function close(){ sheet.classList.remove('open'); sheet.setAttribute('aria-hidden','true'); }
